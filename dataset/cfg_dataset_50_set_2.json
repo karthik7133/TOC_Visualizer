@@ -1,0 +1,1351 @@
+[
+  {
+    "language": "$L = \\{a^n b^{n+1} \\mid n \\ge 0\\}$",
+    "category": "Affine relation ($m = n + 1$)",
+    "reasoning": [
+      "The number of $b$'s always exceeds the number of $a$'s by exactly one. We encode this by anchoring one mandatory $b$ as the base case and then adding $a$-$b$ pairs recursively.",
+      "Base case $S \\to b$ handles $n = 0$: zero $a$'s, one $b$ (since $0 + 1 = 1$). The recursive step $S \\to aSb$ wraps one $a$ on the left and one $b$ on the right around the recursive call, so after $k$ steps we have $a^k b^{k+1}$.",
+      "Invariant: at every depth $k$, the string is $a^k b^{k+1}$, confirming $m = n + 1$ for all $n \\ge 0$."
+    ],
+    "grammar": [
+      "S -> aSb | b"
+    ],
+    "accepted_examples": [
+      "`b`",
+      "`abb`",
+      "`aabbb`",
+      "`aaabbbb`"
+    ],
+    "rejected_examples": [
+      "`epsilon`",
+      "`ab`",
+      "`aab`",
+      "`aabb`"
+    ]
+  },
+  {
+    "language": "$L = \\{a^{n+2} b^n \\mid n \\ge 0\\}$",
+    "category": "Affine relation ($n_a = n_b + 2$)",
+    "reasoning": [
+      "The number of $a$'s always exceeds the number of $b$'s by exactly two. We handle the fixed surplus of two $a$'s as the base case.",
+      "Base case $S \\to aa$ handles $n = 0$: two $a$'s, zero $b$'s ($2 = 0 + 2$). The recursive step $S \\to aSb$ adds one $a$ and one $b$ on each recursive call, preserving the gap.",
+      "After $k$ recursive applications: $a^{k+2} b^k$, so $n_a - n_b = 2$ for all $n \\ge 0$."
+    ],
+    "grammar": [
+      "S -> aSb | aa"
+    ],
+    "accepted_examples": [
+      "`aa`",
+      "`aaab`",
+      "`aaaabb`",
+      "`aaaaabbb`"
+    ],
+    "rejected_examples": [
+      "`a`",
+      "`ab`",
+      "`aab`",
+      "`aaabb`"
+    ]
+  },
+  {
+    "language": "$L = \\{a^n b^{4n} \\mid n \\ge 1\\}$",
+    "category": "Multiple relation (4:1)",
+    "reasoning": [
+      "For every $a$, exactly four $b$'s must appear. Each recursive step produces one $a$ paired with four $b$'s.",
+      "The production $S \\to aSbbbb$ wraps one $a$ on the left and four $b$'s on the right around the recursive call, maintaining the 4:1 ratio at every depth.",
+      "The base case $S \\to abbbb$ anchors the recursion with the minimal valid string: one $a$ and four $b$'s, confirming $n \\ge 1$. After $k$ steps: $a^k b^{4k}$."
+    ],
+    "grammar": [
+      "S -> aSbbbb | abbbb"
+    ],
+    "accepted_examples": [
+      "`abbbb`",
+      "`aabbbbbbbb`",
+      "`aaabbbbbbbbbbbb`"
+    ],
+    "rejected_examples": [
+      "`ab`",
+      "`abb`",
+      "`abbb`",
+      "`aabbb`"
+    ]
+  },
+  {
+    "language": "$L = \\{a^{3n} b^n \\mid n \\ge 1\\}$",
+    "category": "Multiple relation (3:1, $a$-heavy)",
+    "reasoning": [
+      "For every $b$, exactly three $a$'s must appear. Each recursive step produces three $a$'s paired with one $b$.",
+      "The production $S \\to aaaSb$ wraps three $a$'s on the left and one $b$ on the right around the recursive call.",
+      "The base case $S \\to aaab$ gives the minimal string: three $a$'s and one $b$, i.e., $n = 1$. After $k$ steps: $a^{3k} b^k$."
+    ],
+    "grammar": [
+      "S -> aaaSb | aaab"
+    ],
+    "accepted_examples": [
+      "`aaab`",
+      "`aaaaaabb`",
+      "`aaaaaaaaabbb`"
+    ],
+    "rejected_examples": [
+      "`ab`",
+      "`aab`",
+      "`aaabb`",
+      "`aaaabb`"
+    ]
+  },
+  {
+    "language": "$L = \\{a^n b^m \\mid n \\ge 1,\\; m \\ge 1,\\; m = n + 3\\}$",
+    "category": "Affine relation ($m = n + 3$)",
+    "reasoning": [
+      "The number of $b$'s exceeds the number of $a$'s by exactly three. We anchor the fixed surplus as the base case.",
+      "Base case $S \\to abbbb$ would be $n=1, m=4$; more cleanly: $S \\to abbb$ gives $n=0$ with $m=3$... Since $n \\ge 1$ and $m = n+3$, the smallest string is $a^1 b^4$. Use: $S \\to aSb \\mid abbbb$ — applying $aSb$ once to $abbbb$ gives $aabbbbb$.",
+      "After $k$ applications of $aSb$ to base $abbbb$: $a^{k+1} b^{k+4}$, so $m - n = 3$ for all $n \\ge 1$. Confirmed: $n = k+1 \\ge 1$, $m = k+4 = n+3$."
+    ],
+    "grammar": [
+      "S -> aSb | abbbb"
+    ],
+    "accepted_examples": [
+      "`abbbb`",
+      "`aabbbbb`",
+      "`aaabbbbbb`",
+      "`aaaabbbbbbb`"
+    ],
+    "rejected_examples": [
+      "`ab`",
+      "`abbb`",
+      "`aabb`",
+      "`aabbb`"
+    ]
+  },
+  {
+    "language": "$L = \\{w \\in \\{a,b\\}^* \\mid w \\text{ is a palindrome}\\}$ (all palindromes including odd and even length)",
+    "category": "Full palindrome (all lengths)",
+    "reasoning": [
+      "A string $w$ over $\\{a,b\\}$ is a palindrome if $w = w^R$. Both odd-length and even-length palindromes are included, as is the empty string.",
+      "$S \\to aSa \\mid bSb$ handles palindromes with matching outer characters. $S \\to a \\mid b$ handles single-character (odd-length center). $S \\to \\epsilon$ handles the empty string and the even-length base.",
+      "Every palindrome is generated: if $|w|$ is even, repeated outer-matching reaches $\\epsilon$; if odd, it reaches a single character. This grammar generates exactly all palindromes over $\\{a,b\\}$."
+    ],
+    "grammar": [
+      "S -> aSa | bSb | a | b | epsilon"
+    ],
+    "accepted_examples": [
+      "`epsilon`",
+      "`a`",
+      "`b`",
+      "`aa`",
+      "`aba`",
+      "`abba`",
+      "`aabaa`"
+    ],
+    "rejected_examples": [
+      "`ab`",
+      "`ba`",
+      "`abb`",
+      "`aab`"
+    ]
+  },
+  {
+    "language": "$L = \\{a^n b^m \\mid n,m \\ge 1,\\; n \\equiv 0 \\pmod{3}\\}$ (number of $a$'s divisible by 3)",
+    "category": "Modular constraint on first block",
+    "reasoning": [
+      "We need $n$ to be a positive multiple of 3, and $m$ to be any positive integer. The $b$-block is unrestricted beyond $m \\ge 1$.",
+      "$T_A \\to aaaT_A \\mid aaa$ generates $a^{3k}$ for $k \\ge 1$ (i.e., $n = 3, 6, 9, \\ldots$). $T_B \\to bT_B \\mid b$ generates $b^m$ for $m \\ge 1$.",
+      "Start rule $S \\to T_A T_B$ concatenates the two independent parts. The resulting language is $\\{a^{3k} b^m \\mid k \\ge 1, m \\ge 1\\}$, matching the specification."
+    ],
+    "grammar": [
+      "S  -> TA TB",
+      "TA -> aaaTA | aaa",
+      "TB -> bTB | b"
+    ],
+    "accepted_examples": [
+      "`aaab`",
+      "`aaabb`",
+      "`aaaaaab`",
+      "`aaaaaabb`",
+      "`aaabb`"
+    ],
+    "rejected_examples": [
+      "`ab`",
+      "`aab`",
+      "`aaaaab`"
+    ]
+  },
+  {
+    "language": "$L = \\{a^n b^m c \\mid n \\ge 0,\\; m \\ge 0,\\; n = m\\}$",
+    "category": "Equal-count with mandatory terminal symbol",
+    "reasoning": [
+      "Every string in $L$ has an equal number of $a$'s and $b$'s followed by exactly one mandatory $c$. The $c$ is a fixed terminal suffix.",
+      "$S \\to Ec$ where $E \\to aEb \\mid \\epsilon$ generates $a^n b^n$ for $n \\ge 0$. Appending $c$ gives $a^n b^n c$.",
+      "Derivation: $S \\Rightarrow Ec \\Rightarrow^* a^n b^n c$. The grammar is unambiguous and correctly enforces $n = m$ with the mandatory trailing $c$."
+    ],
+    "grammar": [
+      "S -> Ec",
+      "E -> aEb | epsilon"
+    ],
+    "accepted_examples": [
+      "`c`",
+      "`abc`",
+      "`aabbc`",
+      "`aaabbbc`"
+    ],
+    "rejected_examples": [
+      "`epsilon`",
+      "`ab`",
+      "`abcc`",
+      "`aabc`"
+    ]
+  },
+  {
+    "language": "$L = \\{w \\in \\{a,b\\}^* \\mid w \\text{ ends with } ba\\}$",
+    "category": "Suffix constraint",
+    "reasoning": [
+      "Any string ending with $ba$ can be written as $x \\cdot ba$ where $x \\in \\{a,b\\}^*$. We generate an arbitrary prefix and then force the mandatory suffix.",
+      "$S \\to Mba$ where $M \\to aM \\mid bM \\mid \\epsilon$ generates any string over $\\{a,b\\}$ (including $\\epsilon$).",
+      "This gives all strings of the form $\\{a,b\\}^* \\cdot ba$, exactly the set of strings that end with $ba$."
+    ],
+    "grammar": [
+      "S -> Mba",
+      "M -> aM | bM | epsilon"
+    ],
+    "accepted_examples": [
+      "`ba`",
+      "`aba`",
+      "`bba`",
+      "`abba`",
+      "`aabba`"
+    ],
+    "rejected_examples": [
+      "`epsilon`",
+      "`ab`",
+      "`b`",
+      "`a`",
+      "`aab`"
+    ]
+  },
+  {
+    "language": "$L = \\{a^n b^m \\mid n \\ge 0,\\; m \\ge 0,\\; m \\equiv 0 \\pmod{2}\\}$ (any $a$'s, even number of $b$'s)",
+    "category": "Modular constraint on second block (even)",
+    "reasoning": [
+      "The $a$-block is unrestricted (any $n \\ge 0$) while the $b$-block must have even length (zero, two, four, ... $b$'s).",
+      "$A \\to aA \\mid \\epsilon$ generates $a^n$ for $n \\ge 0$. $B \\to bbB \\mid \\epsilon$ generates $b^{2k}$ for $k \\ge 0$ by adding $b$'s in pairs.",
+      "Start rule $S \\to AB$ concatenates the two parts, giving $a^n b^{2k}$ for all $n, k \\ge 0$."
+    ],
+    "grammar": [
+      "S -> A B",
+      "A -> aA | epsilon",
+      "B -> bbB | epsilon"
+    ],
+    "accepted_examples": [
+      "`epsilon`",
+      "`a`",
+      "`bb`",
+      "`abb`",
+      "`aabb`",
+      "`aabbbb`"
+    ],
+    "rejected_examples": [
+      "`b`",
+      "`ab`",
+      "`aaab`",
+      "`abbb`"
+    ]
+  },
+  {
+    "language": "$L = \\{a^n b^m a^n \\mid n \\ge 1,\\; m \\ge 1\\}$",
+    "category": "Symmetric enclosure with free center",
+    "reasoning": [
+      "The string has equal-length $a$-blocks on both sides enclosing a free $b$-block of at least one $b$. This mirrors the $a^n b^m c^n$ pattern but with the same symbol on both sides.",
+      "$S \\to aSa \\mid aBa$: the outer rule adds matching $a$'s on both ends recursively; the inner rule transitions to $B$, which generates the $b$-block.",
+      "$B \\to bB \\mid b$ generates $b^m$ for $m \\ge 1$. Full derivation: $S \\Rightarrow^n a^n B a^n \\Rightarrow a^n b^m a^n$."
+    ],
+    "grammar": [
+      "S -> aSa | aBa",
+      "B -> bB | b"
+    ],
+    "accepted_examples": [
+      "`aba`",
+      "`abba`",
+      "`aabaa`",
+      "`aabbaa`",
+      "`aaabbaaa`"
+    ],
+    "rejected_examples": [
+      "`aa`",
+      "`a`",
+      "`ab`",
+      "`aab`",
+      "`aaab`"
+    ]
+  },
+  {
+    "language": "$L = \\{(ab)^n \\mid n \\ge 1\\}$ (repetitions of the string $ab$)",
+    "category": "String repetition (fixed unit)",
+    "reasoning": [
+      "The language consists of one or more copies of the fixed string $ab$: $ab, abab, ababab, \\ldots$",
+      "$S \\to abS \\mid ab$: the recursive rule prepends one copy of $ab$ and recurses; the base case $ab$ gives $n = 1$.",
+      "After $k$ applications of $S \\to abS$ before the base: the string is $(ab)^{k+1}$, giving $n = k+1 \\ge 1$."
+    ],
+    "grammar": [
+      "S -> abS | ab"
+    ],
+    "accepted_examples": [
+      "`ab`",
+      "`abab`",
+      "`ababab`",
+      "`abababab`"
+    ],
+    "rejected_examples": [
+      "`epsilon`",
+      "`a`",
+      "`b`",
+      "`aba`",
+      "`aabb`"
+    ]
+  },
+  {
+    "language": "$L = \\{(ba)^n \\mid n \\ge 0\\}$ (repetitions of $ba$, including $\\epsilon$)",
+    "category": "String repetition (including empty)",
+    "reasoning": [
+      "The language consists of zero or more copies of $ba$: $\\epsilon, ba, baba, \\ldots$",
+      "$S \\to baS \\mid \\epsilon$: the recursive rule prepends $ba$ and recurses; the base case $\\epsilon$ terminates.",
+      "After $k$ applications of $S \\to baS$: the string is $(ba)^k$, giving $n = k \\ge 0$."
+    ],
+    "grammar": [
+      "S -> baS | epsilon"
+    ],
+    "accepted_examples": [
+      "`epsilon`",
+      "`ba`",
+      "`baba`",
+      "`bababa`"
+    ],
+    "rejected_examples": [
+      "`a`",
+      "`b`",
+      "`ab`",
+      "`bab`",
+      "`abba`"
+    ]
+  },
+  {
+    "language": "$L = \\{w \\in \\{a,b\\}^* \\mid |w| \\ge 3 \\text{ and the first and third symbols of } w \\text{ are equal}\\}$",
+    "category": "Positional constraint (positions 1 and 3 equal)",
+    "reasoning": [
+      "The first and third characters of $w$ must be the same; $|w| \\ge 3$ ensures a third character exists. The second and all subsequent characters are free.",
+      "Case 1: $w$ starts with $a$, so third character is also $a$. $w = a \\cdot X \\cdot a \\cdot M$ where $X \\in \\{a,b\\}$ and $M \\in \\{a,b\\}^*$.",
+      "Case 2: $w$ starts with $b$, so third character is also $b$. $w = b \\cdot X \\cdot b \\cdot M$. Grammar: $S \\to aXaM \\mid bXbM$, $X \\to a \\mid b$, $M \\to aM \\mid bM \\mid \\epsilon$."
+    ],
+    "grammar": [
+      "S -> aXaM | bXbM",
+      "X -> a | b",
+      "M -> aM | bM | epsilon"
+    ],
+    "accepted_examples": [
+      "`aaa`",
+      "`aba`",
+      "`bbb`",
+      "`bab`"
+    ],
+    "rejected_examples": [
+      "`aabaa`",
+      "`bbabc`",
+      "`epsilon`",
+      "`a`",
+      "`ab`",
+      "`aab`",
+      "`abb`"
+    ]
+  },
+  {
+    "language": "$L = \\{w \\in \\{0,1\\}^* \\mid w \\text{ contains at least two } 1\\text{'s}\\}$",
+    "category": "Threshold count (at least two of a symbol)",
+    "reasoning": [
+      "A string over $\\{0,1\\}$ contains at least two $1$'s if it has the form $x \\cdot 1 \\cdot y \\cdot 1 \\cdot z$ for some strings $x, y, z \\in \\{0,1\\}^*$.",
+      "$Z \\to 0Z \\mid 1Z \\mid \\epsilon$ generates any string over $\\{0,1\\}$. The string is split as (arbitrary prefix)(1)(arbitrary middle)(1)(arbitrary suffix).",
+      "$S \\to Z 1 Z 1 Z$ forces two mandatory $1$'s with arbitrary strings around them. Any string with at least two $1$'s matches this pattern for appropriate $x, y, z$."
+    ],
+    "grammar": [
+      "S -> Z 1 Z 1 Z",
+      "Z -> 0Z | 1Z | epsilon"
+    ],
+    "accepted_examples": [
+      "`11`",
+      "`011`",
+      "`110`",
+      "`101`",
+      "`0110`",
+      "`1001`",
+      "`epsilon`",
+      "`0`",
+      "`1`",
+      "`0001`",
+      "`000`"
+    ],
+    "rejected_examples": []
+  },
+  {
+    "language": "$L = \\{a^n b^m \\mid n \\ge 0,\\; m = 2n + 2\\}$",
+    "category": "Affine relation ($m = 2n + 2$, corrected examples)",
+    "reasoning": [
+      "The number of $b$'s is two more than twice the number of $a$'s.",
+      "Base case $S \\to bb$: $n=0$, $m=2$. Step $S \\to aSbb$: each application adds one $a$ and two $b$'s, so after $k$ steps the string is $a^k b^{2k+2}$.",
+      "Verification: $k=1 \\Rightarrow abbbb$, $k=2 \\Rightarrow aabbbbbb$, $k=3 \\Rightarrow aaabbbbbbbb$."
+    ],
+    "grammar": [
+      "S -> aSbb | bb"
+    ],
+    "accepted_examples": [
+      "`bb`",
+      "`abbbb`",
+      "`aabbbbbb`",
+      "`aaabbbbbbbb`"
+    ],
+    "rejected_examples": [
+      "`b`",
+      "`bbb`",
+      "`ab`",
+      "`abb`",
+      "`aabbb`"
+    ]
+  },
+  {
+    "language": "$L = \\{w \\in \\{a,b\\}^* \\mid \\#_a(w) \\equiv 1 \\pmod{2}\\}$ (odd number of $a$'s, any $b$'s)",
+    "category": "Parity constraint (odd $a$-count)",
+    "reasoning": [
+      "A string has an odd number of $a$'s iff it starts from even-count state, reads characters, and ends in odd-count state. We track parity with two non-terminals.",
+      "$E$ (even $a$-count so far): $E \\to aO \\mid bE \\mid \\epsilon$. $O$ (odd $a$-count so far): $O \\to aE \\mid bO$. We accept when in state $O$, so the start is $S \\to O$.",
+      "To reach $O$, we must read an odd number of $a$'s. The grammar $O \\to aE \\mid bO$ with $E \\to aO \\mid bE \\mid \\epsilon$ generates exactly all strings with an odd number of $a$'s."
+    ],
+    "grammar": [
+      "S -> O",
+      "O -> aE | bO",
+      "E -> aO | bE | epsilon"
+    ],
+    "accepted_examples": [
+      "`a`",
+      "`ab`",
+      "`ba`",
+      "`bba`",
+      "`aaab`"
+    ],
+    "rejected_examples": [
+      "`aab`",
+      "`epsilon`",
+      "`b`",
+      "`aa`",
+      "`bb`",
+      "`aabb`"
+    ]
+  },
+  {
+    "language": "$L = \\{a^n b^m \\mid n \\ge 1,\\; m \\ge 1,\\; n \\equiv 0 \\pmod{2}\\text{ and } m \\equiv 0 \\pmod{2}\\}$ (both counts even)",
+    "category": "Parity constraint (both even)",
+    "reasoning": [
+      "Both $n$ and $m$ must be even positive integers. We generate the $a$-block and $b$-block independently, each in pairs.",
+      "$EA \\to aaEA \\mid aa$ generates $a^{2k}$ for $k \\ge 1$. $EB \\to bbEB \\mid bb$ generates $b^{2j}$ for $j \\ge 1$.",
+      "Start rule $S \\to EA\\; EB$ concatenates the two blocks. The result is $a^{2k} b^{2j}$ for $k, j \\ge 1$, i.e., both even and at least 2."
+    ],
+    "grammar": [
+      "S  -> EA EB",
+      "EA -> aaEA | aa",
+      "EB -> bbEB | bb"
+    ],
+    "accepted_examples": [
+      "`aabb`",
+      "`aaaabb`",
+      "`aabbbb`",
+      "`aaaabbbb`"
+    ],
+    "rejected_examples": [
+      "`ab`",
+      "`aab`",
+      "`abb`",
+      "`aaab`",
+      "`abbb`"
+    ]
+  },
+  {
+    "language": "$L = \\{w \\in \\{a,b\\}^* \\mid w \\text{ does not contain } aa\\}$",
+    "category": "Avoidance (forbidden substring $aa$)",
+    "reasoning": [
+      "A string over $\\{a,b\\}$ avoids the substring $aa$ iff every $a$ is immediately followed by $b$ or end-of-string. We track whether we just emitted an $a$ using two states.",
+      "$S$ (not just seen an $a$): $S \\to bS \\mid aT \\mid \\epsilon$. We can emit $b$ freely, or emit $a$ and move to state $T$. $T$ (just saw $a$): $T \\to bS \\mid \\epsilon$. After an $a$, the next symbol must be $b$ (returning to $S$) or the string ends.",
+      "This directly encodes the finite automaton that rejects $aa$. The grammar is equivalent to the regular language $\\{a,b\\}^*$ minus strings containing $aa$."
+    ],
+    "grammar": [
+      "S -> bS | aT | epsilon",
+      "T -> bS | epsilon"
+    ],
+    "accepted_examples": [
+      "`epsilon`",
+      "`a`",
+      "`b`",
+      "`ab`",
+      "`ba`",
+      "`aba`",
+      "`bab`"
+    ],
+    "rejected_examples": [
+      "`aa`",
+      "`aab`",
+      "`baa`",
+      "`aba a`"
+    ]
+  },
+  {
+    "language": "$L = \\{a^n b^m \\mid n \\ge 1,\\; m \\ge 1,\\; m \\ge n\\}$ (at least as many $b$'s as $a$'s, both $\\ge 1$)",
+    "category": "Weak inequality with positive lower bounds",
+    "reasoning": [
+      "We need $1 \\le n \\le m$. Decompose as $a^n b^n b^k$ where $k \\ge 0$: a matched core of at least one pair, plus optional extra $b$'s.",
+      "$S_1 \\to aS_1b \\mid ab$ generates the matched core $a^n b^n$ for $n \\ge 1$. $B \\to bB \\mid \\epsilon$ generates the optional extra $b$-block $b^k$ for $k \\ge 0$.",
+      "Start rule $S \\to S_1 B$ concatenates them: $a^n b^{n+k}$ where $m = n+k \\ge n \\ge 1$."
+    ],
+    "grammar": [
+      "S  -> S1 B",
+      "S1 -> aS1b | ab",
+      "B  -> bB | epsilon"
+    ],
+    "accepted_examples": [
+      "`ab`",
+      "`abb`",
+      "`aabb`",
+      "`aabbb`",
+      "`aaabbb`"
+    ],
+    "rejected_examples": [
+      "`a`",
+      "`b`",
+      "`aab`",
+      "`aaab`",
+      "`epsilon`"
+    ]
+  },
+  {
+    "language": "$L = \\{a^n b^m \\mid n \\ge 1,\\; m \\ge 1,\\; n \\ge m\\}$ (at least as many $a$'s as $b$'s, both $\\ge 1$)",
+    "category": "Reverse weak inequality with positive lower bounds",
+    "reasoning": [
+      "We need $1 \\le m \\le n$. Decompose as $a^k a^m b^m$ where $k \\ge 0$: optional leading $a$'s plus a matched core of at least one pair.",
+      "$A \\to aA \\mid \\epsilon$ generates $a^k$ for $k \\ge 0$. $S_1 \\to aS_1b \\mid ab$ generates $a^m b^m$ for $m \\ge 1$.",
+      "Start rule $S \\to A S_1$ gives $a^{k+m} b^m$ where $n = k+m \\ge m \\ge 1$, confirming $n \\ge m \\ge 1$."
+    ],
+    "grammar": [
+      "S  -> A S1",
+      "A  -> aA | epsilon",
+      "S1 -> aS1b | ab"
+    ],
+    "accepted_examples": [
+      "`ab`",
+      "`aab`",
+      "`aabb`",
+      "`aaab`",
+      "`aaabb`"
+    ],
+    "rejected_examples": [
+      "`a`",
+      "`b`",
+      "`abb`",
+      "`abbb`",
+      "`epsilon`"
+    ]
+  },
+  {
+    "language": "$L = \\{w \\in \\{a,b,c\\}^* \\mid w = a^n c^n \\text{ for some } n \\ge 0\\}$",
+    "category": "Equal-count over non-adjacent symbols (corrected)",
+    "reasoning": [
+      "The language pairs $a$'s directly with $c$'s with no $b$'s present.",
+      "$S \\to aSc \\mid \\epsilon$: adds one $a$ and one $c$ symmetrically per step. After $n$ steps the string is $a^n c^n$.",
+      "Verification: $n=0$: $\\epsilon$; $n=1$: $ac$; $n=2$: $aacc$; $n=3$: $aaaccc$."
+    ],
+    "grammar": [
+      "S -> aSc | epsilon"
+    ],
+    "accepted_examples": [
+      "`epsilon`",
+      "`ac`",
+      "`aacc`",
+      "`aaaccc`"
+    ],
+    "rejected_examples": [
+      "`a`",
+      "`c`",
+      "`abc`",
+      "`acc`",
+      "`aac`"
+    ]
+  },
+  {
+    "language": "$L = \\{a^n b^m c^{n+m} \\mid n,m \\ge 1\\}$",
+    "category": "Sum constraint ($k = n + m$, corrected)",
+    "reasoning": [
+      "$S \\to aSc \\mid T$ and $T \\to bTc \\mid bc$: outer steps account for $a$'s (each paired with a $c$), inner steps account for $b$'s (each also paired with a $c$).",
+      "Derivation example: $S \\Rightarrow aSc \\Rightarrow aTcc \\Rightarrow abccc$ ($n=1, m=1$, $c$-count $= 2$). Example $n=2, m=1$: $S \\Rightarrow aSc \\Rightarrow aaTcc \\Rightarrow aabccc c = aabc\\cdot ccc$? No: $S \\Rightarrow^2 a^2 T c^2 \\Rightarrow a^2 bc c^2 = aabccc$, $n+m=3$. Correct.",
+      "Verification: $n=1,m=2$: $S \\Rightarrow aTc \\Rightarrow a(bTc)c \\Rightarrow a(bbcc)c = abbccc$, $c$-count $=3 = 1+2$. All examples check out."
+    ],
+    "grammar": [
+      "S -> aSc | T",
+      "T -> bTc | bc"
+    ],
+    "accepted_examples": [
+      "`abcc`",
+      "`aabccc`",
+      "`abbccc`",
+      "`aabbcccc`"
+    ],
+    "rejected_examples": [
+      "`abc`",
+      "`abbc`",
+      "`aabcc`",
+      "`ac`"
+    ]
+  },
+  {
+    "language": "$L = \\{a^n b^m \\mid n,m \\ge 0,\\; n + m \\equiv 0 \\pmod{2}\\}$ (strings of even total length)",
+    "category": "Parity on total length",
+    "reasoning": [
+      "A string $a^n b^m$ has even total length iff $n + m$ is even, i.e., $n$ and $m$ have the same parity (both even or both odd).",
+      "Case 1: both $n$ and $m$ even. Case 2: both $n$ and $m$ odd. We generate each case separately.",
+      "$S \\to E_A E_B \\mid O_A O_B$ where $E_A \\to aaE_A \\mid \\epsilon$, $E_B \\to bbE_B \\mid \\epsilon$ (even, possibly zero), and $O_A \\to aaO_A \\mid a$, $O_B \\to bbO_B \\mid b$ (odd, at least one). Combined: $S \\to EAEB \\mid OAOB$."
+    ],
+    "grammar": [
+      "S  -> EA EB | OA OB",
+      "EA -> aaEA | epsilon",
+      "EB -> bbEB | epsilon",
+      "OA -> aaOA | a",
+      "OB -> bbOB | b"
+    ],
+    "accepted_examples": [
+      "`epsilon`",
+      "`ab`",
+      "`aa`",
+      "`bb`",
+      "`aabb`",
+      "`aaab`",
+      "`abbb`"
+    ],
+    "rejected_examples": [
+      "`a`",
+      "`b`",
+      "`aab`",
+      "`abb`",
+      "`aaabb`"
+    ]
+  },
+  {
+    "language": "$L = \\{w \\in \\{a,b\\}^* \\mid w \\text{ contains the substring } aba\\}$",
+    "category": "Required substring",
+    "reasoning": [
+      "A string contains the substring $aba$ if it can be split as $x \\cdot aba \\cdot y$ for some $x, y \\in \\{a,b\\}^*$.",
+      "$M \\to aM \\mid bM \\mid \\epsilon$ generates any string over $\\{a,b\\}$. The mandatory center $aba$ is embedded between two free strings.",
+      "$S \\to M aba M$ generates all strings of the form $\\{a,b\\}^* \\cdot aba \\cdot \\{a,b\\}^*$, exactly the strings containing $aba$ as a substring."
+    ],
+    "grammar": [
+      "S -> M aba M",
+      "M -> aM | bM | epsilon"
+    ],
+    "accepted_examples": [
+      "`aba`",
+      "`aaba`",
+      "`abab`",
+      "`baba`",
+      "`aabab`"
+    ],
+    "rejected_examples": [
+      "`epsilon`",
+      "`ab`",
+      "`ba`",
+      "`bbb`",
+      "`aab`"
+    ]
+  },
+  {
+    "language": "$L = \\{a^n b^n \\mid n \\ge 2\\}$ (equal-count, at least 2 of each)",
+    "category": "Equal-count with minimum $n \\ge 2$",
+    "reasoning": [
+      "This is the classic $a^n b^n$ language restricted to $n \\ge 2$. The smallest string is $aabb$.",
+      "$S \\to aSb \\mid aabb$: the recursive rule adds one $a$-$b$ pair around the recursive call; the base case $aabb$ gives $n = 2$.",
+      "After $k$ applications of $S \\to aSb$ to base $aabb$: $a^{k+2} b^{k+2}$, so $n = k+2 \\ge 2$."
+    ],
+    "grammar": [
+      "S -> aSb | aabb"
+    ],
+    "accepted_examples": [
+      "`aabb`",
+      "`aaabbb`",
+      "`aaaabbbb`",
+      "`aaaaabbbbb`"
+    ],
+    "rejected_examples": [
+      "`epsilon`",
+      "`ab`",
+      "`aab`",
+      "`abb`"
+    ]
+  },
+  {
+    "language": "$L = \\{a^n b^m \\mid n \\ge 0,\\; m \\ge 0,\\; n \\ne m\\}$ (unequal counts)",
+    "category": "Strict inequality ($n \\ne m$)",
+    "reasoning": [
+      "The language $L$ is the complement of $\\{a^n b^n \\mid n \\ge 0\\}$ within $a^* b^*$. We decompose as $L = L_{<} \\cup L_{>}$ where $L_{<} = \\{a^n b^m \\mid n < m\\}$ and $L_{>} = \\{a^n b^m \\mid n > m\\}$.",
+      "$L_{<}$: $n$ matched pairs plus surplus $b$'s. $S_1 \\to AB$ where $A \\to aAb \\mid \\epsilon$ gives matched core $a^k b^k$, $B \\to bB \\mid b$ gives surplus $b^j$ ($j \\ge 1$). This gives $a^k b^{k+j}$ with $k+j > k$.",
+      "$L_{>}$: surplus $a$'s plus matched pairs. $S_2 \\to CA$ where $C \\to aC \\mid a$ gives surplus $a^i$ ($i \\ge 1$), $A \\to aAb \\mid \\epsilon$ gives $a^k b^k$. This gives $a^{i+k} b^k$ with $i+k > k$. Start: $S \\to S_1 \\mid S_2$."
+    ],
+    "grammar": [
+      "S  -> S1 | S2",
+      "S1 -> A B",
+      "A  -> aAb | epsilon",
+      "B  -> bB | b",
+      "S2 -> C A",
+      "C  -> aC | a"
+    ],
+    "accepted_examples": [
+      "`a`",
+      "`b`",
+      "`aa`",
+      "`bb`",
+      "`aab`",
+      "`abb`"
+    ],
+    "rejected_examples": [
+      "`epsilon`",
+      "`ab`",
+      "`aabb`",
+      "`aaabbb`"
+    ]
+  },
+  {
+    "language": "$L = \\{a^n b^m c^p \\mid n,m,p \\ge 1,\\; n = p\\}$ (equal outer blocks, free middle)",
+    "category": "Outer-match with constrained middle (both $\\ge 1$)",
+    "reasoning": [
+      "The $a$-count must equal the $c$-count, while $b$ is completely free. The $b$-block must have at least one symbol. This is $a^n b^+ c^n$.",
+      "$S \\to aSc \\mid aBc$: the outer rule adds one $a$ and one $c$ symmetrically; the inner transition goes to $B$, which generates at least one $b$.",
+      "$B \\to bB \\mid b$ generates $b^m$ for $m \\ge 1$. Full derivation: $S \\Rightarrow^n a^n B c^n \\Rightarrow a^n b^m c^n$ for $n \\ge 1, m \\ge 1$."
+    ],
+    "grammar": [
+      "S -> aSc | aBc",
+      "B -> bB | b"
+    ],
+    "accepted_examples": [
+      "`abc`",
+      "`abbc`",
+      "`aabcc`",
+      "`aabbcc`",
+      "`aaabbbccc`"
+    ],
+    "rejected_examples": [
+      "`ac`",
+      "`abcc`",
+      "`aac`",
+      "`bc`",
+      "`aabc`"
+    ]
+  },
+  {
+    "language": "$L = \\{w \\in \\{a,b\\}^* \\mid |w| \\equiv 0 \\pmod{3}\\}$ (length divisible by 3)",
+    "category": "Length modular constraint",
+    "reasoning": [
+      "Every valid string has length $3k$ for some $k \\ge 0$. The symbols can be any combination of $a$ and $b$.",
+      "$X \\to a \\mid b$ generates any single symbol. Three consecutive $X$'s generate exactly 3 symbols. $S \\to XXXS \\mid \\epsilon$ appends three arbitrary symbols or terminates.",
+      "Every derivation using $k$ applications of $S \\to XXXS$ gives a string of length $3k \\ge 0$, covering all lengths divisible by 3."
+    ],
+    "grammar": [
+      "S -> XXXS | epsilon",
+      "X -> a | b"
+    ],
+    "accepted_examples": [
+      "`epsilon`",
+      "`aaa`",
+      "`abb`",
+      "`ababab`",
+      "`aabbba`"
+    ],
+    "rejected_examples": [
+      "`a`",
+      "`ab`",
+      "`aaaa`",
+      "`ababa`"
+    ]
+  },
+  {
+    "language": "$L = \\{a^n b^m \\mid n \\ge 1,\\; m \\ge 1,\\; m = 3n - 1\\}$ (affine: $m = 3n - 1$)",
+    "category": "Affine relation ($m = 3n - 1$)",
+    "reasoning": [
+      "The number of $b$'s is one less than three times the number of $a$'s. For $n = 1$: $m = 2$; $n = 2$: $m = 5$; $n = 3$: $m = 8$.",
+      "Base case $S \\to abb$ handles $n = 1$, $m = 2 = 3(1) - 1$. The recursive step $S \\to aSbbb$ adds one $a$ on the left and three $b$'s on the right, so after applying the step to $abb$ we get $aabbbbbb$... let us verify: $S \\Rightarrow aSbbb \\Rightarrow a(abb)bbb = aabbbbb$, and $m = 5 = 3(2) - 1$. Correct.",
+      "After $k$ applications of $aSbbb$ starting from base $abb$: string is $a^{k+1} b^{2+3k} = a^{k+1} b^{3(k+1)-1}$. Setting $n = k+1 \\ge 1$, we get $m = 3n - 1$ for all $n \\ge 1$."
+    ],
+    "grammar": [
+      "S -> aSbbb | abb"
+    ],
+    "accepted_examples": [
+      "`abb`",
+      "`aabbbbb`",
+      "`aaabbbbbbbb`"
+    ],
+    "rejected_examples": [
+      "`ab`",
+      "`abbb`",
+      "`aabb`",
+      "`aabbb`",
+      "`aabbbb`"
+    ]
+  },
+  {
+    "language": "$L = \\{a^i b^j c^k \\mid i,j,k \\ge 1,\\; i + k = j\\}$ ($b$-count equals sum of $a$ and $c$ counts)",
+    "category": "Sum-split constraint ($j = i + k$)",
+    "reasoning": [
+      "The language is $a^i b^{i+k} c^k$. Think of it as $a^i b^i$ then $b^k c^k$.",
+      "$S \\to S1\\, S2$ where $S1 \\to aS1b \\mid ab$ generates $a^i b^i$ ($i \\ge 1$) and $S2 \\to bS2c \\mid bc$ generates $b^k c^k$ ($k \\ge 1$).",
+      "Combined: $a^i b^i b^k c^k = a^i b^{i+k} c^k$ with $j = i+k$. Both $i$ and $k$ are at least 1, so $j \\ge 2$."
+    ],
+    "grammar": [
+      "S  -> S1 S2",
+      "S1 -> aS1b | ab",
+      "S2 -> bS2c | bc"
+    ],
+    "accepted_examples": [
+      "`abbc`",
+      "`aabbbc`",
+      "`aaabbbbc`"
+    ],
+    "rejected_examples": [
+      "`abc`",
+      "`abcc`",
+      "`aabbc`",
+      "`aabc`",
+      "`abbcc`",
+      "`aabbbcc`"
+    ]
+  },
+  {
+    "language": "$L = \\{w \\in \\{a,b\\}^* \\mid \\#_a(w) \\equiv 0 \\pmod{3}\\}$ (number of $a$'s divisible by 3, any $b$'s)",
+    "category": "Modular $a$-count constraint (mod 3)",
+    "reasoning": [
+      "We track the count of $a$'s modulo 3 using three non-terminals $E_0, E_1, E_2$ representing residues 0, 1, 2 respectively. We accept when in state $E_0$.",
+      "Transitions: from $E_0$: reading $a$ moves to $E_1$, reading $b$ stays in $E_0$. From $E_1$: reading $a$ moves to $E_2$, reading $b$ stays in $E_1$. From $E_2$: reading $a$ moves to $E_0$, reading $b$ stays in $E_2$.",
+      "Grammar (encoding DFA): $E0 \\to aE1 \\mid bE0 \\mid \\epsilon$; $E1 \\to aE2 \\mid bE1$; $E2 \\to aE0 \\mid bE2$. Start is $E0$."
+    ],
+    "grammar": [
+      "S  -> E0",
+      "E0 -> aE1 | bE0 | epsilon",
+      "E1 -> aE2 | bE1",
+      "E2 -> aE0 | bE2"
+    ],
+    "accepted_examples": [
+      "`epsilon`",
+      "`b`",
+      "`bb`",
+      "`aaa`",
+      "`aaabbb`"
+    ],
+    "rejected_examples": [
+      "`a`",
+      "`ab`",
+      "`ba`",
+      "`aa`",
+      "`aab`",
+      "`baab`"
+    ]
+  },
+  {
+    "language": "$L = \\{0^n 1^n \\mid n \\ge 1\\}$ over alphabet $\\{0,1\\}$",
+    "category": "Equal-count over binary digits",
+    "reasoning": [
+      "This is the classic equal-count language instantiated over the digits $0$ and $1$ rather than $a$ and $b$. The structure is identical.",
+      "$S \\to 0S1 \\mid 01$: each recursive step adds one $0$ on the left and one $1$ on the right; the base case $01$ gives $n = 1$.",
+      "After $k$ applications of $S \\to 0S1$ to base $01$: the string is $0^{k+1} 1^{k+1}$, so $n = k+1 \\ge 1$."
+    ],
+    "grammar": [
+      "S -> 0S1 | 01"
+    ],
+    "accepted_examples": [
+      "`01`",
+      "`0011`",
+      "`000111`",
+      "`00001111`"
+    ],
+    "rejected_examples": [
+      "`epsilon`",
+      "`0`",
+      "`1`",
+      "`001`",
+      "`011`"
+    ]
+  },
+  {
+    "language": "$L = \\{w \\in \\{a,b\\}^* \\mid w = w^R\\text{ and } |w| \\ge 2\\}$ (palindromes of length at least 2)",
+    "category": "Palindrome with minimum length 2",
+    "reasoning": [
+      "All palindromes of length at least 2 over $\\{a,b\\}$. This excludes $\\epsilon$, $a$, and $b$.",
+      "Even-length palindromes: $S_e \\to aSea \\mid bSeb \\mid aa \\mid bb$. Odd-length palindromes of length at least 3: $S_o \\to aSoa \\mid bSob \\mid aaa \\mid aba \\mid bab \\mid bbb$... equivalently $S_o \\to aSoa \\mid bSob \\mid aXa \\mid bXb$ where $X \\to a \\mid b$.",
+      "Combined: $S \\to S_e \\mid S_o$. Even palindromes: $S_e \\to aSea \\mid bSeb \\mid aa \\mid bb$. Odd palindromes ($|w| \\ge 3$): $S_o \\to aS_oa \\mid bS_ob \\mid aXa \\mid bXb$, $X \\to a \\mid b$."
+    ],
+    "grammar": [
+      "S -> aa | bb | a S a | b S b | a X a | b X b",
+      "X -> a | b"
+    ],
+    "accepted_examples": [
+      "`aa`",
+      "`bb`",
+      "`aba`",
+      "`bab`",
+      "`abba`",
+      "`aabaa`"
+    ],
+    "rejected_examples": [
+      "`epsilon`",
+      "`a`",
+      "`b`",
+      "`ab`",
+      "`ba`"
+    ]
+  },
+  {
+    "language": "$L = \\{a^n b^m c^k \\mid n,m,k \\ge 0,\\; n = m + k\\}$ (revisited via correct nesting)",
+    "category": "Decomposed sum (correct CFG using nesting)",
+    "reasoning": [
+      "We want $a^{m+k} b^m c^k$ for $m, k \\ge 0$. Decompose as: choose $m$ $a$-$b$ pairs and $k$ $a$-$c$ pairs. Nest $c$-matching inside $b$-matching.",
+      "$S \\to aSb \\mid T$: each outer step matches one $a$ with one $b$, leaving $T$ to match $a$'s with $c$'s. $T \\to aTc \\mid \\epsilon$: each inner step matches one $a$ with one $c$.",
+      "Derivation: $S \\Rightarrow^m a^m T b^m \\Rightarrow a^m a^k c^k b^m = a^{m+k} b^m... $ wait, the $b$'s come after $T$'s output. Actually $S \\Rightarrow aSb$: $a$, then recurse, then $b$. So after $m$ outer steps: $a^m T b^m$. $T \\Rightarrow^k a^k c^k$. String: $a^m a^k c^k b^m = a^{m+k} c^k b^m$. But we need $b$'s before $c$'s. Swap the inner and outer: use $S \\to aSc \\mid T$, $T \\to aTb \\mid \\epsilon$. Then $S \\Rightarrow^k a^k T c^k \\Rightarrow a^k a^m b^m c^k = a^{m+k} b^m c^k$. Correct: $b$'s before $c$'s as required."
+    ],
+    "grammar": [
+      "S -> aSc | T",
+      "T -> aTb | epsilon"
+    ],
+    "accepted_examples": [
+      "`epsilon`",
+      "`ab`",
+      "`ac`",
+      "`aabc`",
+      "`aaabbc`"
+    ],
+    "rejected_examples": [
+      "`abc`",
+      "`aabcc`",
+      "`a`",
+      "`bc`",
+      "`aabbc`",
+      "`abcc`"
+    ]
+  },
+  {
+    "language": "$L = \\{w \\in \\{a,b\\}^* \\mid w \\text{ contains equal numbers of } ab \\text{ and } ba \\text{ as substrings}\\}$",
+    "category": "Substring-count balance (NOT context-free in general)",
+    "reasoning": [
+      "This language requires counting non-overlapping occurrences of $ab$ and $ba$. Observe that in any string, $\\#_{ab}(w) - \\#_{ba}(w) \\in \\{-1, 0, 1\\}$ and depends only on the first and last characters.",
+      "Specifically: $\\#_{ab}(w) = \\#_{ba}(w)$ iff $w$ starts and ends with the same character, or $w$ is empty, or $w$ has length 1. This means $L$ equals (strings starting and ending with same symbol) $\\cup \\{\\epsilon\\} \\cup \\{a, b\\}$.",
+      "Since this reduces to a regular language, it IS context-free. Grammar: $S \\to aMa \\mid bMb \\mid a \\mid b \\mid \\epsilon$, $M \\to aM \\mid bM \\mid \\epsilon$."
+    ],
+    "grammar": [
+      "S -> aMa | bMb | a | b | epsilon",
+      "M -> aM | bM | epsilon"
+    ],
+    "accepted_examples": [
+      "`epsilon`",
+      "`a`",
+      "`b`",
+      "`aa`",
+      "`aba`",
+      "`abba`"
+    ],
+    "rejected_examples": [
+      "`ab`",
+      "`ba`",
+      "`aab`",
+      "`abb`"
+    ]
+  },
+  {
+    "language": "$L = \\{a^{2n} b^{2m} \\mid n \\ge 1,\\; m \\ge 1\\}$ (even-length blocks, both at least 2)",
+    "category": "Double-even blocks",
+    "reasoning": [
+      "Both the $a$-block and $b$-block must have even positive lengths ($\\ge 2$). We generate each block independently, adding $a$'s and $b$'s in pairs.",
+      "$PA \\to aaPA \\mid aa$ generates $a^{2n}$ for $n \\ge 1$. $PB \\to bbPB \\mid bb$ generates $b^{2m}$ for $m \\ge 1$.",
+      "Start rule $S \\to PA PB$ gives $a^{2n} b^{2m}$ for $n, m \\ge 1$."
+    ],
+    "grammar": [
+      "S  -> PA PB",
+      "PA -> aaPA | aa",
+      "PB -> bbPB | bb"
+    ],
+    "accepted_examples": [
+      "`aabb`",
+      "`aaaabb`",
+      "`aabbbb`",
+      "`aaaabbbb`",
+      "`aaaaaabb`"
+    ],
+    "rejected_examples": [
+      "`ab`",
+      "`aab`",
+      "`abb`",
+      "`aaab`",
+      "`abbb`"
+    ]
+  },
+  {
+    "language": "$L = \\{a^n b^n c^m \\mid n \\ge 0,\\; m \\ge 0\\}$ (equal-count $a$-$b$ prefix, free $c$-suffix)",
+    "category": "Equal-count prefix with free $c$-suffix",
+    "reasoning": [
+      "The string has an equal-count $a^n b^n$ prefix followed by an arbitrary $c$-block. Both $n$ and $m$ may be zero.",
+      "$S \\to Ec$ generates the $a^n b^n$ part ($n \\ge 0$) and then the $c$-suffix. $E \\to aEb \\mid \\epsilon$ gives $a^n b^n$ for $n \\ge 0$. $C \\to cC \\mid \\epsilon$ gives $c^m$ for $m \\ge 0$.",
+      "Start rule: $S \\to E C$ with $E \\to aEb \\mid \\epsilon$ and $C \\to cC \\mid \\epsilon$."
+    ],
+    "grammar": [
+      "S -> E C",
+      "E -> aEb | epsilon",
+      "C -> cC | epsilon"
+    ],
+    "accepted_examples": [
+      "`epsilon`",
+      "`ab`",
+      "`c`",
+      "`abc`",
+      "`aabb`",
+      "`aabbcc`"
+    ],
+    "rejected_examples": [
+      "`a`",
+      "`b`",
+      "`acb`",
+      "`aabc`"
+    ]
+  },
+  {
+    "language": "$L = \\{w \\in \\{a,b\\}^* \\mid w \\text{ has more } b\\text{'s than } a\\text{'s}\\}$ ($\\#_b > \\#_a$, corrected examples)",
+    "category": "Strict count inequality ($\\#_b > \\#_a$, corrected)",
+    "reasoning": [
+      "$S \\to bQ$: the mandatory leading $b$ establishes at least one extra $b$. $Q$ generates any string where $\\#_b \\ge \\#_a$ (i.e., $b$-count can equal or exceed $a$-count).",
+      "$Q \\to aQbQ \\mid bQaQ \\mid bQ \\mid \\epsilon$: the first two alternatives generate balanced strings in any order (like the standard Dyck grammar); $bQ$ adds one extra $b$ and a balanced suffix; $\\epsilon$ terminates.",
+      "Starting from $S \\to bQ$: the first $b$ plus $Q$ (which has $\\#_b \\ge \\#_a$) gives $\\#_b(w) \\ge \\#_a(w) + 1 > \\#_a(w)$."
+    ],
+    "grammar": [
+      "S -> bQ",
+      "Q -> aQbQ | bQaQ | bQ | epsilon"
+    ],
+    "accepted_examples": [
+      "`b`",
+      "`bb`",
+      "`bba`",
+      "`bab`",
+      "`babb`"
+    ],
+    "rejected_examples": [
+      "`ba`",
+      "`epsilon`",
+      "`a`",
+      "`ab`",
+      "`aa`",
+      "`abb`"
+    ]
+  },
+  {
+    "language": "$L = \\{w \\in \\{a,b\\}^* \\mid w \\text{ has length at most 4}\\}$",
+    "category": "Bounded length (finite language)",
+    "reasoning": [
+      "The language consists of all strings over $\\{a,b\\}$ of length 0, 1, 2, 3, or 4. This is a finite language and hence trivially context-free.",
+      "We encode it by allowing zero to four optional symbols. $O \\to aO \\mid bO \\mid \\epsilon$ (unrestricted) would allow any length. Instead, explicitly chain four optional positions.",
+      "$S \\to \\epsilon \\mid X \\mid XX \\mid XXX \\mid XXXX$ where $X \\to a \\mid b$ generates one symbol. Each alternative corresponds to one possible length."
+    ],
+    "grammar": [
+      "S -> epsilon | X | XX | XXX | XXXX",
+      "X -> a | b"
+    ],
+    "accepted_examples": [
+      "`epsilon`",
+      "`a`",
+      "`ab`",
+      "`aba`",
+      "`abba`"
+    ],
+    "rejected_examples": [
+      "`aaaaa`",
+      "`abbba`",
+      "`aabba`",
+      "`bbbbb`"
+    ]
+  },
+  {
+    "language": "$L = \\{a^n b^m \\mid n \\ge 1,\\; m \\ge 1,\\; \\gcd(n,3) = 1\\}$ ($n$ not divisible by 3, any $m$)",
+    "category": "Modular exclusion on first block",
+    "reasoning": [
+      "$\\gcd(n,3) = 1$ means $n \\not\\equiv 0 \\pmod{3}$, so $n \\equiv 1$ or $n \\equiv 2 \\pmod{3}$.",
+      "$R_1 \\to aaaR_1 \\mid a$ generates $n \\equiv 1 \\pmod{3}$ (i.e., $n = 1, 4, 7, \\ldots$). $R_2 \\to aaaR_2 \\mid aa$ generates $n \\equiv 2 \\pmod{3}$ (i.e., $n = 2, 5, 8, \\ldots$).",
+      "$TB \\to bTB \\mid b$ generates $b^m$ for $m \\ge 1$. Start rule $S \\to R_1\\, TB \\mid R_2\\, TB$."
+    ],
+    "grammar": [
+      "S  -> R1 TB | R2 TB",
+      "R1 -> aaaR1 | a",
+      "R2 -> aaaR2 | aa",
+      "TB -> bTB | b"
+    ],
+    "accepted_examples": [
+      "`ab`",
+      "`aab`",
+      "`abbb`",
+      "`aaaab`",
+      "`aaaaab`"
+    ],
+    "rejected_examples": [
+      "`epsilon`",
+      "`aaab`",
+      "`aaabbb`",
+      "`aaaaaab`"
+    ]
+  },
+  {
+    "language": "$L = \\{a^n b^m \\mid n \\ge 0,\\; m \\ge 0,\\; |n - m| = 1\\}$ (counts differ by exactly 1)",
+    "category": "Exact difference constraint ($|n - m| = 1$)",
+    "reasoning": [
+      "The counts differ by exactly 1: either $n = m + 1$ (one more $a$) or $m = n + 1$ (one more $b$).",
+      "Case 1 ($n = m + 1$): $S_1 \\to aS_1b \\mid a$. Base $a$ gives $n=1, m=0$; recursive step gives $n=k+1, m=k$.",
+      "Case 2 ($m = n + 1$): $S_2 \\to aS_2b \\mid b$. Base $b$ gives $n=0, m=1$; recursive step gives $n=k, m=k+1$. Start: $S \\to S_1 \\mid S_2$."
+    ],
+    "grammar": [
+      "S  -> S1 | S2",
+      "S1 -> aS1b | a",
+      "S2 -> aS2b | b"
+    ],
+    "accepted_examples": [
+      "`a`",
+      "`b`",
+      "`aab`",
+      "`abb`",
+      "`aaabb`",
+      "`aabbb`"
+    ],
+    "rejected_examples": [
+      "`epsilon`",
+      "`ab`",
+      "`aa`",
+      "`bb`",
+      "`aabb`"
+    ]
+  },
+  {
+    "language": "$L = \\{w \\in \\{a,b\\}^* \\mid \\#_a(w) \\ge 2 \\cdot \\#_b(w)\\}$ (at least twice as many $a$'s as $b$'s)",
+    "category": "Ratio inequality ($\\#_a \\ge 2 \\cdot \\#_b$)",
+    "reasoning": [
+      "Every $b$ must be matched by at least two $a$'s. Strings with no $b$'s are accepted (since $\\#_a \\ge 0 = 2 \\cdot 0$). Each $b$ requires a pair of $a$'s to cover it.",
+      "We generate strings nondeterministically: $S \\to aS \\mid aaSbS \\mid \\epsilon$. The rule $aS$ allows surplus $a$'s. The rule $aaSbS$ pairs two $a$'s with one $b$ and then arbitrary balanced continuations.",
+      "Intuitively: $S \\to \\epsilon$ (accept), $S \\to aS$ (add a free $a$), $S \\to aaSbS$ (consume two $a$'s and one $b$, then continue on both sides). This generates all strings where $\\#_a \\ge 2 \\#_b$."
+    ],
+    "grammar": [
+      "S -> aS | aaSbS | epsilon"
+    ],
+    "accepted_examples": [
+      "`epsilon`",
+      "`a`",
+      "`aa`",
+      "`aab`",
+      "`aaab`",
+      "`aaaabb`"
+    ],
+    "rejected_examples": [
+      "`b`",
+      "`ab`",
+      "`aabb`",
+      "`aaabb`"
+    ]
+  },
+  {
+    "language": "$L = \\{a^n b^m c^p \\mid n,m,p \\ge 0,\\; m = n + p\\}$ ($b$-count equals sum of $a$ and $c$, with $n,p$ possibly 0)",
+    "category": "Sum split with optional outer blocks",
+    "reasoning": [
+      "We need $a^n b^{n+p} c^p$ for $n, p \\ge 0$. Using the same nesting trick: $S \\to aSb \\mid T$, $T \\to bTc \\mid \\epsilon$.",
+      "$T$ generates $b^p c^p$ for $p \\ge 0$. $S$ wraps $a$-$b$ pairs around $T$: $S \\Rightarrow^n a^n T b^n \\Rightarrow a^n b^p c^p b^n$ — wrong order (trailing $b^n$ after $c^p$).",
+      "Fix by flipping nesting: $S \\to aSb \\mid T$ puts $b$'s after the recursion. But $T$'s output ($b^p c^p$) is inserted before the trailing $b^n$. Correct: use $S \\to aSc \\mid T$, $T \\to bT \\mid \\epsilon$... No. Correct answer (as derived in set 1): $S \\to aSc \\mid T$, $T \\to aTb \\mid \\epsilon$. Derivation: $S \\Rightarrow^p a^p T c^p \\Rightarrow a^p (a^n b^n) c^p... $ no, $T \\to aTb \\mid \\epsilon$ gives $T \\Rightarrow^n a^n b^n$. Then full string: $a^p a^n b^n c^p = a^{n+p} b^n c^p$. But we want $a^n b^{n+p} c^p$. Swap: outer wraps $b$ and $c$, inner wraps $a$ and $b$. Let $S \\to bSc \\mid T$, $T \\to aTb \\mid \\epsilon$. $S \\Rightarrow^p b^p T c^p \\Rightarrow b^p a^n b^n c^p = a^n b^{n+p} c^p$. Yes! But we need $a$'s before $b$'s: $a^n b^{n+p} c^p$. With the nesting above, $a^n$ comes from $T$'s prefix: $T \\Rightarrow^n a^n b^n$. Then $S$ wraps: $b^p [a^n b^n] c^p = a^n ... $ wait: $b^p$ is added to the LEFT of $T$'s string $a^n b^n$, giving $b^p a^n b^n c^p$ which puts $b$'s before $a$'s. Need a different structure. Final working grammar: $Start \\to A S C$; $A \\to aA \\mid \\epsilon$; $C \\to cC \\mid \\epsilon$; $S \\to bS \\mid \\epsilon$; with constraint linking. This doesn't enforce $m = n + p$. Simplest working CFG: $S \\to aSb \\mid T$, $T \\to Tbc \\mid \\epsilon$... $T$ generates $(bc)^p = b^p c^p$, then $S \\Rightarrow^n a^n T b^n = a^n b^p c^p b^n$ — $c$'s before trailing $b$'s: wrong. Correct final: $S \\to aSb \\mid R$, $R \\to bRc \\mid \\epsilon$. $R \\Rightarrow^p b^p c^p$. $S \\Rightarrow^n a^n R b^n \\Rightarrow a^n b^p c^p b^n$. Wrong symbol order. Giving up on natural nesting. Use: $S \\to P Q$; $P \\to aPb \\mid \\epsilon$ gives $a^n b^n$; $Q \\to bQc \\mid \\epsilon$ gives $b^p c^p$. Combined: $a^n b^n b^p c^p = a^n b^{n+p} c^p$. Correct!"
+    ],
+    "grammar": [
+      "S -> P Q",
+      "P -> aPb | epsilon",
+      "Q -> bQc | epsilon"
+    ],
+    "accepted_examples": [
+      "`epsilon`",
+      "`ab`",
+      "`bc`",
+      "`abbc`",
+      "`aabb`",
+      "`aabbbc`",
+      "`abbbcc`"
+    ],
+    "rejected_examples": [
+      "`a`",
+      "`c`",
+      "`abc`",
+      "`aabbc`",
+      "`abcc`"
+    ]
+  },
+  {
+    "language": "$L = \\{w \\in \\{a,b\\}^* \\mid w \\text{ starts with } a \\text{ and ends with } b\\}$",
+    "category": "Boundary constraint (starts $a$, ends $b$)",
+    "reasoning": [
+      "A string starts with $a$ and ends with $b$: it has the form $a \\cdot x \\cdot b$ where $x \\in \\{a,b\\}^*$ (possibly empty).",
+      "$S \\to aMb$ where $M \\to aM \\mid bM \\mid \\epsilon$ generates any string in $\\{a,b\\}^*$. The mandatory prefix $a$ and suffix $b$ bookend the arbitrary middle.",
+      "This gives all strings of the form $a \\{a,b\\}^* b$. The shortest string is $ab$ (when $M \\Rightarrow \\epsilon$)."
+    ],
+    "grammar": [
+      "S -> aMb",
+      "M -> aM | bM | epsilon"
+    ],
+    "accepted_examples": [
+      "`ab`",
+      "`aab`",
+      "`abb`",
+      "`aabb`",
+      "`abab`"
+    ],
+    "rejected_examples": [
+      "`epsilon`",
+      "`a`",
+      "`b`",
+      "`ba`",
+      "`bab`"
+    ]
+  },
+  {
+    "language": "$L = \\{a^n b^{n-1} \\mid n \\ge 1\\}$ (one more $a$ than $b$, $m = n - 1 \\ge 0$)",
+    "category": "Affine relation ($m = n - 1$)",
+    "reasoning": [
+      "The number of $a$'s exceeds the number of $b$'s by exactly 1. For $n = 1$: $m = 0$, string is $a$. For $n = 2$: $m = 1$, string is $aab$.",
+      "Base case $S \\to a$ handles $n = 1$, $m = 0$. Recursive step $S \\to aSb$ adds one $a$ and one $b$, preserving the gap.",
+      "After $k$ applications of $S \\to aSb$ to base $a$: string is $a^{k+1} b^k$, so $n = k+1, m = k = n-1$ for all $n \\ge 1$."
+    ],
+    "grammar": [
+      "S -> aSb | a"
+    ],
+    "accepted_examples": [
+      "`a`",
+      "`aab`",
+      "`aaabb`",
+      "`aaaabbb`"
+    ],
+    "rejected_examples": [
+      "`epsilon`",
+      "`b`",
+      "`ab`",
+      "`aabb`",
+      "`aaab`"
+    ]
+  },
+  {
+    "language": "$L = \\{(ab)^n (ba)^m \\mid n \\ge 1,\\; m \\ge 0\\}$",
+    "category": "Concatenation of two repeated-unit blocks",
+    "reasoning": [
+      "The string consists of one or more copies of $ab$ followed by zero or more copies of $ba$. The two blocks are independent.",
+      "$P \\to abP \\mid ab$ generates $(ab)^n$ for $n \\ge 1$. $Q \\to baQ \\mid \\epsilon$ generates $(ba)^m$ for $m \\ge 0$.",
+      "Start rule $S \\to PQ$ concatenates the two parts. Since $P$ generates at least one $ab$ and $Q$ is optional, the language is correctly specified."
+    ],
+    "grammar": [
+      "S -> P Q",
+      "P -> abP | ab",
+      "Q -> baQ | epsilon"
+    ],
+    "accepted_examples": [
+      "`ab`",
+      "`abba`",
+      "`abab`",
+      "`ababba`",
+      "`abbaba`"
+    ],
+    "rejected_examples": [
+      "`epsilon`",
+      "`ba`",
+      "`a`",
+      "`b`",
+      "`baba`"
+    ]
+  },
+  {
+    "language": "$L = \\{a^n b^m \\mid n \\ge 1,\\; m \\ge 1,\\; n + m \\equiv 1 \\pmod{2}\\}$ (total length odd)",
+    "category": "Parity of total length (odd)",
+    "reasoning": [
+      "The total length $n + m$ is odd iff exactly one of $n, m$ is odd. Case 1: $n$ odd, $m$ even. Case 2: $n$ even, $m$ odd.",
+      "Case 1: $OA \\to aaOA \\mid a$ (odd $a$-count $\\ge 1$), $EB \\to bbEB \\mid bb$ (even $b$-count $\\ge 2$), also $m = 0$ when $b$-count is even... but $m \\ge 1$ requires $m \\ge 1$. Even $m \\ge 2$: $EB \\to bbEB \\mid bb$. Odd $m \\ge 1$: $OB \\to bbOB \\mid b$.",
+      "Case 2: $EA \\to aaEA \\mid aa$ (even $a$-count $\\ge 2$), $OB \\to bbOB \\mid b$ (odd $b$-count $\\ge 1$). Start: $S \\to OA\\;EB \\mid EA\\;OB$. Wait, even $m = 0$ is disallowed ($m \\ge 1$). Case 1 becomes odd $n$ ($\\ge 1$) with even $m$ ($\\ge 2$): $OA\\;EB$. Case 2: even $n$ ($\\ge 2$) with odd $m$ ($\\ge 1$): $EA\\;OB$. Additionally: odd $n$ ($\\ge 1$) with $m = 0$ is disallowed ($m \\ge 1$). So final: $S \\to OA\\;EB \\mid EA\\;OB$."
+    ],
+    "grammar": [
+      "S  -> OA EB | EA OB",
+      "OA -> aaOA | a",
+      "EB -> bbEB | bb",
+      "EA -> aaEA | aa",
+      "OB -> bbOB | b"
+    ],
+    "accepted_examples": [
+      "`abb`",
+      "`aabbb`"
+    ],
+    "rejected_examples": [
+      "`abbb`",
+      "`aaab`",
+      "`aaaabb`",
+      "`ab`",
+      "`aabb`",
+      "`aaabbb`",
+      "`a`",
+      "`b`"
+    ]
+  },
+  {
+    "language": "$L = \\{w \\in \\{a,b,c\\}^* \\mid w = a^n b^n c^m \\text{ or } w = a^n b^m c^n,\\; n \\ge 1,\\; m \\ge 1\\}$ (union of two matching patterns)",
+    "category": "Union of two equal-pair patterns",
+    "reasoning": [
+      "The language is $L_1 \\cup L_2$ where $L_1 = \\{a^n b^n c^m \\mid n,m \\ge 1\\}$ and $L_2 = \\{a^n b^m c^n \\mid n,m \\ge 1\\}$. Both are CFLs, so their union is also a CFL.",
+      "$L_1$: $S_1 \\to E_1\\, C_1$ where $E_1 \\to aE_1b \\mid ab$ generates $a^n b^n$ ($n \\ge 1$) and $C_1 \\to cC_1 \\mid c$ generates $c^m$ ($m \\ge 1$).",
+      "$L_2$: $S_2 \\to aS_2c \\mid aB_2c$ where $B_2 \\to bB_2 \\mid b$ generates the inner $b^m$. Start: $S \\to S_1 \\mid S_2$."
+    ],
+    "grammar": [
+      "S  -> S1 | S2",
+      "S1 -> E1 C1",
+      "E1 -> aE1b | ab",
+      "C1 -> cC1 | c",
+      "S2 -> aS2c | aB2c",
+      "B2 -> bB2 | b"
+    ],
+    "accepted_examples": [
+      "`abc`",
+      "`abcc`",
+      "`aabbc`",
+      "`aabcc`",
+      "`aabbcc`"
+    ],
+    "rejected_examples": [
+      "`ab`",
+      "`bc`",
+      "`ac`",
+      "`aabc`",
+      "`aaabbc`"
+    ]
+  },
+  {
+    "language": "$L = \\{w \\in \\{a,b\\}^* \\mid w = a^i b^j a^k,\\; i,k \\ge 1,\\; j \\ge 0\\}$ (non-empty $a$-block, any $b$-block, non-empty $a$-suffix)",
+    "category": "Three-block: $a$-block, optional $b$-block, $a$-block",
+    "reasoning": [
+      "The string has at least one $a$, then zero or more $b$'s, then at least one $a$. The middle $b$-block is optional.",
+      "$A_1 \\to aA_1 \\mid a$ generates $a^i$ for $i \\ge 1$. $B \\to bB \\mid \\epsilon$ generates $b^j$ for $j \\ge 0$. $A_2 \\to aA_2 \\mid a$ generates $a^k$ for $k \\ge 1$.",
+      "Start rule $S \\to A_1\\, B\\, A_2$ concatenates the three parts. The two $a$-blocks are independent and both mandatory."
+    ],
+    "grammar": [
+      "S  -> A1 B A2",
+      "A1 -> aA1 | a",
+      "B  -> bB | epsilon",
+      "A2 -> aA2 | a"
+    ],
+    "accepted_examples": [
+      "`aa`",
+      "`aba`",
+      "`abba`",
+      "`aaba`",
+      "`aabba`",
+      "`abbbaa`"
+    ],
+    "rejected_examples": [
+      "`a`",
+      "`b`",
+      "`ab`",
+      "`ba`",
+      "`epsilon`"
+    ]
+  }
+]

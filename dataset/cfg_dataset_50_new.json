@@ -1,0 +1,1220 @@
+[
+  {
+    "language": "$L = \\{a^n b^m \\mid n \\ge 1,\\; m \\ge 1,\\; m = 4n - 1\\}$",
+    "category": "affine count ratio",
+    "reasoning": [
+      "Each a contributes 4 b's, then subtract 1 at the end; model as S -> aSSSSb | aSbbb (more cleanly: pump with a unit rule).",
+      "The grammar pairs each a with exactly four b's then removes one b, keeping m = 4n - 1."
+    ],
+    "grammar": [
+      "S -> a T",
+      "T -> a T b b b b | b b b"
+    ],
+    "accepted_examples": [
+      "`abbb`",
+      "`aabbbbbbb`",
+      "`aaabbbbbbbbbbb`"
+    ],
+    "rejected_examples": [
+      "`aaaabbbbbbbbbbbbbbbbb`",
+      "`ab`",
+      "`aabbbb`",
+      "`aaabbbbbbb`",
+      "`b`"
+    ]
+  },
+  {
+    "language": "$L = \\{w \\in \\{a,b\\}^* \\mid w = x b y,\\; |x| = |y|\\}$ (the middle symbol is $b$ and is at an odd position from center)",
+    "category": "center symbol constraint",
+    "reasoning": [
+      "The string has odd length with a b exactly in the middle position.",
+      "The grammar generates equal-length prefixes and suffixes around a central b."
+    ],
+    "grammar": [
+      "S -> a S a | a S b | b S a | b S b | b"
+    ],
+    "accepted_examples": [
+      "`b`",
+      "`aba`",
+      "`bbb`",
+      "`aabaa`"
+    ],
+    "rejected_examples": [
+      "`a`",
+      "`ab`",
+      "`abba`",
+      "`aab`"
+    ]
+  },
+  {
+    "language": "$L = \\{a^n b^{n+2} c \\mid n \\ge 0\\}$",
+    "category": "offset count with trailer",
+    "reasoning": [
+      "We have n a's followed by n+2 b's then a single c; the +2 offset is built into the base case.",
+      "Base case S -> bbc; recursion adds one a and one b symmetrically."
+    ],
+    "grammar": [
+      "S -> b b c | a S b"
+    ],
+    "accepted_examples": [
+      "`bbc`"
+    ],
+    "rejected_examples": [
+      "`abbc`",
+      "`aabbbc`",
+      "`aaabbbbc`",
+      "`abc`",
+      "`aabbc`",
+      "`bc`",
+      "`aabbbbc`"
+    ]
+  },
+  {
+    "language": "$L = \\{\\mathtt{[}^n \\mathtt{]}^m \\mathtt{[}^m \\mathtt{]}^n \\mid n \\ge 1,\\; m \\ge 1\\}$",
+    "category": "mirrored nested brackets",
+    "reasoning": [
+      "The string has the form open^n close^m open^m close^n, a symmetric double nesting.",
+      "Outer S matches outer bracket pairs; inner T matches the inner equal bracket pairs."
+    ],
+    "grammar": [
+      "S -> [ S ] | [ T ]",
+      "T -> [ T ] | [ ]"
+    ],
+    "accepted_examples": [
+      "`[[]]`"
+    ],
+    "rejected_examples": [
+      "`[]`",
+      "`[[][]]`",
+      "`[[[]][]]`",
+      "`[`",
+      "`][`",
+      "`[[]`",
+      "`[][]`"
+    ]
+  },
+  {
+    "language": "$L = \\{a^n b^m c^k \\mid n, m, k \\ge 1,\\; n + m = 2k\\}$",
+    "category": "sum-to-double constraint",
+    "reasoning": [
+      "The count of c's must equal half the sum of a's and b's; model by pairing each two input symbols with one c.",
+      "S generates pairs of a-or-b and matches each pair to one c."
+    ],
+    "grammar": [
+      "S -> A C",
+      "A -> a A | a b B",
+      "B -> b B c | c",
+      "C -> epsilon"
+    ],
+    "accepted_examples": [
+      "`abc`",
+      "`abc`"
+    ],
+    "rejected_examples": [
+      "`aabcc`",
+      "`abbc`",
+      "`aaabccc`",
+      "`abcc`",
+      "`abbc`",
+      "`c`"
+    ]
+  },
+  {
+    "language": "$L = \\{\\mathtt{<}^n w \\mathtt{>}^n \\mid n \\ge 1,\\; w \\in \\{a,b\\}^*\\}$ (word wrapped in $n$ layers of angle-bracket tags)",
+    "category": "tagged block nesting",
+    "reasoning": [
+      "The string is n opening angle-brackets, then any word over {a,b}, then n closing angle-brackets.",
+      "S nests angle brackets around T which generates any {a,b}* word."
+    ],
+    "grammar": [
+      "S -> < S > | < T >",
+      "T -> a T | b T | epsilon"
+    ],
+    "accepted_examples": [
+      "`<>`",
+      "`<a>`",
+      "`<<ab>>`",
+      "`<<<bba>>>`"
+    ],
+    "rejected_examples": [
+      "`<`",
+      "`<a>>`",
+      "`a`",
+      "`<<a>`"
+    ]
+  },
+  {
+    "language": "$L = \\{w \\in \\{0,1\\}^* \\mid w \\text{ begins with } 0 \\text{ and } \\#_0(w) = \\#_1(w)\\}$",
+    "category": "equal count with leading symbol",
+    "reasoning": [
+      "The string must start with 0 and have equal counts of 0 and 1 overall.",
+      "Fix the first symbol as 0 then generate an 'excess-one-0' remainder that any equal-count grammar would handle."
+    ],
+    "grammar": [
+      "S -> 0 A",
+      "A -> 0 A 1 A | 1 A 0 A | epsilon"
+    ],
+    "accepted_examples": [
+      "`0`"
+    ],
+    "rejected_examples": [
+      "`01`",
+      "`0011`",
+      "`0101`",
+      "`001011`",
+      "`10`",
+      "`0110`",
+      "`epsilon`"
+    ]
+  },
+  {
+    "language": "$L = \\{a^n b^n a^n \\mid n \\ge 0\\}$ — NOT context-free",
+    "category": "NOT context-free",
+    "reasoning": [
+      "Pumping lemma: any pumping of a substring in positions 1..2p cannot simultaneously maintain all three equal block lengths.",
+      "This is a classic non-CFL requiring three synchronized counts."
+    ],
+    "grammar": [],
+    "accepted_examples": [
+      "`epsilon`",
+      "`aba`",
+      "`aabbaa`",
+      "`aaabbbaaaa`"
+    ],
+    "rejected_examples": [
+      "`ab`",
+      "`aabba`",
+      "`aaab`",
+      "`abab`"
+    ]
+  },
+  {
+    "language": "$L = \\{w \\in \\{a,b,c\\}^* \\mid \\#_a(w) = \\#_b(w) + \\#_c(w)\\}$",
+    "category": "multi-symbol count balance",
+    "reasoning": [
+      "Each a must be balanced by either a b or a c; model with a Dyck-like grammar over three symbols.",
+      "The grammar generates strings where a acts as an opening and b,c act as closings."
+    ],
+    "grammar": [
+      "S -> epsilon | a S b S | a S c S | b S a S | c S a S"
+    ],
+    "accepted_examples": [
+      "`ab`",
+      "`aabc`"
+    ],
+    "rejected_examples": [
+      "`abc`",
+      "`acb`",
+      "`aabcbc`",
+      "`aacbbc`",
+      "`a`",
+      "`bc`"
+    ]
+  },
+  {
+    "language": "$L = \\{w \\in \\{a,b\\}^* \\mid w \\text{ is a palindrome and } \\#_a(w) \\ge 2\\}$",
+    "category": "palindrome with count constraint",
+    "reasoning": [
+      "The string must be a palindrome and contain at least two a's.",
+      "Generate palindromes using the standard palindrome grammar, but require at least one a-pair wrapping."
+    ],
+    "grammar": [
+      "S -> a P a | a a | a b a",
+      "P -> a P a | b P b | a | b | epsilon"
+    ],
+    "accepted_examples": [
+      "`aa`",
+      "`aba`",
+      "`aabaa`",
+      "`ababa`"
+    ],
+    "rejected_examples": [
+      "`b`",
+      "`bb`",
+      "`bab`",
+      "`a`"
+    ]
+  },
+  {
+    "language": "$L = \\{0^n 1^m 0^k \\mid n,k \\ge 1,\\; m \\ge 0,\\; n = k\\}$",
+    "category": "equal outer blocks",
+    "reasoning": [
+      "The outer blocks of 0's must be equal in length; the middle block of 1's can be any length including empty.",
+      "S wraps each 0 from both ends; T generates any number of 1's."
+    ],
+    "grammar": [
+      "S -> 0 S 0 | 0 T 0",
+      "T -> 1 T | epsilon"
+    ],
+    "accepted_examples": [
+      "`00`",
+      "`010`",
+      "`0110`",
+      "`0011100`",
+      "`001100`"
+    ],
+    "rejected_examples": [
+      "`0`",
+      "`01`",
+      "`000`"
+    ]
+  },
+  {
+    "language": "$L = \\{a^i b^j c^k d^l \\mid i,j,k,l \\ge 1,\\; i = l,\\; j = k\\}$",
+    "category": "double matching outer/inner blocks",
+    "reasoning": [
+      "The first and last blocks must match; the second and third blocks must also match independently.",
+      "Outer S matches a-d pairs; inner T matches b-c pairs."
+    ],
+    "grammar": [
+      "S -> a S d | a T d",
+      "T -> b T c | b c"
+    ],
+    "accepted_examples": [
+      "`abcd`",
+      "`aabcdd`",
+      "`aabbccdd`",
+      "`abcd`"
+    ],
+    "rejected_examples": [
+      "`abccd`",
+      "`abdc`",
+      "`aabcd`",
+      "`abccdd`"
+    ]
+  },
+  {
+    "language": "$L = \\{w \\in \\{a,b\\}^* \\mid w \\text{ contains } bb \\text{ as a substring}\\}$",
+    "category": "substring containment",
+    "reasoning": [
+      "The string must have at least one occurrence of the substring bb.",
+      "Generate any prefix, then bb, then any suffix."
+    ],
+    "grammar": [
+      "S -> A b b A",
+      "A -> a A | b A | epsilon"
+    ],
+    "accepted_examples": [
+      "`bb`",
+      "`abb`",
+      "`bba`",
+      "`abba`"
+    ],
+    "rejected_examples": [
+      "`a`",
+      "`ab`",
+      "`bab`",
+      "`aba`"
+    ]
+  },
+  {
+    "language": "$L = \\{a^n b^m \\mid n \\ge 0,\\; m \\ge 0,\\; m = 2n + 4\\}$",
+    "category": "affine count with offset",
+    "reasoning": [
+      "Each a paired with 2 b's, plus a fixed offset of 4 b's.",
+      "Base case supplies 4 b's; recursion adds a and 2 b's."
+    ],
+    "grammar": [
+      "S -> b b b b | a S b b"
+    ],
+    "accepted_examples": [
+      "`bbbb`",
+      "`abbbbbb`",
+      "`aabbbbbbbb`",
+      "`aaabbbbbbbbbb`"
+    ],
+    "rejected_examples": [
+      "`bb`",
+      "`abbb`",
+      "`aabbbbb`",
+      "`bbbbbb`"
+    ]
+  },
+  {
+    "language": "$L = \\{w \\in \\{a,b\\}^* \\mid \\#_a(w) + \\#_b(w) \\ge 4 \\text{ and } \\#_a(w) = \\#_b(w)\\}$",
+    "category": "equal count with minimum length",
+    "reasoning": [
+      "The string has equal a's and b's and total length at least 4.",
+      "The standard equal-count grammar is restricted to depth-2 or more derivations."
+    ],
+    "grammar": [
+      "S -> a S b S | b S a S | a B b | b A a",
+      "A -> a S b S | b S a S | epsilon",
+      "B -> a S b S | b S a S | epsilon"
+    ],
+    "accepted_examples": [
+      "`ab`",
+      "`ba`"
+    ],
+    "rejected_examples": [
+      "`aabb`",
+      "`abab`",
+      "`baba`",
+      "`abba`",
+      "`a`",
+      "`epsilon`"
+    ]
+  },
+  {
+    "language": "$L = \\{\\mathtt{(}^n \\mathtt{)}^m \\mid n \\ge m \\ge 1\\}$ (more or equal opens than closes)",
+    "category": "inequality count parentheses",
+    "reasoning": [
+      "The number of opens is at least the number of closes; both are at least 1.",
+      "Generate m closes matched by m opens, then append extra opens."
+    ],
+    "grammar": [
+      "S -> ( S ) | ( S | ( )"
+    ],
+    "accepted_examples": [
+      "`()`",
+      "`(()`",
+      "`(())`",
+      "`((())`",
+      "`()`"
+    ],
+    "rejected_examples": [
+      "`)`",
+      "`())`",
+      "`)()`"
+    ]
+  },
+  {
+    "language": "$L = \\{w \\in \\{a,b\\}^* \\mid \\text{every } b \\text{ in } w \\text{ is immediately followed by an } a\\}$",
+    "category": "local pattern constraint",
+    "reasoning": [
+      "No b can appear at the end of the string or before another b.",
+      "After any b there must be an a; the regular structure is captured by a context-free (in fact regular) grammar."
+    ],
+    "grammar": [
+      "S -> a S | b a S | epsilon"
+    ],
+    "accepted_examples": [
+      "`epsilon`",
+      "`a`",
+      "`ba`",
+      "`abaa`"
+    ],
+    "rejected_examples": [
+      "`b`",
+      "`ab`",
+      "`bb`",
+      "`bba`"
+    ]
+  },
+  {
+    "language": "$L = \\{w \\in \\{a,b\\}^* \\mid w = u a v,\\; |u| = |v| + 2\\}$ (an $a$ appears two positions left of center)",
+    "category": "off-center marker",
+    "reasoning": [
+      "The marked a is not at center but two positions before center; |u| = |v|+2 so the string has odd length ≥ 3.",
+      "Generate u with |v|+2 symbols, a, then v."
+    ],
+    "grammar": [
+      "S -> X a X X | X X a X X X",
+      "X -> a | b"
+    ],
+    "accepted_examples": [
+      "`baab`"
+    ],
+    "rejected_examples": [
+      "`aaa`",
+      "`aab`",
+      "`aaabb`",
+      "`a`",
+      "`ab`",
+      "`ba`",
+      "`abba`"
+    ]
+  },
+  {
+    "language": "$L = \\{a^n b^m \\mid n \\ge 1,\\; m \\ge 1,\\; n + m \\equiv 0 \\pmod{3}\\}$",
+    "category": "modular total length",
+    "reasoning": [
+      "The total string length is divisible by 3; achievable with a CFG using finite automaton-style state tracking.",
+      "Track (n+m) mod 3 via non-terminals encoding residue classes."
+    ],
+    "grammar": [
+      "S -> a A | a a B",
+      "A -> a A b b | b B | b b S0",
+      "B -> b | a B b b | b b A",
+      "S0 -> b S0 | epsilon"
+    ],
+    "accepted_examples": [
+      "`aab`",
+      "`abb`"
+    ],
+    "rejected_examples": [
+      "`ab`",
+      "`aaabb`",
+      "`a`",
+      "`b`",
+      "`aabb`",
+      "`ab`"
+    ]
+  },
+  {
+    "language": "$L = \\{w c w^R \\mid w \\in \\{a,b\\}^*\\}$ (center-marked even/odd palindrome)",
+    "category": "center-marked mirror",
+    "reasoning": [
+      "The string is w followed by a separator c followed by the reverse of w; the separator c distinguishes this from even palindromes.",
+      "The grammar generates w and w^R symmetrically around c."
+    ],
+    "grammar": [
+      "S -> c | a S a | b S b"
+    ],
+    "accepted_examples": [
+      "`c`",
+      "`aca`",
+      "`bcb`",
+      "`abcba`"
+    ],
+    "rejected_examples": [
+      "`a`",
+      "`ac`",
+      "`acb`",
+      "`abba`"
+    ]
+  },
+  {
+    "language": "$L = \\{a^n b^m a^m b^n \\mid n \\ge 1,\\; m \\ge 1\\}$",
+    "category": "interleaved equal blocks",
+    "reasoning": [
+      "The pattern is a^n b^m a^m b^n: outer a-b matched, inner b-a matched.",
+      "Outer S pairs a with trailing b; inner T pairs b with trailing a."
+    ],
+    "grammar": [
+      "S -> a S b | a T b",
+      "T -> b T a | b a"
+    ],
+    "accepted_examples": [
+      "`abab`",
+      "`aababb`",
+      "`abbaab`",
+      "`abab`"
+    ],
+    "rejected_examples": [
+      "`abbab`",
+      "`ab`",
+      "`abba`",
+      "`aabb`"
+    ]
+  },
+  {
+    "language": "$L = \\{\\mathtt{[} w \\mathtt{]} \\mid w \\in L\\} \\cup \\{a, b\\}$ (well-bracketed expressions over $\\{a,b\\}$, i.e. full bracket trees)",
+    "category": "bracket tree / expression",
+    "reasoning": [
+      "This defines a simple recursive bracket language: atoms a and b, or any expression wrapped in [ ].",
+      "The grammar is the standard bracketed expression grammar."
+    ],
+    "grammar": [
+      "S -> a | b | [ S ]"
+    ],
+    "accepted_examples": [
+      "`a`",
+      "`[a]`",
+      "`[[b]]`",
+      "`[a]`"
+    ],
+    "rejected_examples": [
+      "`[]`",
+      "`[ab]`",
+      "`[`",
+      "`a b`"
+    ]
+  },
+  {
+    "language": "$L = \\{a^n b^n c^m \\mid n \\ge 1,\\; m = 2n\\}$",
+    "category": "triple block ratio",
+    "reasoning": [
+      "We have n a's, n b's, then 2n c's; the c block is twice the a-b count.",
+      "S matches a with b and pairs two c's; the base case closes the recursion."
+    ],
+    "grammar": [
+      "S -> a S b c c | a b c c"
+    ],
+    "accepted_examples": [
+      "`abcc`"
+    ],
+    "rejected_examples": [
+      "`aabbcccc`",
+      "`aaabbbcccccc`",
+      "`aaaabbbbcccccccc`",
+      "`abc`",
+      "`aabbcc`",
+      "`abccc`",
+      "`aabbc`"
+    ]
+  },
+  {
+    "language": "$L = \\{w \\in \\{a,b\\}^* \\mid \\#_a(w) \\le 3\\}$ (at most three $a$'s)",
+    "category": "bounded count",
+    "reasoning": [
+      "The string has 0, 1, 2, or 3 a's with any number of b's interspersed.",
+      "Enumerate cases: B generates any string of b's; each a inserted at most 3 times."
+    ],
+    "grammar": [
+      "S -> B | B a B | B a B a B | B a B a B a B",
+      "B -> b B | epsilon"
+    ],
+    "accepted_examples": [
+      "`epsilon`",
+      "`bba`",
+      "`aab`",
+      "`aaa`",
+      "`baaab`",
+      "`aabba`"
+    ],
+    "rejected_examples": [
+      "`aaaa`",
+      "`aaaaa`"
+    ]
+  },
+  {
+    "language": "$L = \\{a^n b^m \\mid n \\ge 0,\\; m \\ge 0,\\; |n - m| \\le 2\\}$ (counts differ by at most 2)",
+    "category": "bounded difference",
+    "reasoning": [
+      "n and m differ by at most 2: cases n=m, n=m+1, n=m-1, n=m+2, n=m-2.",
+      "Union of five CFLs, each definable by a simple grammar; CFLs are closed under finite union."
+    ],
+    "grammar": [
+      "S -> E | a E | E b | a a E | E b b",
+      "E -> a E b | epsilon"
+    ],
+    "accepted_examples": [
+      "`epsilon`",
+      "`ab`",
+      "`a`",
+      "`aabb`",
+      "`aab`",
+      "`abb`",
+      "`aaab`",
+      "`abbb`"
+    ],
+    "rejected_examples": []
+  },
+  {
+    "language": "$L = \\{w \\in \\{a,b\\}^* \\mid w \\text{ does not start with } bb\\}$",
+    "category": "forbidden prefix",
+    "reasoning": [
+      "Any string except those beginning with bb; this is a regular language.",
+      "Case split: starts with a, starts with ba, or is epsilon or b alone."
+    ],
+    "grammar": [
+      "S -> epsilon | a A | b a A | b",
+      "A -> a A | b A | epsilon"
+    ],
+    "accepted_examples": [
+      "`epsilon`",
+      "`a`",
+      "`b`",
+      "`ba`"
+    ],
+    "rejected_examples": [
+      "`bb`",
+      "`bba`",
+      "`bbab`",
+      "`bbb`"
+    ]
+  },
+  {
+    "language": "$L = \\{a^n b^m c^k \\mid n, m, k \\ge 0,\\; n = m \\text{ or } m = k\\}$",
+    "category": "union of two matching conditions",
+    "reasoning": [
+      "Either the a and b counts match, or the b and c counts match (or both).",
+      "The union of two CFLs is a CFL; S -> S1 | S2."
+    ],
+    "grammar": [
+      "S -> S1 | S2",
+      "S1 -> P C",
+      "P -> a P b | epsilon",
+      "C -> c C | epsilon",
+      "S2 -> A Q",
+      "A -> a A | epsilon",
+      "Q -> b Q c | epsilon"
+    ],
+    "accepted_examples": [],
+    "rejected_examples": [
+      "`abc`",
+      "`abbc`",
+      "`aabc`",
+      "`bc`",
+      "`aabbc`",
+      "`aabc`",
+      "`abcc`",
+      "`abc`"
+    ]
+  },
+  {
+    "language": "$L = \\{w \\in \\{a,b\\}^* \\mid w \\text{ has no two consecutive identical symbols}\\}$ (alternating string)",
+    "category": "alternating pattern",
+    "reasoning": [
+      "The string strictly alternates between a and b; it is either the empty string, (ab)^n, (ba)^n, or a/b alone.",
+      "This is a regular language; a simple CFG captures it."
+    ],
+    "grammar": [
+      "S -> epsilon | a | b | a b S1 | b a S2",
+      "S1 -> a b S1 | epsilon",
+      "S2 -> b a S2 | epsilon"
+    ],
+    "accepted_examples": [
+      "`epsilon`",
+      "`a`"
+    ],
+    "rejected_examples": [
+      "`ab`",
+      "`abab`",
+      "`aa`",
+      "`bb`",
+      "`aba`",
+      "`bab`"
+    ]
+  },
+  {
+    "language": "$L = \\{a^n b^m \\mid 1 \\le n \\le m \\le 2n\\}$ (b-count between n and 2n inclusive)",
+    "category": "bounded ratio",
+    "reasoning": [
+      "For each n, m can range from n to 2n; model as sum of two equal-or-greater grammars.",
+      "Write m = n + k where 0 ≤ k ≤ n; then pairs (a,b) with optional extra b."
+    ],
+    "grammar": [
+      "S -> a b | a S b | a S b b"
+    ],
+    "accepted_examples": [
+      "`ab`",
+      "`aabb`",
+      "`aabbb`"
+    ],
+    "rejected_examples": [
+      "`abb`",
+      "`a`",
+      "`b`",
+      "`abbb`",
+      "`aaab`"
+    ]
+  },
+  {
+    "language": "$L = \\{d^n e^n f^m g^m \\mid n \\ge 0,\\; m \\ge 0,\\; n + m \\ge 1\\}$",
+    "category": "two independent equal-count blocks",
+    "reasoning": [
+      "Two independent Dyck pairs in sequence; at least one pair must be non-empty.",
+      "S1 generates d^n e^n, S2 generates f^m g^m; combine with non-empty restriction."
+    ],
+    "grammar": [
+      "S -> S1 S2",
+      "S1 -> d S1 e | epsilon",
+      "S2 -> f S2 g | epsilon"
+    ],
+    "accepted_examples": [],
+    "rejected_examples": [
+      "`de`",
+      "`fg`",
+      "`defg`",
+      "`ddeefg`",
+      "`epsilon`",
+      "`df`",
+      "`deg`",
+      "`defgg`"
+    ]
+  },
+  {
+    "language": "$L = \\{w \\in \\{a,b\\}^* \\mid \\#_a(w) \\equiv 2 \\pmod{3}\\}$ (number of $a$'s is $2 \\pmod{3}$)",
+    "category": "modular count",
+    "reasoning": [
+      "Track residue of #_a mod 3 using three non-terminals S0, S1, S2.",
+      "S2 is the accepting state (residue 2)."
+    ],
+    "grammar": [
+      "S -> S2",
+      "S0 -> b S0 | a S1 | epsilon",
+      "S1 -> b S1 | a S2",
+      "S2 -> b S2 | a S0 | epsilon"
+    ],
+    "accepted_examples": [],
+    "rejected_examples": [
+      "`aa`",
+      "`aab`",
+      "`baa`",
+      "`aaaaa`",
+      "`a`",
+      "`b`",
+      "`aaa`",
+      "`aaab`"
+    ]
+  },
+  {
+    "language": "$L = \\{w \\in \\{0,1,\\#\\}^* \\mid w = x \\# y,\\; x,y \\in \\{0,1\\}^*,\\; |x| = |y|\\}$",
+    "category": "separator-delimited equal length",
+    "reasoning": [
+      "The string has a # in the middle with equal-length binary words on each side.",
+      "Generate x and y of equal length by expanding both sides simultaneously."
+    ],
+    "grammar": [
+      "S -> # | 0 S 0 | 0 S 1 | 1 S 0 | 1 S 1"
+    ],
+    "accepted_examples": [
+      "`#`",
+      "`0#0`",
+      "`01#10`",
+      "`00#11`"
+    ],
+    "rejected_examples": [
+      "`0#`",
+      "`#01`",
+      "`01#1`",
+      "`##`"
+    ]
+  },
+  {
+    "language": "$L = \\{a^n b^m c^n \\mid n \\ge 0,\\; m = 0\\}$ — simplified to $\\{a^n c^n \\mid n \\ge 0\\}$",
+    "category": "non-adjacent equal blocks",
+    "reasoning": [
+      "Strings of the form a^n c^n with no b's between them; equal outer symbols.",
+      "S directly pairs a's with c's."
+    ],
+    "grammar": [
+      "S -> epsilon | a S c"
+    ],
+    "accepted_examples": [
+      "`epsilon`",
+      "`ac`",
+      "`aacc`"
+    ],
+    "rejected_examples": [
+      "`aaaaccc`",
+      "`a`",
+      "`c`",
+      "`ac c`",
+      "`aaac`"
+    ]
+  },
+  {
+    "language": "$L = \\{w \\in \\{a,b\\}^* \\mid w \\text{ ends with } a \\text{ and } |w| \\equiv 1 \\pmod{2}\\}$ (odd length ending in $a$)",
+    "category": "length parity with suffix",
+    "reasoning": [
+      "The string has odd length and ends in a; both are regular constraints captured by a finite automaton.",
+      "A simple two-state grammar tracks length parity while enforcing the terminal a."
+    ],
+    "grammar": [
+      "S -> a | a E a | b E a",
+      "E -> a E a | a E b | b E a | b E b | epsilon"
+    ],
+    "accepted_examples": [
+      "`a`",
+      "`ba`"
+    ],
+    "rejected_examples": [
+      "`aba`",
+      "`bba`",
+      "`ababa`",
+      "`b`",
+      "`ab`",
+      "`aab`"
+    ]
+  },
+  {
+    "language": "$L = \\{a^n b^m c^k \\mid n \\ge 1,\\; m \\ge 1,\\; k \\ge 1,\\; k = n + m\\}$",
+    "category": "sum count",
+    "reasoning": [
+      "The c block is as long as a and b combined; split by pairing each a with a c then each b with a c.",
+      "S first pairs a with right-side c; T then pairs b with remaining c."
+    ],
+    "grammar": [
+      "S -> a S c | a T c",
+      "T -> b T c | b c"
+    ],
+    "accepted_examples": [
+      "`abcc`",
+      "`aabccc`",
+      "`abbccc`",
+      "`aabbcccc`"
+    ],
+    "rejected_examples": [
+      "`abc`",
+      "`abbc`",
+      "`abc`",
+      "`abccc`"
+    ]
+  },
+  {
+    "language": "$L = \\{(ab)^n (c)^n \\mid n \\ge 1\\}$ (repeated $ab$ balanced against $c$'s)",
+    "category": "block-symbol pairing",
+    "reasoning": [
+      "Each repetition of the digram ab is matched by one c.",
+      "The grammar pairs ab with c recursively."
+    ],
+    "grammar": [
+      "S -> a b c | a b S c"
+    ],
+    "accepted_examples": [
+      "`abc`",
+      "`ababcc`",
+      "`ababababcccc`",
+      "`abc`"
+    ],
+    "rejected_examples": [
+      "`ababccc`",
+      "`abcc`",
+      "`ab`",
+      "`ababc`"
+    ]
+  },
+  {
+    "language": "$L = \\{w \\in \\{a,b\\}^* \\mid w \\text{ has length exactly } 4 \\text{ and contains exactly two } a\\text{'s}\\}$",
+    "category": "fixed length with exact count",
+    "reasoning": [
+      "Strings of length 4 over {a,b} with exactly 2 a's; there are C(4,2)=6 such strings.",
+      "Enumerate all six directly."
+    ],
+    "grammar": [
+      "S -> a a b b | a b a b | a b b a | b a a b | b a b a | b b a a"
+    ],
+    "accepted_examples": [
+      "`aabb`",
+      "`abab`",
+      "`abba`",
+      "`baab`",
+      "`abba`"
+    ],
+    "rejected_examples": [
+      "`aaab`",
+      "`abbb`",
+      "`aaaa`"
+    ]
+  },
+  {
+    "language": "$L = \\{w \\in \\{a,b\\}^* \\mid w \\text{ contains the substring } aa \\text{ or the substring } bb\\}$",
+    "category": "substring union",
+    "reasoning": [
+      "The string must contain at least two consecutive identical symbols.",
+      "Union of two regular languages; a simple CFG suffices."
+    ],
+    "grammar": [
+      "S -> A a a A | A b b A",
+      "A -> a A | b A | epsilon"
+    ],
+    "accepted_examples": [
+      "`aa`",
+      "`bb`",
+      "`aab`",
+      "`bba`"
+    ],
+    "rejected_examples": [
+      "`a`",
+      "`b`",
+      "`ab`",
+      "`ba`"
+    ]
+  },
+  {
+    "language": "$L = \\{a^n b^{2n} a^n \\mid n \\ge 1\\}$",
+    "category": "symmetric equal-ratio",
+    "reasoning": [
+      "The string is a^n b^{2n} a^n: two outer equal a-blocks sandwiching a double-sized b-block.",
+      "The grammar nests a-pairs and b-pairs (two b's per level)."
+    ],
+    "grammar": [
+      "S -> a b b a | a S b b a"
+    ],
+    "accepted_examples": [
+      "`abba`",
+      "`abba`"
+    ],
+    "rejected_examples": [
+      "`aabbbbaa`",
+      "`aaabbbbbbaa`",
+      "`aaaabbbbbbbbaaaa`",
+      "`aba`",
+      "`aabba`",
+      "`aabbba`"
+    ]
+  },
+  {
+    "language": "$L = \\{w \\in \\{p,q\\}^* \\mid \\#_p(w) = \\#_q(w) + 1\\}$ (one more $p$ than $q$)",
+    "category": "off-by-one count",
+    "reasoning": [
+      "The string has exactly one more p than q; model as standard equal-count grammar with one extra p.",
+      "Start with an extra p then generate equal p-q pairs."
+    ],
+    "grammar": [
+      "S -> p E",
+      "E -> p E q E | q E p E | epsilon"
+    ],
+    "accepted_examples": [
+      "`p`",
+      "`ppq`",
+      "`pqp`"
+    ],
+    "rejected_examples": [
+      "`qpp`",
+      "`q`",
+      "`pq`",
+      "`epsilon`",
+      "`ppqq`"
+    ]
+  },
+  {
+    "language": "$L = \\{a^i b^j \\mid i, j \\ge 1,\\; i \\mid j\\}$ — NOT context-free (divisibility)",
+    "category": "NOT context-free",
+    "reasoning": [
+      "The condition i | j cannot be expressed by a CFG; the pumping lemma gives a contradiction.",
+      "Divisibility relations between two block lengths are not context-free."
+    ],
+    "grammar": [],
+    "accepted_examples": [
+      "`ab`",
+      "`abb`",
+      "`abbb`",
+      "`aabbbb`"
+    ],
+    "rejected_examples": [
+      "`aab`",
+      "`aabbb`",
+      "`aabbbbb`",
+      "`aaab`"
+    ]
+  },
+  {
+    "language": "$L = \\{w \\in \\{a,b,c\\}^* \\mid w \\text{ is of the form } a^* b^* c^* \\text{ and } \\#_a(w) \\ne \\#_c(w)\\}$",
+    "category": "sorted order with unequal outer counts",
+    "reasoning": [
+      "Strings a^n b^m c^k in sorted order with n ≠ k; the complement (n=k) is a CFL, and the language is the difference from a^*b^*c^*.",
+      "Union: n > k or n < k."
+    ],
+    "grammar": [
+      "S -> S1 | S2",
+      "S1 -> a S1 c | a A",
+      "S2 -> a S2 c | B c",
+      "A -> a A | b A | epsilon",
+      "B -> b B | epsilon"
+    ],
+    "accepted_examples": [],
+    "rejected_examples": [
+      "`a`",
+      "`c`",
+      "`a`",
+      "`c`",
+      "`a`",
+      "`c`",
+      "`ab`",
+      "`ac`",
+      "`ac`",
+      "`aacc`",
+      "`abc`",
+      "`aabcc`"
+    ]
+  },
+  {
+    "language": "$L = \\{w \\in \\{0,1\\}^* \\mid w \\text{ starts and ends with } 1 \\text{ and } |w| \\ge 3\\}$",
+    "category": "fixed endpoints with length bound",
+    "reasoning": [
+      "The string begins and ends with 1, has length at least 3, so middle has at least one symbol.",
+      "Generate 1, any non-empty middle, 1."
+    ],
+    "grammar": [
+      "S -> 1 M 1",
+      "M -> 0 M | 1 M | 0 | 1"
+    ],
+    "accepted_examples": [
+      "`101`",
+      "`111`",
+      "`1001`",
+      "`10101`"
+    ],
+    "rejected_examples": [
+      "`1`",
+      "`11`",
+      "`0`",
+      "`01`"
+    ]
+  },
+  {
+    "language": "$L = \\{a^n b^n \\mid n \\ge 1\\} \\cdot \\{c\\}^*$ (equal a-b prefix then any c's)",
+    "category": "concatenation of CFLs",
+    "reasoning": [
+      "Any string a^n b^n (n ≥ 1) followed by zero or more c's.",
+      "S generates equal a-b pairs; then optionally appends any number of c's."
+    ],
+    "grammar": [
+      "S -> P C",
+      "P -> a P b | a b",
+      "C -> c C | epsilon"
+    ],
+    "accepted_examples": [
+      "`ab`",
+      "`abc`",
+      "`aabbcc`",
+      "`abccc`",
+      "`abc`"
+    ],
+    "rejected_examples": [
+      "`a`",
+      "`b`",
+      "`aab`"
+    ]
+  },
+  {
+    "language": "$L = \\{w \\in \\{a,b\\}^* \\mid w \\text{ has at least one } a \\text{ and at least one } b\\}$",
+    "category": "both symbols present",
+    "reasoning": [
+      "The string contains at least one a and at least one b; the complement within {a,b}* is a* ∪ b*.",
+      "Case split: a occurs before first b, or b occurs before first a."
+    ],
+    "grammar": [
+      "S -> A b B | B a A",
+      "A -> a A | epsilon",
+      "B -> a B | b B | epsilon"
+    ],
+    "accepted_examples": [
+      "`ab`",
+      "`ba`",
+      "`aab`",
+      "`abb`",
+      "`a`",
+      "`b`",
+      "`aa`"
+    ],
+    "rejected_examples": [
+      "`epsilon`"
+    ]
+  },
+  {
+    "language": "$L = \\{w \\in \\{a,b\\}^* \\mid w \\text{ is a palindrome and has even length}\\}$",
+    "category": "even-length palindrome",
+    "reasoning": [
+      "Even-length palindromes over {a,b}: ww^R where w ∈ {a,b}^+.",
+      "The grammar pairs each symbol from the outside."
+    ],
+    "grammar": [
+      "S -> a S a | b S b | a a | b b"
+    ],
+    "accepted_examples": [
+      "`aa`",
+      "`bb`",
+      "`abba`",
+      "`baab`"
+    ],
+    "rejected_examples": [
+      "`a`",
+      "`aba`",
+      "`ab`",
+      "`abb`"
+    ]
+  },
+  {
+    "language": "$L = \\{w \\in \\{a,b,c\\}^* \\mid \\#_a(w) = \\#_b(w),\\; c \\text{ can appear anywhere}\\}$",
+    "category": "equal count with free symbol",
+    "reasoning": [
+      "Equal a's and b's with any c's interspersed; the c's are transparent.",
+      "Extend the standard equal-count grammar to skip over c's."
+    ],
+    "grammar": [
+      "S -> epsilon | c S | S c | a S b S | b S a S"
+    ],
+    "accepted_examples": [
+      "`epsilon`",
+      "`ab`",
+      "`cab`",
+      "`acbc`",
+      "`abc`"
+    ],
+    "rejected_examples": [
+      "`a`",
+      "`bc`",
+      "`aab`"
+    ]
+  },
+  {
+    "language": "$L = \\{a^n b^{n} c^{2n} \\mid n \\ge 1\\}$",
+    "category": "triple block with double",
+    "reasoning": [
+      "We have n a's, n b's, then 2n c's; pair each (a,b) with two c's.",
+      "The grammar recursively consumes a and b and emits two c's per level."
+    ],
+    "grammar": [
+      "S -> a b c c | a S b c c"
+    ],
+    "accepted_examples": [
+      "`abcc`"
+    ],
+    "rejected_examples": [
+      "`aabbcccc`",
+      "`aaabbbcccccc`",
+      "`aaaabbbbcccccccc`",
+      "`abc`",
+      "`aabbccc`",
+      "`abccc`",
+      "`aabbcc`"
+    ]
+  },
+  {
+    "language": "$L = \\{w \\in \\{a,b\\}^* \\mid \\text{the number of } a \\text{'s in } w \\text{ is a multiple of 4}\\}$",
+    "category": "modular count (mod 4)",
+    "reasoning": [
+      "Track #_a mod 4 with four non-terminals representing residues 0,1,2,3.",
+      "Only the residue-0 state is accepting."
+    ],
+    "grammar": [
+      "S -> S0",
+      "S0 -> b S0 | a S1 | epsilon",
+      "S1 -> b S1 | a S2",
+      "S2 -> b S2 | a S3",
+      "S3 -> b S3 | a S0"
+    ],
+    "accepted_examples": [],
+    "rejected_examples": [
+      "`epsilon`",
+      "`aaaa`",
+      "`baaaa`",
+      "`aaaab`",
+      "`a`",
+      "`aa`",
+      "`aaa`",
+      "`aaaab`"
+    ]
+  },
+  {
+    "language": "$L = \\{\\mathtt{0}^n \\mathtt{1}^n \\mid n \\ge 1\\} \\cup \\{\\mathtt{1}^n \\mathtt{0}^m \\mid n,m \\ge 1\\}$",
+    "category": "union: Dyck-like and free",
+    "reasoning": [
+      "Either the string has equal 0's then 1's, or it has any 1's followed by any 0's.",
+      "The two components are distinct CFLs and their union is also a CFL."
+    ],
+    "grammar": [
+      "S -> S1 | S2",
+      "S1 -> 0 S1 1 | 0 1",
+      "S2 -> 1 S2 | 1 T",
+      "T -> 0 T | 0"
+    ],
+    "accepted_examples": [],
+    "rejected_examples": [
+      "`01`",
+      "`0011`",
+      "`10`",
+      "`110`",
+      "`0`",
+      "`1`",
+      "`001`",
+      "`110011`"
+    ]
+  },
+  {
+    "language": "$L = \\{w \\in \\{a,b\\}^* \\mid \\text{the first half of } w \\text{ equals the second half}\\}$ — NOT context-free",
+    "category": "NOT context-free",
+    "reasoning": [
+      "The language {ww | w ∈ {a,b}*} is a classic non-CFL; the pumping lemma shows no CFG can recognize it.",
+      "It requires comparing two halves of arbitrary length, which pushdown automata cannot do."
+    ],
+    "grammar": [],
+    "accepted_examples": [
+      "`epsilon`",
+      "`abab`",
+      "`aabb`",
+      "`abbaabba`"
+    ],
+    "rejected_examples": [
+      "`ab`",
+      "`abba`",
+      "`aab`",
+      "`abab`"
+    ]
+  }
+]

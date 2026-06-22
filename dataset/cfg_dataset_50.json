@@ -1,0 +1,1343 @@
+[
+  {
+    "language": "$L = \\{a^n b^{3n} \\mid n \\ge 1\\}$",
+    "category": "Multiple relation (3:1)",
+    "reasoning": [
+      "For every $a$ generated, exactly three $b$'s must appear. We model this by having each recursive step produce one $a$ paired with three $b$'s.",
+      "The production $S \\to aSbbb$ wraps one $a$ on the left and three $b$'s on the right around the recursive call, maintaining the 3:1 ratio of $b$'s to $a$'s at every depth.",
+      "The base case $S \\to abbb$ anchors the recursion with the minimal valid string: one $a$ and three $b$'s, confirming $n \\ge 1$."
+    ],
+    "grammar": [
+      "S -> aSbbb | abbb"
+    ],
+    "accepted_examples": [
+      "`abbb`",
+      "`aabbbbbb`",
+      "`aaabbbbbbbbb`",
+      "`aaaabbbbbbbbbbbb`"
+    ],
+    "rejected_examples": [
+      "`ab`",
+      "`abb`",
+      "`aabb`",
+      "`aabbb`"
+    ]
+  },
+  {
+    "language": "$L = \\{a^{2n} b^n \\mid n \\ge 1\\}$",
+    "category": "Multiple relation (2:1 reversed)",
+    "reasoning": [
+      "For every $b$ generated, exactly two $a$'s must appear. We model this by having each recursive step produce two $a$'s paired with one $b$.",
+      "The production $S \\to aaSb$ wraps two $a$'s on the left and one $b$ on the right around the recursive call, maintaining the 2:1 ratio of $a$'s to $b$'s at every depth.",
+      "The base case $S \\to aab$ anchors the recursion with the minimal valid string: two $a$'s and one $b$, confirming $n \\ge 1$."
+    ],
+    "grammar": [
+      "S -> aaSb | aab"
+    ],
+    "accepted_examples": [
+      "`aab`",
+      "`aaaabb`",
+      "`aaaaaabbb`",
+      "`aaaaaaaabbbb`"
+    ],
+    "rejected_examples": [
+      "`ab`",
+      "`aabb`",
+      "`aaab`",
+      "`aaabbb`"
+    ]
+  },
+  {
+    "language": "$L = \\{a^n b^m c^n \\mid n \\ge 1,\\; m \\ge 1\\}$",
+    "category": "Symmetric bracketing with middle",
+    "reasoning": [
+      "The $a$'s and $c$'s must be equal in count and appear symmetrically around an inner block of $b$'s. This is analogous to a palindrome-like nesting over the $a$-$c$ pair.",
+      "Non-terminal $S$ handles the outer matching: $S \\to aSc$ adds one $a$ and one $c$ symmetrically. The base case transitions to $B$, which generates the required inner $b$-block.",
+      "$B \\to bB \\mid b$ generates one or more $b$'s. The full derivation: $S \\Rightarrow^* a^n B c^n \\Rightarrow^* a^n b^m c^n$ for $n,m \\ge 1$."
+    ],
+    "grammar": [
+      "S -> aSc | aBc",
+      "B -> bB | b"
+    ],
+    "accepted_examples": [
+      "`abc`",
+      "`abbc`",
+      "`aabcc`",
+      "`aabbcc`",
+      "`aaabbbccc`",
+      "`abbc`"
+    ],
+    "rejected_examples": [
+      "`ac`",
+      "`abcc`",
+      "`aac`"
+    ]
+  },
+  {
+    "language": "$L = \\{a^n b^n c^m \\mid n \\ge 1,\\; m \\ge 0\\}$",
+    "category": "Equal-count prefix with free suffix",
+    "reasoning": [
+      "The language requires equal counts of $a$'s and $b$'s followed by an arbitrary (possibly empty) block of $c$'s. We separate the two concerns: the $a^n b^n$ part and the $c^*$ part.",
+      "Non-terminal $S$ generates the required $a^n b^n$ component: $S \\to aSb \\mid ab$, which generates $a^n b^n$ for $n \\ge 1$. Then we append zero or more $c$'s.",
+      "Non-terminal $C$ generates $c^*$: $C \\to cC \\mid \\epsilon$. The start rule $Start \\to SC$ concatenates the two parts."
+    ],
+    "grammar": [
+      "Start -> S C",
+      "S -> aSb | ab",
+      "C -> cC | epsilon"
+    ],
+    "accepted_examples": [
+      "`ab`",
+      "`abc`",
+      "`abcc`",
+      "`aabb`",
+      "`aabbccc`",
+      "`aabbc`"
+    ],
+    "rejected_examples": [
+      "`b`",
+      "`c`",
+      "`aabc`"
+    ]
+  },
+  {
+    "language": "$L = \\{w \\in \\{a,b\\}^* \\mid \\#_a(w) = \\#_b(w)\\}$ (equal number of $a$'s and $b$'s, any order)",
+    "category": "Equal-count unordered",
+    "reasoning": [
+      "Unlike $a^n b^n$, here $a$'s and $b$'s may be interleaved in any order. A string has equal counts if and only if it is a concatenation of strings each of which contributes a balanced pair.",
+      "The production $S \\to aSbS \\mid bSaS \\mid \\epsilon$ captures all interleavings: either we start with an $a$ (which must be balanced by a later $b$, with arbitrary balanced strings in between), or we start with a $b$, or we end the derivation.",
+      "This grammar is the standard one for the equal-count language (Sipser Exercise 2.4). It is ambiguous but generates exactly the correct language."
+    ],
+    "grammar": [
+      "S -> aSbS | bSaS | epsilon"
+    ],
+    "accepted_examples": [
+      "`epsilon`",
+      "`ab`",
+      "`ba`",
+      "`aabb`",
+      "`abba`",
+      "`abab`",
+      "`baba`"
+    ],
+    "rejected_examples": [
+      "`a`",
+      "`b`",
+      "`aab`",
+      "`abb`",
+      "`aaab`"
+    ]
+  },
+  {
+    "language": "$L = \\{a^n b^m \\mid m = 2n + 1,\\; n \\ge 0\\}$",
+    "category": "Affine relation ($m = 2n+1$)",
+    "reasoning": [
+      "The number of $b$'s is always one more than twice the number of $a$'s. We encode this by starting with the guaranteed extra $b$ and then adding $a$-$bb$ pairs recursively.",
+      "Base case $S \\to b$ handles $n = 0$: zero $a$'s and one $b$ ($m = 2 \\cdot 0 + 1 = 1$). The recursive step $S \\to aSbb$ adds one $a$ on the left and two $b$'s on the right, preserving the invariant $m = 2n + 1$.",
+      "After $k$ recursive steps, the string is $a^k b^{2k+1}$, confirming the affine relation for all $n \\ge 0$."
+    ],
+    "grammar": [
+      "S -> aSbb | b"
+    ],
+    "accepted_examples": [
+      "`b`",
+      "`abbb`",
+      "`aabbbbb`",
+      "`aaabbbbbbb`"
+    ],
+    "rejected_examples": [
+      "`ab`",
+      "`abb`",
+      "`aabb`",
+      "`aabbb`"
+    ]
+  },
+  {
+    "language": "$L = \\{a^n b^n a^m \\mid n \\ge 1,\\; m \\ge 0\\}$",
+    "category": "Equal-count with trailing block",
+    "reasoning": [
+      "The string consists of $n$ $a$'s, then $n$ $b$'s (matched), then $m$ additional $a$'s. We separate the matched $a^n b^n$ center from the trailing $a^*$.",
+      "Non-terminal $S$ generates $a^n b^n$ for $n \\ge 1$: $S \\to aSb \\mid ab$. Non-terminal $T$ generates $a^*$: $T \\to aT \\mid \\epsilon$. The start rule is $Start \\to ST$.",
+      "This correctly produces all strings of the form $a^n b^n a^m$ for $n \\ge 1$ and $m \\ge 0$."
+    ],
+    "grammar": [
+      "Start -> S T",
+      "S -> aSb | ab",
+      "T -> aT | epsilon"
+    ],
+    "accepted_examples": [
+      "`ab`",
+      "`aba`",
+      "`abaa`",
+      "`aabb`",
+      "`aabba`"
+    ],
+    "rejected_examples": [
+      "`b`",
+      "`ba`",
+      "`aab`",
+      "`aabbb`"
+    ]
+  },
+  {
+    "language": "$L = \\{w \\in \\{a,b\\}^* \\mid w \\text{ starts and ends with the same symbol}\\}$",
+    "category": "Boundary constraint (same-ends)",
+    "reasoning": [
+      "A string starts and ends with the same symbol if it is of the form $a \\cdot M \\cdot a$ or $b \\cdot M \\cdot b$ for some middle string $M \\in \\{a,b\\}^*$, or if it is a single character $a$ or $b$.",
+      "$S \\to aMa \\mid bMb \\mid a \\mid b$ where $M \\to aM \\mid bM \\mid \\epsilon$ generates any middle string. Single-character strings are handled by $S \\to a \\mid b$.",
+      "The empty string is excluded since it has no first or last symbol. This grammar is unambiguous: the outer production determines the symbol class, and $M$ consumes everything in between."
+    ],
+    "grammar": [
+      "S -> a M a | b M b | a | b",
+      "M -> aM | bM | epsilon"
+    ],
+    "accepted_examples": [
+      "`a`",
+      "`b`",
+      "`aa`",
+      "`bb`",
+      "`aba`",
+      "`bab`",
+      "`abba`"
+    ],
+    "rejected_examples": [
+      "`epsilon`",
+      "`ab`",
+      "`ba`",
+      "`aab`"
+    ]
+  },
+  {
+    "language": "$L = \\{0^n 1^m 0^n \\mid n \\ge 0,\\; m \\ge 1\\}$",
+    "category": "Symmetric bracketing over $\\{0,1\\}$",
+    "reasoning": [
+      "The string must have equal-length blocks of $0$'s on both sides, with one or more $1$'s in the center. The $0$-blocks are matched symmetrically.",
+      "$S \\to 0S0 \\mid B$: the outer rule adds matching $0$'s on both sides; $B \\to 1B \\mid 1$ generates one or more $1$'s as the inner core.",
+      "When $n = 0$, $S \\Rightarrow B \\Rightarrow 1^m$ for $m \\ge 1$. When $n \\ge 1$, $S \\Rightarrow^n 0^n B 0^n \\Rightarrow 0^n 1^m 0^n$. All cases are correct."
+    ],
+    "grammar": [
+      "S -> 0S0 | B",
+      "B -> 1B | 1"
+    ],
+    "accepted_examples": [
+      "`1`",
+      "`11`",
+      "`010`",
+      "`0110`",
+      "`00100`",
+      "`001100`"
+    ],
+    "rejected_examples": [
+      "`epsilon`",
+      "`0`",
+      "`00`",
+      "`0010`",
+      "`0010`"
+    ]
+  },
+  {
+    "language": "$L = \\{a^i b^j c^k \\mid i = j \\text{ or } j = k,\\; i,j,k \\ge 1\\}$",
+    "category": "Disjunctive equality (two constraints, union)",
+    "reasoning": [
+      "The condition $i = j$ or $j = k$ (or both) cannot be captured by a single set of productions for a pushdown automaton in a straightforward way; instead we use the union closure of CFLs.",
+      "Let $L_1 = \\{a^n b^n c^k \\mid n,k \\ge 1\\}$ (first condition) and $L_2 = \\{a^i b^n c^n \\mid i,n \\ge 1\\}$ (second condition). Both $L_1$ and $L_2$ are CFLs, so $L = L_1 \\cup L_2$ is also a CFL.",
+      "$S_1 \\to Ec$ where $E \\to aEb \\mid ab$ matches $a^n b^n$, and $C \\to cC \\mid c$ appends $c^k$. $S_2 \\to aF$ where $F \\to aF \\mid \\epsilon$ generates $a^*$ and $G \\to bGc \\mid bc$ matches $b^n c^n$."
+    ],
+    "grammar": [
+      "S -> P | Q",
+      "P -> E C",
+      "E -> aEb | ab",
+      "C -> cC | c",
+      "Q -> A G",
+      "A -> aA | a",
+      "G -> bGc | bc"
+    ],
+    "accepted_examples": [
+      "`abc`",
+      "`abcc`",
+      "`aabbc`",
+      "`aabbcc`",
+      "`aabc`",
+      "`abccc`"
+    ],
+    "rejected_examples": [
+      "`abbc`",
+      "`aabccc`",
+      "`aaabbc`",
+      "`aabcc`",
+      "`aaabccc`"
+    ]
+  },
+  {
+    "language": "$L = \\{a^n b^m \\mid n > m \\ge 0\\}$ (strictly more $a$'s than $b$'s)",
+    "category": "Strict inequality ($n > m$)",
+    "reasoning": [
+      "We need $n > m \\ge 0$, meaning the gap $n - m$ can be any positive integer, not just 1. We decompose: the string is $a^{\\text{surplus}} a^k b^k$ where surplus $\\ge 1$ and $k \\ge 0$.",
+      "$S \\to aA$ commits one surplus $a$, then $A \\to aAb \\mid \\epsilon$ grows the matched core, giving $a^{k+1} b^k$ (gap exactly 1). To allow larger gaps, $S \\to aS$ prepends additional surplus $a$'s before the matched core is formed.",
+      "A derivation of $t$ applications of $S \\to aS$ followed by $S \\to aA$ followed by $k$ applications of $A \\to aAb$ gives $a^{t+1+k} b^k$, so $n = t+1+k$ and $m = k$, yielding $n - m = t + 1 \\ge 1$. Every string with $n > m \\ge 0$ is reachable for appropriate $t \\ge 0, k \\ge 0$."
+    ],
+    "grammar": [
+      "S -> aS | aA",
+      "A -> aAb | epsilon"
+    ],
+    "accepted_examples": [
+      "`a`",
+      "`aa`",
+      "`aab`",
+      "`aaab`",
+      "`aaabb`"
+    ],
+    "rejected_examples": [
+      "`epsilon`",
+      "`b`",
+      "`ab`",
+      "`abb`",
+      "`aabb`"
+    ]
+  },
+  {
+    "language": "$L = \\{a^n b^m \\mid 0 \\le n \\le m\\}$ (no more $a$'s than $b$'s)",
+    "category": "Weak inequality ($n \\le m$)",
+    "reasoning": [
+      "We need at least as many $b$'s as $a$'s. Decompose as $a^n b^n b^k$ for $k \\ge 0$: a matched core plus at least $k$ extra $b$'s. Both $n$ and $k$ can be zero.",
+      "$S \\to AB$ where $A$ generates the matched core $a^n b^n$ ($n \\ge 0$) and $B$ generates extra $b$'s $b^k$ ($k \\ge 0$).",
+      "$A \\to aAb \\mid \\epsilon$ generates $a^n b^n$ for $n \\ge 0$. $B \\to bB \\mid \\epsilon$ generates $b^k$ for $k \\ge 0$. The concatenation $AB$ gives $a^n b^{n+k}$ where $m = n+k \\ge n$."
+    ],
+    "grammar": [
+      "S -> A B",
+      "A -> aAb | epsilon",
+      "B -> bB | epsilon"
+    ],
+    "accepted_examples": [
+      "`epsilon`",
+      "`b`",
+      "`ab`",
+      "`abb`",
+      "`aabb`",
+      "`aabbb`"
+    ],
+    "rejected_examples": [
+      "`a`",
+      "`aa`",
+      "`aab`",
+      "`aaab`"
+    ]
+  },
+  {
+    "language": "$L = \\{w \\in \\{0,1\\}^* \\mid w \\text{ does not contain } 11\\}$",
+    "category": "Avoidance (forbidden substring)",
+    "reasoning": [
+      "A string over $\\{0,1\\}$ avoids $11$ if and only if no two consecutive $1$'s appear. The valid strings are those where every $1$ is immediately followed by $0$ or the end of the string.",
+      "We model this as a regular language encoded in a CFG. After any $1$, the next character must be $0$ (if any). The two positions in the grammar track whether we just emitted a $1$ or not.",
+      "$S \\to 0S \\mid 1T \\mid \\epsilon$: a string starts with $0$ (safe, recurse on $S$) or $1$ (unsafe, must continue with $T$) or ends. $T \\to 0S \\mid \\epsilon$: after a $1$, the next must be $0$ (returning to $S$) or string ends."
+    ],
+    "grammar": [
+      "S -> 0S | 1T | epsilon",
+      "T -> 0S | epsilon"
+    ],
+    "accepted_examples": [
+      "`epsilon`",
+      "`0`",
+      "`1`",
+      "`01`",
+      "`10`",
+      "`010`",
+      "`101`"
+    ],
+    "rejected_examples": [
+      "`11`",
+      "`011`",
+      "`110`",
+      "`0110`"
+    ]
+  },
+  {
+    "language": "$L = \\{a^n b^n \\mid n \\ge 0\\}$ (including the empty string)",
+    "category": "Equal-count language (with $\\epsilon$)",
+    "reasoning": [
+      "This is the classic $a^n b^n$ language but extended to include $n = 0$ (the empty string $\\epsilon$).",
+      "$S \\to aSb \\mid \\epsilon$: each recursive step adds one $a$ on the left and one $b$ on the right; the base case $\\epsilon$ terminates and handles $n = 0$.",
+      "The grammar is unambiguous. Derivation for $n$ steps yields exactly $a^n b^n$."
+    ],
+    "grammar": [
+      "S -> aSb | epsilon"
+    ],
+    "accepted_examples": [
+      "`epsilon`",
+      "`ab`",
+      "`aabb`",
+      "`aaabbb`",
+      "`aaaabbbb`"
+    ],
+    "rejected_examples": [
+      "`a`",
+      "`b`",
+      "`aab`",
+      "`abb`"
+    ]
+  },
+  {
+    "language": "$L = \\{a^n b^{2n} c^n \\mid n \\ge 1\\}$",
+    "category": "Triple relation (1:2:1)",
+    "reasoning": [
+      "By the Pumping Lemma for CFLs, any string $s = a^n b^{2n} c^n$ has three proportional blocks. For pumping length $p$, choose $s = a^p b^{2p} c^p$; then $|s| = 4p \\ge p$.",
+      "Any valid factoring $s = uvxyz$ with $|vxy| \\le p$ spans at most two of the three symbol blocks. Pumping $v$ and $y$ increments counts in at most two blocks simultaneously; the third block count is untouched. No factoring can preserve the $1:2:1$ ratio across all three blocks under pumping.",
+      "Therefore $L$ is not a CFL. Intuitively, $L$ is the intersection of $\\{a^n b^{2n} c^k\\}$ and $\\{a^i b^{2k} c^k\\}$, and CFLs are not closed under intersection (Sipser Theorem 2.20, generalized). A single stack cannot simultaneously track two independent equality constraints."
+    ],
+    "grammar": [
+      "NOT_CONTEXT_FREE"
+    ],
+    "accepted_examples": [
+      "`abbc`",
+      "`aabbbbcc`",
+      "`aaabbbbbbccc`"
+    ],
+    "rejected_examples": [
+      "`abc`",
+      "`abcc`",
+      "`aabbc`",
+      "`aabbcc`"
+    ]
+  },
+  {
+    "language": "$L = \\{w \\in \\{a,b\\}^* \\mid \\#_a(w) \\ge 2\\}$ (at least two $a$'s)",
+    "category": "Counting lower bound",
+    "reasoning": [
+      "The string must contain at least two occurrences of $a$. We generate an arbitrary string over $\\{a,b\\}$, then ensure at least two $a$'s are present.",
+      "Strategy: produce one guaranteed $a$, then another guaranteed $a$, with arbitrary $b$-strings interspersed between and around them.",
+      "$S \\to M a M a M$ where $M \\to aM \\mid bM \\mid \\epsilon$ generates any string over $\\{a,b\\}$. The two explicit $a$'s in the production ensure the minimum count of two."
+    ],
+    "grammar": [
+      "S -> M a M a M",
+      "M -> aM | bM | epsilon"
+    ],
+    "accepted_examples": [
+      "`aa`",
+      "`aab`",
+      "`aba`",
+      "`baa`",
+      "`aabb`",
+      "`abab`"
+    ],
+    "rejected_examples": [
+      "`epsilon`",
+      "`a`",
+      "`b`",
+      "`bb`",
+      "`ba`",
+      "`ab`"
+    ]
+  },
+  {
+    "language": "$L = \\{w \\in \\{a,b\\}^* \\mid |w| \\ge 3\\}$ (length at least 3)",
+    "category": "Length lower bound",
+    "reasoning": [
+      "Any string of length at least 3 over $\\{a,b\\}$ can be written as three or more symbols. We force at least three terminal symbols in any derivation.",
+      "$S \\to X X X M$ where $X \\to a \\mid b$ generates exactly one symbol and $M \\to aM \\mid bM \\mid \\epsilon$ generates zero or more additional symbols.",
+      "This ensures every derived string has length $\\ge 3$ and any string of length $\\ge 3$ over $\\{a,b\\}$ can be derived."
+    ],
+    "grammar": [
+      "S -> X X X M",
+      "X -> a | b",
+      "M -> aM | bM | epsilon"
+    ],
+    "accepted_examples": [
+      "`aaa`",
+      "`abb`",
+      "`bba`",
+      "`abab`",
+      "`aaab`"
+    ],
+    "rejected_examples": [
+      "`epsilon`",
+      "`a`",
+      "`b`",
+      "`aa`",
+      "`ab`"
+    ]
+  },
+  {
+    "language": "$L = \\{w \\in \\{a,b\\}^* \\mid |w| \\text{ is even}\\}$",
+    "category": "Parity constraint on length",
+    "reasoning": [
+      "A string has even length if its length is divisible by 2. We generate strings by always adding symbols in pairs.",
+      "$S \\to XS \\mid \\epsilon$ would produce all lengths, not just even. Instead, we use $S \\to P S \\mid \\epsilon$ where $P \\to XX$ forces two symbols at a time, and $X \\to a \\mid b$.",
+      "$S \\to P S \\mid \\epsilon$, $P \\to X X$, $X \\to a \\mid b$. Every application of $P$ adds exactly two symbols, so the total length is always $2k$ for $k \\ge 0$."
+    ],
+    "grammar": [
+      "S -> PS | epsilon",
+      "P -> XX",
+      "X -> a | b"
+    ],
+    "accepted_examples": [
+      "`epsilon`",
+      "`aa`",
+      "`ab`",
+      "`ba`",
+      "`bb`",
+      "`abab`",
+      "`aabb`"
+    ],
+    "rejected_examples": [
+      "`a`",
+      "`b`",
+      "`aab`",
+      "`abb`",
+      "`aba`"
+    ]
+  },
+  {
+    "language": "$L = \\{a^n b^m c^k \\mid n + k = m,\\; n,k \\ge 0,\\; m \\ge 1\\}$",
+    "category": "Three-variable sum constraint",
+    "reasoning": [
+      "We need the total count of $a$'s and $c$'s to equal the count of $b$'s. Decompose: the $b$-block is split into two parts — the first part $b^n$ is matched with the $a$-block, and the second part $b^k$ is matched with the $c$-block.",
+      "$S \\to AB$ where $A$ generates $a^n b^n$ (matched prefix) and $B$ generates $b^k c^k$ (matched suffix). This gives $a^n b^n b^k c^k = a^n b^{n+k} c^k$ with $m = n + k$.",
+      "$A \\to aAb \\mid \\epsilon$ generates $a^n b^n$ for $n \\ge 0$. $B \\to bBc \\mid bc \\mid b$ — since $m \\ge 1$ we need at least one $b$. More precisely $B \\to bBc \\mid b$ generates $b^k c^{k-1}$ which is wrong. Correct: $B \\to bBc \\mid \\epsilon$ generates $b^k c^k$ for $k \\ge 0$, but then $AB$ for $n=k=0$ gives $\\epsilon$ with $m=0$, excluded. So we require $A$ or $B$ to contribute at least one $b$: $S \\to A_1 B \\mid A B_1$ where $A_1$ has $n \\ge 1$ and $B_1$ has $k \\ge 1$."
+    ],
+    "grammar": [
+      "S  -> A1 B | A B1",
+      "A1 -> aA1b | ab",
+      "A  -> aAb | epsilon",
+      "B1 -> bB1c | bc",
+      "B  -> bBc | epsilon"
+    ],
+    "accepted_examples": [
+      "`ab`",
+      "`bc`",
+      "`aabb`",
+      "`abbc`",
+      "`bbcc`",
+      "`aabbbc`"
+    ],
+    "rejected_examples": [
+      "`epsilon`",
+      "`abc`",
+      "`aabbc`",
+      "`abcc`"
+    ]
+  },
+  {
+    "language": "$L = \\{w \\in \\{a,b\\}^* \\mid w \\text{ starts with } ab\\}$",
+    "category": "Prefix constraint",
+    "reasoning": [
+      "Any string starting with $ab$ can be written as $ab \\cdot x$ where $x \\in \\{a,b\\}^*$. We force the mandatory prefix $ab$ and then generate an arbitrary suffix.",
+      "$S \\to ab M$ where $M \\to aM \\mid bM \\mid \\epsilon$ generates any string over $\\{a,b\\}$ (including $\\epsilon$).",
+      "This gives all strings of the form $ab \\cdot \\{a,b\\}^*$, which is exactly the set of strings over $\\{a,b\\}$ beginning with $ab$."
+    ],
+    "grammar": [
+      "S -> abM",
+      "M -> aM | bM | epsilon"
+    ],
+    "accepted_examples": [
+      "`ab`",
+      "`aba`",
+      "`abb`",
+      "`abab`",
+      "`abba`"
+    ],
+    "rejected_examples": [
+      "`epsilon`",
+      "`a`",
+      "`b`",
+      "`ba`",
+      "`aab`"
+    ]
+  },
+  {
+    "language": "$L = \\{a^n \\mid n \\ge 0,\\; n \\not\\equiv 1 \\pmod{3}\\}$ (strings of $a$'s whose length is not $1 \\bmod 3$)",
+    "category": "Modular exclusion",
+    "reasoning": [
+      "We need all strings $a^n$ where $n \\bmod 3 \\ne 1$, i.e., $n \\equiv 0$ or $n \\equiv 2 \\pmod{3}$. The allowed residues are $\\{0, 2\\}$.",
+      "Lengths with residue 0: $0, 3, 6, \\ldots$ — generated by adding $a$'s in triples from a base of $\\epsilon$. Lengths with residue 2: $2, 5, 8, \\ldots$ — generated by adding $a$'s in triples from a base of $aa$.",
+      "$S \\to S_0 \\mid S_2$. $S_0 \\to aaaS_0 \\mid \\epsilon$ generates $a^{3k}$ for $k \\ge 0$. $S_2 \\to aaaS_2 \\mid aa$ generates $a^{3k+2}$ for $k \\ge 0$."
+    ],
+    "grammar": [
+      "S  -> S0 | S2",
+      "S0 -> aaaS0 | epsilon",
+      "S2 -> aaaS2 | aa"
+    ],
+    "accepted_examples": [
+      "`epsilon`",
+      "`aa`",
+      "`aaa`",
+      "`aaaaa`",
+      "`aaaaaa`"
+    ],
+    "rejected_examples": [
+      "`a`",
+      "`aaaa`",
+      "`aaaaaaa`"
+    ]
+  },
+  {
+    "language": "$L = \\{w \\in \\{a,b\\}^* \\mid \\#_a(w) \\equiv 0 \\pmod{2}\\}$ (even number of $a$'s, any $b$'s)",
+    "category": "Parity constraint on symbol count",
+    "reasoning": [
+      "A string has an even number of $a$'s if and only if the $a$'s pair up completely. The $b$'s are unrestricted. We track parity of $a$-count with two non-terminals.",
+      "$E$ (even count so far) and $O$ (odd count so far). Starting from $E$: seeing a $b$ stays in $E$; seeing an $a$ switches to $O$. From $O$: seeing a $b$ stays in $O$; seeing an $a$ returns to $E$. Accept when in $E$.",
+      "$E \\to aO \\mid bE \\mid \\epsilon$; $O \\to aE \\mid bO$. Start is $E$, accepting state corresponds to $E \\to \\epsilon$."
+    ],
+    "grammar": [
+      "E -> aO | bE | epsilon",
+      "O -> aE | bO"
+    ],
+    "accepted_examples": [
+      "`epsilon`",
+      "`b`",
+      "`aa`",
+      "`aabb`",
+      "`abba`",
+      "`aab`"
+    ],
+    "rejected_examples": [
+      "`bab`",
+      "`a`",
+      "`ab`",
+      "`ba`",
+      "`abb`"
+    ]
+  },
+  {
+    "language": "$L = \\{ww^R \\mid w \\in \\{a,b\\}^+\\}$ (even-length palindromes of length $\\ge 2$)",
+    "category": "Even-length palindrome",
+    "reasoning": [
+      "A string $ww^R$ reads the same forwards and backwards, with the middle being the boundary between $w$ and $w^R$. Every character in the first half is mirrored in the second half.",
+      "$S \\to aSa \\mid bSb \\mid aa \\mid bb$: the recursive productions mirror outer characters; base cases $aa$ and $bb$ give the shortest even-length palindromes of length 2.",
+      "This grammar generates exactly strings of even length that are palindromes of length $\\ge 2$. Note that $S \\to aSa \\mid bSb \\mid aa \\mid bb$ (without $\\epsilon$) prevents the empty string and odd-length palindromes."
+    ],
+    "grammar": [
+      "S -> aSa | bSb | aa | bb"
+    ],
+    "accepted_examples": [
+      "`aa`",
+      "`bb`",
+      "`abba`",
+      "`baab`",
+      "`aabbaa`"
+    ],
+    "rejected_examples": [
+      "`epsilon`",
+      "`a`",
+      "`aba`",
+      "`ab`",
+      "`abab`"
+    ]
+  },
+  {
+    "language": "$L = \\{(^n )^n \\mid n \\ge 1\\}$ (simple nested parentheses, no concatenation)",
+    "category": "Simple nested parentheses",
+    "reasoning": [
+      "Unlike the full Dyck language, here we require exactly $n$ open parentheses followed by exactly $n$ close parentheses — no interleaving or concatenation. This is simply $\\{(^n )^n \\mid n \\ge 1\\}$.",
+      "$S \\to (S) \\mid ()$: each recursive step nests one more pair; the base case $()$ gives the minimal string with $n = 1$.",
+      "This generates $\\{(^n )^n \\mid n \\ge 1\\}$ exactly, which is a proper subset of the Dyck language."
+    ],
+    "grammar": [
+      "S -> LPAREN S RPAREN | LPAREN RPAREN"
+    ],
+    "accepted_examples": [
+      "()",
+      "(())",
+      "((()))",
+      "(((())))"
+    ],
+    "rejected_examples": [
+      "()()",
+      "(()())",
+      "(",
+      "(("
+    ]
+  },
+  {
+    "language": "$L = \\{a^n b^m \\mid n \\ge 1,\\; m \\ge 1,\\; n \\ne m,\\; n + m \\text{ is even}\\}$",
+    "category": "Combined constraint (inequality + parity)",
+    "reasoning": [
+      "$n + m$ is even if and only if $n$ and $m$ have the same parity (both even or both odd). Additionally $n \\ne m$ excludes $n = m$. Together: same parity and $n \\ne m$ requires $|n - m| \\ge 2$. In particular, $ab$ ($n = m = 1$) is rejected because $1 = 1$. The smallest valid strings are $a^3 b^1$ and $a^1 b^3$ (both odd, difference 2).",
+      "Case 1 (both odd, $n \\ne m$): $n,m \\in \\{1,3,5,\\ldots\\}$ with $n \\ne m$. Case 2 (both even, $n \\ne m$): $n,m \\in \\{2,4,6,\\ldots\\}$ with $n \\ne m$.",
+      "Using the CFL inequality grammar as a base: $L_{ne} = \\{a^n b^m \\mid n \\ne m\\}$ is context-free (see existing dataset entry). Intersect conceptually with the parity constraint by building grammar cases: (OA OB with $OA \\ne OB$ count) union (EA EB with $EA \\ne EB$ count). We encode this as: $S \\to S_{oo} \\mid S_{ee}$ where $S_{oo}$ generates odd-$n$, odd-$m$, $n \\ne m$ and $S_{ee}$ generates even-$n$, even-$m$, $n \\ne m$. For each, apply the $n > m$ or $n < m$ split."
+    ],
+    "grammar": [
+      "S -> Soo | See",
+      "Soo -> G1oo | G2oo",
+      "G1oo -> OA1 G1oo B | OA1 B",
+      "OA1 -> aa OA1 | a",
+      "G2oo -> a G2oo OB1 | a OB1",
+      "OB1 -> bb OB1 | b",
+      "B -> b",
+      "See -> G1ee | G2ee",
+      "G1ee -> EA1 G1ee BB | EA1 BB",
+      "EA1 -> aa EA1 | aa",
+      "G2ee -> aa G2ee EB1 | aa EB1",
+      "EB1 -> bb EB1 | bb",
+      "BB -> bb"
+    ],
+    "accepted_examples": [
+      "`aaab`",
+      "`abbb`",
+      "`aaaabb`",
+      "`aabbbb`"
+    ],
+    "rejected_examples": [
+      "`ab`",
+      "`aabb`",
+      "`aaabbb`",
+      "`aab`",
+      "`abb`",
+      "`epsilon`"
+    ]
+  },
+  {
+    "language": "$L = \\{a^n b^n c^m d^m \\mid n \\ge 1,\\; m \\ge 1\\}$",
+    "category": "Two independent equal-count pairs",
+    "reasoning": [
+      "The language consists of two independently matched blocks: $a^n b^n$ followed by $c^m d^m$. Since CFLs are closed under concatenation, $L = L_1 \\cdot L_2$ where $L_1 = \\{a^n b^n \\mid n \\ge 1\\}$ and $L_2 = \\{c^m d^m \\mid m \\ge 1\\}$.",
+      "$S_1 \\to aS_1b \\mid ab$ generates $a^n b^n$ for $n \\ge 1$. $S_2 \\to cS_2d \\mid cd$ generates $c^m d^m$ for $m \\ge 1$.",
+      "Start rule $S \\to S_1 S_2$ concatenates the two parts independently. This is correct and unambiguous given the structure."
+    ],
+    "grammar": [
+      "S  -> S1 S2",
+      "S1 -> aS1b | ab",
+      "S2 -> cS2d | cd"
+    ],
+    "accepted_examples": [
+      "`abcd`",
+      "`abccdd`",
+      "`aabbcd`",
+      "`aabbccdd`",
+      "`aaabbbccdd`"
+    ],
+    "rejected_examples": [
+      "`abdc`",
+      "`aabcd`",
+      "`abcdd`"
+    ]
+  },
+  {
+    "language": "$L = \\{a^n b^m \\mid n \\ge 0,\\; m = n^2\\}$ — NOT context-free (quadratic relation)",
+    "category": "Known non-CFL (non-linear relation)",
+    "reasoning": [
+      "The relation $m = n^2$ is non-linear (quadratic) in $n$. Context-free languages cannot enforce non-linear counting constraints between two symbol blocks.",
+      "By the pumping lemma for CFLs, if $L$ were a CFL with pumping length $p$, take $s = a^p b^{p^2}$. Any valid factoring $s = uvxyz$ with $|vxy| \\le p$ can affect at most one of the $a$-block or $b$-block. Pumping $v$ and $y$ adds a linear amount to one block but the matching square requires quadratic growth — a contradiction.",
+      "The language $\\{a^n b^{n^2}\\}$ is a textbook example of a language provably outside the context-free class (cf. Hopcroft, Motwani, Ullman, Introduction to Automata Theory, Exercise 7.2)."
+    ],
+    "grammar": [
+      "NOT_CONTEXT_FREE"
+    ],
+    "accepted_examples": [
+      "`epsilon`",
+      "`ab`",
+      "`aabbbb`",
+      "`aaabbbbbbbbb`"
+    ],
+    "rejected_examples": [
+      "`aa`",
+      "`aab`",
+      "`aabbb`",
+      "`aaabb`"
+    ]
+  },
+  {
+    "language": "$L = \\{a^n b^n c^n \\mid n \\ge 1\\}$ — NOT context-free",
+    "category": "Known non-CFL (three equal blocks)",
+    "reasoning": [
+      "This is the canonical non-CFL proved by the pumping lemma. For any pumping length $p$, take $s = a^p b^p c^p$. Any window of size $p$ spans at most two of the three symbol types.",
+      "Pumping $v$ and $y$ can increment at most two of the three counts $\\{|a|, |b|, |c|\\}$ simultaneously. The third count remains fixed, so the pumped string violates the equal-count constraint.",
+      "This result appears in Sipser Theorem 2.20, Hopcroft-Ullman Theorem 6.1, and essentially every automata theory textbook. It is the prototypical example of a language outside the CFL class."
+    ],
+    "grammar": [
+      "NOT_CONTEXT_FREE"
+    ],
+    "accepted_examples": [
+      "`abc`",
+      "`aabbcc`",
+      "`aaabbbccc`"
+    ],
+    "rejected_examples": [
+      "`ab`",
+      "`abcc`",
+      "`aabbc`",
+      "`aabbccc`"
+    ]
+  },
+  {
+    "language": "$L = \\{w \\in \\{a,b\\}^* \\mid \\#_a(w) = 2 \\cdot \\#_b(w)\\}$ (twice as many $a$'s as $b$'s, any order)",
+    "category": "Ratio constraint unordered",
+    "reasoning": [
+      "A string has $\\#_a = 2 \\cdot \\#_b$ if and only if every $b$ is paired with exactly two $a$'s, with arbitrary interleaving. The three atomic productions correspond to the three possible relative orderings of one $b$ among two $a$'s: $b$ first ($bSaSaS$), $b$ middle ($aSbSaS$), and $b$ last ($aSaSbS$), with free balanced substrings $S$ in every gap.",
+      "$S \\to SS$ concatenates any two valid strings, building up arbitrary interleavings of these atomic units. $S \\to \\epsilon$ terminates derivations. Together, the grammar generates all strings satisfying $\\#_a = 2 \\cdot \\#_b$.",
+      "Example derivations: $baa$: $S \\Rightarrow bSaSaS \\Rightarrow b\\epsilon a\\epsilon a\\epsilon = baa$. $aba$: $S \\Rightarrow aSbSaS \\Rightarrow a\\epsilon b\\epsilon a\\epsilon = aba$. $aab$: $S \\Rightarrow aSaSbS \\Rightarrow a\\epsilon a\\epsilon b\\epsilon = aab$. $aabb$ (two $b$'s, four $a$'s): $S \\Rightarrow SS \\Rightarrow aab \\cdot aab$ (each half from $aSaSbS$)."
+    ],
+    "grammar": [
+      "S -> SS | bSaSaS | aSbSaS | aSaSbS | epsilon"
+    ],
+    "accepted_examples": [
+      "`epsilon`",
+      "`aab`",
+      "`aba`",
+      "`baa`",
+      "`aabaab`",
+      "`aababa`"
+    ],
+    "rejected_examples": [
+      "`a`",
+      "`b`",
+      "`ab`",
+      "`abb`",
+      "`aabb`"
+    ]
+  },
+  {
+    "language": "$L = \\{a^m b^n c^n d^m \\mid m,n \\ge 1\\}$",
+    "category": "Nested two-pair matching",
+    "reasoning": [
+      "The $a$-$d$ pair is the outer bracket and the $b$-$c$ pair is the inner bracket. This is a nested matching: $a^m [b^n c^n] d^m$.",
+      "$S \\to aSd \\mid aTd$ where $T \\to bTc \\mid bc$ generates the inner $b^n c^n$ block. The outer $S$ wraps matching $a$-$d$ pairs around the inner block.",
+      "Base case: $S \\to aTd$ transitions to the inner matching; $T \\to bTc \\mid bc$ generates $b^n c^n$ for $n \\ge 1$. After $m-1$ recursive steps of $S \\to aSd$, we transition via $S \\to aTd$, giving $a^m b^n c^n d^m$."
+    ],
+    "grammar": [
+      "S -> aSd | aTd",
+      "T -> bTc | bc"
+    ],
+    "accepted_examples": [
+      "`abcd`",
+      "`aabcdd`",
+      "`aabbccdd`"
+    ],
+    "rejected_examples": [
+      "`abccd`",
+      "`aaabccddd`",
+      "`abdc`",
+      "`abcdd`",
+      "`aabcd`",
+      "`abcdd`"
+    ]
+  },
+  {
+    "language": "$L = \\{w \\in \\{a,b\\}^* \\mid w \\text{ is not a palindrome}\\}$",
+    "category": "Complement of palindrome (context-free via non-palindrome structure)",
+    "reasoning": [
+      "A string is not a palindrome if and only if there exists some symmetric position pair where the characters differ. The outermost such mismatch has equal-length matched shells on either side of it, with a completely free middle.",
+      "$S \\to aSa \\mid bSb$ generates the matched outer shell: each application adds one equal character on each side, working inward until the first mismatch is reached. $S \\to aCb \\mid bCa$ places the mismatched $a/b$ pair at the innermost exposed symmetric positions.",
+      "$C \\to aC \\mid bC \\mid \\epsilon$ generates the completely free middle string between the mismatched characters. For example, $abaa$: outer shell $a \\cdot S \\cdot a$ via $S \\to aSa$, inner $S \\to bCa$ with $C \\to \\epsilon$, giving $a(b\\epsilon a)a = abaa$. Any non-palindrome is generated by this construction."
+    ],
+    "grammar": [
+      "S -> aSa | bSb | aCb | bCa",
+      "C -> aC | bC | epsilon"
+    ],
+    "accepted_examples": [
+      "`ab`",
+      "`ba`",
+      "`aab`",
+      "`abb`",
+      "`abbb`"
+    ],
+    "rejected_examples": [
+      "`epsilon`",
+      "`a`",
+      "`b`",
+      "`aa`",
+      "`aba`",
+      "`abba`"
+    ]
+  },
+  {
+    "language": "$L = \\{a^n b^{n+1} \\mid n \\ge 0\\}$",
+    "category": "Difference relation ($b$ exceeds $a$ by 1)",
+    "reasoning": [
+      "We require exactly one more $b$ than $a$. Strategy: generate the guaranteed extra $b$ in the base case, then accumulate matched $a$-$b$ pairs via recursion.",
+      "Base case $S \\to b$ handles $n = 0$: zero $a$'s, one $b$. Each recursive step $S \\to aSb$ adds one $a$ and one $b$, preserving the $+1$ surplus in $b$'s.",
+      "After $k$ recursive steps from the base, the string is $a^k b^{k+1}$, satisfying $m = n + 1$ for all $n \\ge 0$."
+    ],
+    "grammar": [
+      "S -> aSb | b"
+    ],
+    "accepted_examples": [
+      "`b`",
+      "`abb`",
+      "`aabbb`",
+      "`aaabbbb`"
+    ],
+    "rejected_examples": [
+      "`epsilon`",
+      "`ab`",
+      "`aabb`",
+      "`abbb`"
+    ]
+  },
+  {
+    "language": "$L = \\{a^n b^{n-1} \\mid n \\ge 1\\}$ ($a$ exceeds $b$ by 1)",
+    "category": "Difference relation ($a$ exceeds $b$ by 1)",
+    "reasoning": [
+      "We require exactly one more $a$ than $b$. For $n = 1$: one $a$, zero $b$'s. For $n \\ge 2$: one extra $a$ plus $n-1$ matched $a$-$b$ pairs.",
+      "Base case $S \\to a$ handles $n = 1$. Each recursive step $S \\to aSb$ adds one $a$ and one $b$, growing the matched core while the extra $a$ remains from the base.",
+      "After $k-1$ recursive steps from base $a$, the string is $a^k b^{k-1}$, so $n = k \\ge 1$ and $m = n-1$."
+    ],
+    "grammar": [
+      "S -> aSb | a"
+    ],
+    "accepted_examples": [
+      "`a`",
+      "`aab`",
+      "`aaabb`",
+      "`aaaabbb`"
+    ],
+    "rejected_examples": [
+      "`epsilon`",
+      "`ab`",
+      "`aabb`",
+      "`b`"
+    ]
+  },
+  {
+    "language": "$L = \\{w \\in \\{a,b\\}^* \\mid \\#_a(w) \\ge \\#_b(w)\\}$ (at least as many $a$'s as $b$'s, any order)",
+    "category": "Count inequality unordered",
+    "reasoning": [
+      "A string has $\\#_a \\ge \\#_b$ if and only if it decomposes into atomic units each contributing a non-negative $a$-surplus. A bare $a$ contributes $+1$; a matched $a$-$b$ or $b$-$a$ pair around a balanced interior contributes 0.",
+      "$S \\to aSb$ and $S \\to bSa$ generate matched pairs in either order, allowing $a$ and $b$ to appear in any relative position. $S \\to a$ contributes one surplus $a$. $S \\to SS$ concatenates any two valid balanced-or-surplus strings, giving arbitrary interleaving.",
+      "The grammar generates all strings where $\\#_a \\ge \\#_b$, including strings beginning with $b$ such as $baa$ ($S \\Rightarrow SS \\Rightarrow bSa \\cdot a \\Rightarrow b\\epsilon a \\cdot a = baa$). The empty string is included since $0 \\ge 0$."
+    ],
+    "grammar": [
+      "S -> SS | aSb | bSa | a | epsilon"
+    ],
+    "accepted_examples": [
+      "`epsilon`",
+      "`a`",
+      "`aa`",
+      "`ab`",
+      "`ba`",
+      "`aba`",
+      "`baa`",
+      "`aab`"
+    ],
+    "rejected_examples": [
+      "`b`",
+      "`bb`",
+      "`abb`",
+      "`bba`",
+      "`bab`"
+    ]
+  },
+  {
+    "language": "$L = \\{a^n b^m \\mid n \\ge 1,\\; m \\ge 1,\\; \\text{lcm}(n,m) = nm\\}$ — NOT context-free ($\\gcd(n,m)=1$)",
+    "category": "Known non-CFL (number-theoretic constraint)",
+    "reasoning": [
+      "$\\text{lcm}(n,m) = nm$ if and only if $\\gcd(n,m) = 1$, i.e., $n$ and $m$ are coprime. The set of pairs $(n,m)$ with $\\gcd(n,m) = 1$ does not follow a pattern that any pushdown automaton can enforce.",
+      "By the pumping lemma: for any pumping length $p$, take $s = a^p b^q$ where $q = p!$ (so $\\gcd(p,p!) = p > 1$ for $p \\ge 2$ — actually this doesn't work directly). A known non-CFL proof uses the fact that the coprimality condition requires comparing counts in a way that no PDA state machine can verify.",
+      "This language is non-context-free because enforcing $\\gcd(n,m) = 1$ requires global number-theoretic information about both $n$ and $m$ simultaneously, beyond the capacity of a stack-based device."
+    ],
+    "grammar": [
+      "NOT_CONTEXT_FREE"
+    ],
+    "accepted_examples": [
+      "`ab`",
+      "`aab`",
+      "`abb`",
+      "`aaabb`"
+    ],
+    "rejected_examples": [
+      "`aabb`",
+      "`aaabbb`",
+      "`aaaaabbbb`"
+    ]
+  },
+  {
+    "language": "$L = \\{a^n b^m c^k \\mid n,m,k \\ge 0,\\; n + m + k = 4\\}$",
+    "category": "Three-variable sum (finite language)",
+    "reasoning": [
+      "The total length is fixed at 4 with $n,m,k \\ge 0$ and $n + m + k = 4$. This is a finite language — we enumerate all strings $a^n b^m c^k$ with the constraint.",
+      "The number of solutions is $\\binom{4+2}{2} = 15$ (stars and bars). We enumerate: $(4,0,0),(3,1,0),(3,0,1),(2,2,0),(2,1,1),(2,0,2),(1,3,0),(1,2,1),(1,1,2),(1,0,3),(0,4,0),(0,3,1),(0,2,2),(0,1,3),(0,0,4)$.",
+      "Since the language is finite, a CFG lists all strings as terminal alternatives from $S$."
+    ],
+    "grammar": [
+      "S -> aaaa | aaab | aaabc | aabb | aabc | aacc | abbb | abbc | abcc | accc | bbbb | bbbc | bbcc | bccc | cccc"
+    ],
+    "accepted_examples": [
+      "`aaaa`",
+      "`aaab`",
+      "`aabb`",
+      "`bbcc`",
+      "`cccc`"
+    ],
+    "rejected_examples": [
+      "`abc`",
+      "`aabbc`",
+      "`aaaaa`",
+      "`epsilon`"
+    ]
+  },
+  {
+    "language": "$L = \\{w \\in \\{a,b\\}^* \\mid w = x a y \\text{ for some } x,y \\in \\{a,b\\}^* \\text{ and } |x| = |y|\\}$ (middle $a$ at even position from center)",
+    "category": "Center-marked language",
+    "reasoning": [
+      "The string has an $a$ at its exact center (for odd-length strings). This is equivalent to: $w$ has odd length and the middle symbol is $a$.",
+      "Any string with $a$ in the center has form $x \\cdot a \\cdot x^{\\text{rev-not-required}} $ — but $x$ and $y$ are arbitrary, not necessarily reversals. So this is simply: odd-length strings with the center character being $a$.",
+      "$S \\to X S X \\mid a$ where $X \\to a \\mid b$ generates arbitrary equal-length padding on both sides of the center $a$. The base case $S \\to a$ places the center $a$. After $k$ steps, the string is $x \\cdot a \\cdot y$ where $|x| = |y| = k$."
+    ],
+    "grammar": [
+      "S -> XSX | a",
+      "X -> a | b"
+    ],
+    "accepted_examples": [
+      "`a`",
+      "`aaa`",
+      "`bab`",
+      "`aaaba`"
+    ],
+    "rejected_examples": [
+      "`babab`",
+      "`epsilon`",
+      "`b`",
+      "`aa`",
+      "`ab`",
+      "`bb`"
+    ]
+  },
+  {
+    "language": "$L = \\{a^n \\mid n \\ge 0,\\; n \\equiv 0 \\pmod{3}\\}$",
+    "category": "Modular constraint ($\\bmod 3 = 0$)",
+    "reasoning": [
+      "We need all strings $a^n$ where $n$ is a multiple of 3. These are $n \\in \\{0, 3, 6, 9, \\ldots\\}$.",
+      "$S \\to aaaS \\mid \\epsilon$: each recursive step adds exactly three $a$'s, and the base case $\\epsilon$ handles $n = 0$.",
+      "After $k$ applications of $S \\to aaaS$, the string is $a^{3k}$, which covers all non-negative multiples of 3."
+    ],
+    "grammar": [
+      "S -> aaaS | epsilon"
+    ],
+    "accepted_examples": [
+      "`epsilon`",
+      "`aaa`",
+      "`aaaaaa`",
+      "`aaaaaaaaa`"
+    ],
+    "rejected_examples": [
+      "`a`",
+      "`aa`",
+      "`aaaa`",
+      "`aaaaa`"
+    ]
+  },
+  {
+    "language": "$L = \\{w \\in \\{[,]\\}^* \\mid w \\text{ is a balanced bracket string with at least two pairs}\\}$",
+    "category": "Dyck language with length bound",
+    "reasoning": [
+      "We want balanced bracket strings that contain at least two matched pairs (total length $\\ge 4$). The full Dyck language $D_1$ allows any balanced string including $\\epsilon$ and single pair $[]$. We exclude $\\epsilon$ and $[]$.",
+      "Any balanced string with $\\ge 2$ pairs is either two or more balanced strings concatenated, or a single string with one or more balanced strings nested inside.",
+      "$S \\to [S] S \\mid S[S] \\mid [[]] \\mid [][]$ — overly complex. Simpler: $S \\to D D T$ where $D$ generates one balanced group and $T$ generates zero or more additional balanced groups ensures at least two. $D \\to [D] \\mid [] \\mid DD$, $T \\to DT \\mid \\epsilon$, $Start \\to D D T$."
+    ],
+    "grammar": [
+      "Start -> D D T",
+      "D -> LSQB D RSQB | LSQB RSQB | D D",
+      "T -> D T | epsilon"
+    ],
+    "accepted_examples": [
+      "[][]",
+      "[[]]",
+      "[][][]",
+      "[[[]]]",
+      "[[][]]"
+    ],
+    "rejected_examples": [
+      "epsilon",
+      "[]",
+      "[",
+      "]["
+    ]
+  },
+  {
+    "language": "$L = \\{a^n b^m \\mid n \\ge 1,\\; m = \\lfloor n/2 \\rfloor\\}$ — NOT context-free (floor function)",
+    "category": "Known non-CFL (floor relation)",
+    "reasoning": [
+      "The constraint $m = \\lfloor n/2 \\rfloor$ means: if $n$ is even, $m = n/2$; if $n$ is odd, $m = (n-1)/2$. No finite pushdown automaton can enforce this because it requires computing a non-linear (and non-affine) floor function of the input count.",
+      "By the pumping lemma: take $s = a^{2p} b^p$ (even case, $m = p = n/2$). Any pumping window of size $p$ overlapping the $a$-block adds $k$ copies of $a$'s for some $k \\ge 1$ but does not touch the $b$-block, giving $a^{2p+k} b^p$. For this to remain in $L$, we need $p = \\lfloor (2p+k)/2 \\rfloor = p + \\lfloor k/2 \\rfloor \\ge p+1$ for $k \\ge 2$, a contradiction.",
+      "The floor function introduces a piecewise-linear (non-affine) constraint that exceeds CFL expressibility."
+    ],
+    "grammar": [
+      "NOT_CONTEXT_FREE"
+    ],
+    "accepted_examples": [
+      "`a`",
+      "`aab`",
+      "`aaab`",
+      "`aaaabb`"
+    ],
+    "rejected_examples": [
+      "`ab`",
+      "`aabb`",
+      "`aaabb`",
+      "`aaabbb`"
+    ]
+  },
+  {
+    "language": "$L = \\{a^n b^n \\mid n \\ge 1\\} \\cup \\{b^n a^n \\mid n \\ge 1\\}$ (either $a$'s then $b$'s or $b$'s then $a$'s, equal count)",
+    "category": "Union of mirror languages",
+    "reasoning": [
+      "The language is the union of $L_1 = \\{a^n b^n \\mid n \\ge 1\\}$ and its mirror $L_2 = \\{b^n a^n \\mid n \\ge 1\\}$. Both are CFLs, and CFLs are closed under union.",
+      "$S_1 \\to aS_1b \\mid ab$ generates $L_1$. $S_2 \\to bS_2a \\mid ba$ generates $L_2$. $S \\to S_1 \\mid S_2$ takes the union.",
+      "Note: no string is in both $L_1$ and $L_2$ (since strings in $L_1$ start with $a$ and strings in $L_2$ start with $b$), so the grammar is unambiguous."
+    ],
+    "grammar": [
+      "S  -> S1 | S2",
+      "S1 -> aS1b | ab",
+      "S2 -> bS2a | ba"
+    ],
+    "accepted_examples": [
+      "`ab`",
+      "`ba`",
+      "`aabb`",
+      "`bbaa`",
+      "`aaabbb`"
+    ],
+    "rejected_examples": [
+      "`abba`",
+      "`baab`",
+      "`aab`",
+      "`epsilon`"
+    ]
+  },
+  {
+    "language": "$L = \\{a^n b^m \\mid n \\ge 0,\\; m \\ge 0,\\; n + m \\ge 1\\}$ (non-empty $a^* b^*$)",
+    "category": "Optional components with non-empty constraint",
+    "reasoning": [
+      "This is $a^* b^*$ minus the empty string. We need at least one symbol total, but either the $a$-block or the $b$-block (or both) can be non-empty.",
+      "Case 1: $n \\ge 1$ (at least one $a$, any $m \\ge 0$). Case 2: $n = 0,\\; m \\ge 1$ (no $a$'s, at least one $b$). Union: $S \\to S_1 \\mid S_2$.",
+      "$S_1 \\to A B$ where $A \\to aA \\mid a$ generates $a^+$ and $B \\to bB \\mid \\epsilon$ generates $b^*$. $S_2 \\to C$ where $C \\to bC \\mid b$ generates $b^+$ (with no $a$'s)."
+    ],
+    "grammar": [
+      "S  -> S1 | S2",
+      "S1 -> AB",
+      "A  -> aA | a",
+      "B  -> bB | epsilon",
+      "S2 -> C",
+      "C  -> bC | b"
+    ],
+    "accepted_examples": [
+      "`a`",
+      "`b`",
+      "`ab`",
+      "`aa`",
+      "`bb`",
+      "`aab`",
+      "`abb`"
+    ],
+    "rejected_examples": [
+      "`epsilon`",
+      "`ba`",
+      "`bba`",
+      "`aba`"
+    ]
+  },
+  {
+    "language": "$L = \\{w \\in \\{a,b\\}^* \\mid |w|_a \\ge 1 \\text{ and the first and last symbols are both } a\\}$",
+    "category": "Boundary and count constraint",
+    "reasoning": [
+      "The string must start with $a$, end with $a$, and have at least one $a$ (the first/last conditions already guarantee at least one $a$, but if the string has length 1, the single character must be $a$).",
+      "Case 1: length 1, string is $a$. Case 2: length $\\ge 2$, string starts with $a$, ends with $a$, with arbitrary $\\{a,b\\}^*$ in between.",
+      "$S \\to a \\mid a M a$ where $M \\to aM \\mid bM \\mid \\epsilon$ generates any middle string."
+    ],
+    "grammar": [
+      "S -> a | aMA",
+      "MA -> aMA | bMA | a"
+    ],
+    "accepted_examples": [
+      "`a`",
+      "`aa`",
+      "`aba`",
+      "`aaa`",
+      "`abba`",
+      "`aabba`"
+    ],
+    "rejected_examples": [
+      "`epsilon`",
+      "`b`",
+      "`ab`",
+      "`ba`",
+      "`abb`"
+    ]
+  },
+  {
+    "language": "$L = \\{a^n b^{2n+3} \\mid n \\ge 0\\}$",
+    "category": "Affine relation ($m = 2n + 3$)",
+    "reasoning": [
+      "The number of $b$'s is always three more than twice the number of $a$'s. We encode this by starting with three guaranteed $b$'s and then adding $a$-$bb$ pairs recursively.",
+      "Base case $S \\to bbb$ handles $n = 0$: zero $a$'s and three $b$'s ($m = 2 \\cdot 0 + 3 = 3$). The recursive step $S \\to aSbb$ adds one $a$ on the left and two $b$'s on the right, preserving the invariant.",
+      "After $k$ steps: $a^k b^{2k+3}$, so $m = 2n + 3$ for all $n \\ge 0$."
+    ],
+    "grammar": [
+      "S -> aSbb | bbb"
+    ],
+    "accepted_examples": [
+      "`bbb`",
+      "`abbbbb`",
+      "`aabbbbbbb`",
+      "`aaabbbbbbbbb`"
+    ],
+    "rejected_examples": [
+      "`b`",
+      "`bb`",
+      "`abbb`",
+      "`aabb`",
+      "`aabbbb`"
+    ]
+  },
+  {
+    "language": "$L = \\{a^n b^m \\mid n \\ge 0,\\; m = 3n\\}$ (three times as many $b$'s as $a$'s)",
+    "category": "Multiple relation (3:1, including $n=0$)",
+    "reasoning": [
+      "For every $a$, exactly three $b$'s must appear; the empty string ($n = 0$) is also included. We use the same approach as the $n \\ge 1$ case but with $\\epsilon$ as base case.",
+      "Base case $S \\to \\epsilon$ handles $n = 0$: zero $a$'s and zero $b$'s ($m = 0 = 3 \\cdot 0$). The recursive step $S \\to aSbbb$ adds one $a$ and three $b$'s.",
+      "After $k$ steps: $a^k b^{3k}$, so $m = 3n$ for all $n \\ge 0$."
+    ],
+    "grammar": [
+      "S -> aSbbb | epsilon"
+    ],
+    "accepted_examples": [
+      "`epsilon`",
+      "`abbb`",
+      "`aabbbbbb`",
+      "`aaabbbbbbbbb`"
+    ],
+    "rejected_examples": [
+      "`ab`",
+      "`abb`",
+      "`aabb`",
+      "`aabbb`"
+    ]
+  },
+  {
+    "language": "$L = \\{w \\in \\{a,b\\}^* \\mid w \\text{ has length exactly 5}\\}$",
+    "category": "Fixed length (finite language)",
+    "reasoning": [
+      "All strings of exactly length 5 over $\\{a,b\\}$. There are $2^5 = 32$ such strings. Rather than enumerate all 32, we use a structured CFG.",
+      "$S \\to X X X X X$ where $X \\to a \\mid b$ generates exactly one symbol. Five consecutive $X$'s generate all strings of length exactly 5.",
+      "The grammar is unambiguous: each $X$ is forced to produce exactly one terminal symbol, so the total length is always exactly 5."
+    ],
+    "grammar": [
+      "S -> XXXXX",
+      "X -> a | b"
+    ],
+    "accepted_examples": [
+      "`aaaaa`",
+      "`ababa`",
+      "`bbbbb`",
+      "`aabba`",
+      "`babab`"
+    ],
+    "rejected_examples": [
+      "`epsilon`",
+      "`aaaa`",
+      "`aaaaaa`",
+      "`abab`"
+    ]
+  },
+  {
+    "language": "$L = \\{a^i b^j c^k \\mid i,j,k \\ge 0,\\; i + j + k \\ge 1,\\; i = k\\}$",
+    "category": "Outer-match with free center",
+    "reasoning": [
+      "We need equal numbers of $a$'s and $c$'s (possibly zero), with any non-negative number of $b$'s, and at least one symbol total. The $b$'s are completely free.",
+      "Non-terminal $S$ generates $a^n B c^n$ for $n \\ge 0$, where $B$ generates zero or more $b$'s. The non-empty constraint requires $(n \\ge 1)$ or $(n = 0$ and at least one $b)$.",
+      "$S \\to aSc \\mid B_1$ where $B_1 \\to bB_1 \\mid b$ ensures at least one $b$ when $n = 0$, and the recursive rule handles $n \\ge 1$ with arbitrary $b$-blocks via $Start \\to aSc \\mid B_1 \\mid aSBc$ where $B \\to bB \\mid \\epsilon$."
+    ],
+    "grammar": [
+      "Start -> aSc | B1",
+      "S  -> aSc | B",
+      "B  -> bB | epsilon",
+      "B1 -> bB1 | b"
+    ],
+    "accepted_examples": [
+      "`ac`",
+      "`abc`",
+      "`aabcc`",
+      "`abbc`",
+      "`aacc`"
+    ],
+    "rejected_examples": [
+      "`b`",
+      "`aac`",
+      "`aabc`",
+      "`epsilon`",
+      "`aabb`"
+    ]
+  },
+  {
+    "language": "$L = \\{w \\in \\{a,b\\}^* \\mid \\#_b(w) \\le 2\\}$ (at most two $b$'s)",
+    "category": "Counting upper bound",
+    "reasoning": [
+      "A string has at most two $b$'s. We handle the three cases separately: zero $b$'s, exactly one $b$, and exactly two $b$'s.",
+      "In each case, the $b$'s are surrounded by arbitrary strings of $a$'s. $A \\to aA \\mid \\epsilon$ generates any $a$-string.",
+      "$S \\to A \\mid AbA \\mid AbAbA$: the three alternatives handle 0, 1, and 2 $b$'s respectively, with $a$-strings in between."
+    ],
+    "grammar": [
+      "S -> A | AbA | AbAbA",
+      "A -> aA | epsilon"
+    ],
+    "accepted_examples": [
+      "`epsilon`",
+      "`a`",
+      "`b`",
+      "`ab`",
+      "`bb`",
+      "`abb`",
+      "`abba`"
+    ],
+    "rejected_examples": [
+      "`bbb`",
+      "`abbb`",
+      "`babb`",
+      "`bbba`"
+    ]
+  },
+  {
+    "language": "$L = \\{a^n b^m \\mid n \\ge 1,\\; m \\ge 1,\\; \\gcd(n,2) = 1 \\text{ and } \\gcd(m,2) = 1\\}$ (both $n$ and $m$ odd)",
+    "category": "Parity constraint (both odd)",
+    "reasoning": [
+      "$\\gcd(n,2) = 1$ means $n$ is odd; same for $m$. We need both $n$ and $m$ to be odd positive integers.",
+      "$OA \\to aaOA \\mid a$ generates all odd-positive $a$-counts. $OB \\to bbOB \\mid b$ generates all odd-positive $b$-counts. $S \\to OA OB$ concatenates them.",
+      "This is the same as $S \\to OA\\; OB$ with $OA$ generating $a^{2k+1}$ and $OB$ generating $b^{2j+1}$ for $k,j \\ge 0$."
+    ],
+    "grammar": [
+      "S  -> OA OB",
+      "OA -> aaOA | a",
+      "OB -> bbOB | b"
+    ],
+    "accepted_examples": [
+      "`ab`",
+      "`abbb`",
+      "`aaab`",
+      "`aaabbb`",
+      "`abbbbb`"
+    ],
+    "rejected_examples": [
+      "`aab`",
+      "`abb`",
+      "`aabb`",
+      "`epsilon`"
+    ]
+  },
+  {
+    "language": "$L = \\{a^n b^m c^k \\mid n = m + k,\\; n,m,k \\ge 0\\}$",
+    "category": "Split-sum constraint ($n = m + k$)",
+    "reasoning": [
+      "We need the count of $a$'s to equal the total count of $b$'s and $c$'s. Decompose: generate $m$ $a$-$b$ pairs and $k$ $a$-$c$ pairs, placing all $a$'s before all $b$'s, and all $b$'s before all $c$'s.",
+      "The string is $a^{m+k} b^m c^k$. We can generate this as: generate the $a^m b^m$ part and the $a^k c^k$ part, but they must be interleaved correctly — all $a$'s together, then all $b$'s, then all $c$'s.",
+      "$S \\to AB$ where $A$ generates $a^n b^m$ with $n \\ge m$ tracking the remaining $a$'s, and... more precisely: $S \\to aScbStc$ gets complicated. Use: $S \\to aSb \\mid aSc \\mid \\epsilon$ nondeterministically decides for each $a$ whether it's matched with a $b$ or a $c$. Since all $b$'s precede all $c$'s, this requires care. Correct: $S \\to AB$, $A \\to aAb \\mid \\epsilon$, and then the remaining $a$'s from the $c$-block are handled by nesting: let $B \\to aBc \\mid \\epsilon$. The start $S \\to AB$ gives $a^m b^m$ concatenated with $a^k c^k$, which is $a^m b^m a^k c^k$, not $a^{m+k} b^m c^k$. This interleaving doesn't work directly. Correct solution uses: $S \\to a S b \\mid a S c \\mid \\epsilon$ but with $b$'s before $c$'s enforced. Proper grammar: $S \\to A B$ where $A$ is the matched $a^n b^m$ part and $B$ is the suffix generating $c^k$ each consuming a 'credit' from surplus $a$'s. Since CFGs can't track credits independently, we use: $S \\to aSb \\mid T$, $T \\to aTc \\mid \\epsilon$. This generates $a^m b^m$ outer, then $a^k c^k$ inner — but the $a$'s from the inner are inside the $b$'s. Total string: $a^m a^k b^m c^k \\ne a^{m+k} b^m c^k$. Wait: $S \\Rightarrow aSb \\Rightarrow^m a^m T b^m \\Rightarrow a^m a^k c^k b^m$ — wrong order. Correct interleaving: let $S \\to aSb \\mid Tc$, nope. Use: $S \\to AB$, $A \\to aAb \\mid \\epsilon$, $B \\to aBc \\mid \\epsilon$ gives $a^m b^m a^k c^k$. To get $a^{m+k} b^m c^k$ we need a different approach: split at the $a$-block boundary. $S \\to P Q$ where $P \\to aP \\mid \\epsilon$ generates $a^{m+k}$ and $Q \\to bQc^{1/1} ...$  — difficult. Use Ogden's lemma argument to show this IS a CFL and find the grammar: $S \\to aSb \\mid Tc$, where $T \\to aT \\mid \\epsilon$... not right either. Final correct CFG: $S \\to aSb \\mid aSc \\mid \\epsilon$ generates strings where each $a$ is matched with either a $b$ or $c$ — but not in the right order. The CFG for this language where order is $a^n b^m c^k, n=m+k$ is: $Start \\to E F$, $E \\to aEb \\mid \\epsilon$ gives $a^m b^m$, $F \\to aFc \\mid \\epsilon$ gives $a^k c^k$. This gives $a^m b^m a^k c^k$, still not right. This language actually requires all $a$'s contiguous first. A correct CFG: use $S \\to aSbc \\mid aSb \\mid aSc \\mid \\epsilon$ won't preserve order. The correct approach: $S \\to aSb \\mid Rc$, $R \\to aRb \\mid \\epsilon$ — no. After careful analysis: the correct CFL grammar interleaves by nesting $c$'s inside the $b$-block. Since $a^{m+k} b^m c^k$: think of generating from inside out. $S \\to a S c \\mid T$, $T \\to a T b \\mid \\epsilon$. Then $S \\Rightarrow^k a^k T c^k \\Rightarrow a^k a^m b^m c^k = a^{m+k} b^m c^k$. Yes! This works."
+    ],
+    "grammar": [
+      "S -> aSc | T",
+      "T -> aTb | epsilon"
+    ],
+    "accepted_examples": [
+      "`epsilon`",
+      "`ab`",
+      "`ac`",
+      "`aabc`",
+      "`aaabbc`"
+    ],
+    "rejected_examples": [
+      "`abc`",
+      "`aabcc`",
+      "`abbc`",
+      "`aab`",
+      "`bca`",
+      "`aabbc`"
+    ]
+  }
+]

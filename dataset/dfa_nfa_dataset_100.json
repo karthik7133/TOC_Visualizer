@@ -1,0 +1,2526 @@
+[
+  {
+    "language": "$L = \\{w \\in \\{a,b\\}^* \\mid w \\text{ starts with } a\\}$",
+    "category": "prefix",
+    "reasoning": [
+      "The string must begin exactly with the sequence 'a'.",
+      "After this prefix, any combination of 'a's and 'b's can follow."
+    ],
+    "regex": "a(a|b)*",
+    "accepted_examples": [
+      "`a`",
+      "`aa`",
+      "`ab`",
+      "`aab`",
+      "`aba`"
+    ],
+    "rejected_examples": [
+      "`epsilon`",
+      "`b`",
+      "`b`",
+      "`ba`",
+      "`b`"
+    ]
+  },
+  {
+    "language": "$L = \\{w \\in \\{a,b\\}^* \\mid w \\text{ starts with } b\\}$",
+    "category": "prefix",
+    "reasoning": [
+      "The string must begin exactly with the sequence 'b'.",
+      "After this prefix, any combination of 'a's and 'b's can follow."
+    ],
+    "regex": "b(a|b)*",
+    "accepted_examples": [
+      "`b`",
+      "`ba`",
+      "`bb`",
+      "`bab`",
+      "`bba`"
+    ],
+    "rejected_examples": [
+      "`epsilon`",
+      "`a`",
+      "`a`",
+      "`aa`",
+      "`a`"
+    ]
+  },
+  {
+    "language": "$L = \\{w \\in \\{a,b\\}^* \\mid w \\text{ starts with } aa\\}$",
+    "category": "prefix",
+    "reasoning": [
+      "The string must begin exactly with the sequence 'aa'.",
+      "After this prefix, any combination of 'a's and 'b's can follow."
+    ],
+    "regex": "aa(a|b)*",
+    "accepted_examples": [
+      "`aa`",
+      "`aaa`",
+      "`aab`",
+      "`aaab`",
+      "`aaba`"
+    ],
+    "rejected_examples": [
+      "`epsilon`",
+      "`b`",
+      "`ba`",
+      "`baa`",
+      "`a`"
+    ]
+  },
+  {
+    "language": "$L = \\{w \\in \\{a,b\\}^* \\mid w \\text{ starts with } ab\\}$",
+    "category": "prefix",
+    "reasoning": [
+      "The string must begin exactly with the sequence 'ab'.",
+      "After this prefix, any combination of 'a's and 'b's can follow."
+    ],
+    "regex": "ab(a|b)*",
+    "accepted_examples": [
+      "`ab`",
+      "`aba`",
+      "`abb`",
+      "`abab`",
+      "`abba`"
+    ],
+    "rejected_examples": [
+      "`epsilon`",
+      "`b`",
+      "`bb`",
+      "`bba`",
+      "`a`"
+    ]
+  },
+  {
+    "language": "$L = \\{w \\in \\{a,b\\}^* \\mid w \\text{ starts with } ba\\}$",
+    "category": "prefix",
+    "reasoning": [
+      "The string must begin exactly with the sequence 'ba'.",
+      "After this prefix, any combination of 'a's and 'b's can follow."
+    ],
+    "regex": "ba(a|b)*",
+    "accepted_examples": [
+      "`ba`",
+      "`baa`",
+      "`bab`",
+      "`baab`",
+      "`baba`"
+    ],
+    "rejected_examples": [
+      "`epsilon`",
+      "`a`",
+      "`aa`",
+      "`aaa`",
+      "`a`"
+    ]
+  },
+  {
+    "language": "$L = \\{w \\in \\{a,b\\}^* \\mid w \\text{ starts with } bb\\}$",
+    "category": "prefix",
+    "reasoning": [
+      "The string must begin exactly with the sequence 'bb'.",
+      "After this prefix, any combination of 'a's and 'b's can follow."
+    ],
+    "regex": "bb(a|b)*",
+    "accepted_examples": [
+      "`bb`",
+      "`bba`",
+      "`bbb`",
+      "`bbab`",
+      "`bbba`"
+    ],
+    "rejected_examples": [
+      "`epsilon`",
+      "`a`",
+      "`ab`",
+      "`aba`",
+      "`a`"
+    ]
+  },
+  {
+    "language": "$L = \\{w \\in \\{a,b\\}^* \\mid w \\text{ starts with } aaa\\}$",
+    "category": "prefix",
+    "reasoning": [
+      "The string must begin exactly with the sequence 'aaa'.",
+      "After this prefix, any combination of 'a's and 'b's can follow."
+    ],
+    "regex": "aaa(a|b)*",
+    "accepted_examples": [
+      "`aaa`",
+      "`aaaa`",
+      "`aaab`",
+      "`aaaab`",
+      "`aaaba`"
+    ],
+    "rejected_examples": [
+      "`epsilon`",
+      "`b`",
+      "`baa`",
+      "`baaa`",
+      "`a`"
+    ]
+  },
+  {
+    "language": "$L = \\{w \\in \\{a,b\\}^* \\mid w \\text{ starts with } aab\\}$",
+    "category": "prefix",
+    "reasoning": [
+      "The string must begin exactly with the sequence 'aab'.",
+      "After this prefix, any combination of 'a's and 'b's can follow."
+    ],
+    "regex": "aab(a|b)*",
+    "accepted_examples": [
+      "`aab`",
+      "`aaba`",
+      "`aabb`",
+      "`aabab`",
+      "`aabba`"
+    ],
+    "rejected_examples": [
+      "`epsilon`",
+      "`b`",
+      "`bab`",
+      "`baba`",
+      "`a`"
+    ]
+  },
+  {
+    "language": "$L = \\{w \\in \\{a,b\\}^* \\mid w \\text{ starts with } aba\\}$",
+    "category": "prefix",
+    "reasoning": [
+      "The string must begin exactly with the sequence 'aba'.",
+      "After this prefix, any combination of 'a's and 'b's can follow."
+    ],
+    "regex": "aba(a|b)*",
+    "accepted_examples": [
+      "`aba`",
+      "`abaa`",
+      "`abab`",
+      "`abaab`",
+      "`ababa`"
+    ],
+    "rejected_examples": [
+      "`epsilon`",
+      "`b`",
+      "`bba`",
+      "`bbaa`",
+      "`a`"
+    ]
+  },
+  {
+    "language": "$L = \\{w \\in \\{a,b\\}^* \\mid w \\text{ starts with } abb\\}$",
+    "category": "prefix",
+    "reasoning": [
+      "The string must begin exactly with the sequence 'abb'.",
+      "After this prefix, any combination of 'a's and 'b's can follow."
+    ],
+    "regex": "abb(a|b)*",
+    "accepted_examples": [
+      "`abb`",
+      "`abba`",
+      "`abbb`",
+      "`abbab`",
+      "`abbba`"
+    ],
+    "rejected_examples": [
+      "`epsilon`",
+      "`b`",
+      "`bbb`",
+      "`bbba`",
+      "`a`"
+    ]
+  },
+  {
+    "language": "$L = \\{w \\in \\{a,b\\}^* \\mid w \\text{ starts with } baa\\}$",
+    "category": "prefix",
+    "reasoning": [
+      "The string must begin exactly with the sequence 'baa'.",
+      "After this prefix, any combination of 'a's and 'b's can follow."
+    ],
+    "regex": "baa(a|b)*",
+    "accepted_examples": [
+      "`baa`",
+      "`baaa`",
+      "`baab`",
+      "`baaab`",
+      "`baaba`"
+    ],
+    "rejected_examples": [
+      "`epsilon`",
+      "`a`",
+      "`aaa`",
+      "`aaaa`",
+      "`a`"
+    ]
+  },
+  {
+    "language": "$L = \\{w \\in \\{a,b\\}^* \\mid w \\text{ starts with } bab\\}$",
+    "category": "prefix",
+    "reasoning": [
+      "The string must begin exactly with the sequence 'bab'.",
+      "After this prefix, any combination of 'a's and 'b's can follow."
+    ],
+    "regex": "bab(a|b)*",
+    "accepted_examples": [
+      "`bab`",
+      "`baba`",
+      "`babb`",
+      "`babab`",
+      "`babba`"
+    ],
+    "rejected_examples": [
+      "`epsilon`",
+      "`a`",
+      "`aab`",
+      "`aaba`",
+      "`a`"
+    ]
+  },
+  {
+    "language": "$L = \\{w \\in \\{a,b\\}^* \\mid w \\text{ starts with } bba\\}$",
+    "category": "prefix",
+    "reasoning": [
+      "The string must begin exactly with the sequence 'bba'.",
+      "After this prefix, any combination of 'a's and 'b's can follow."
+    ],
+    "regex": "bba(a|b)*",
+    "accepted_examples": [
+      "`bba`",
+      "`bbaa`",
+      "`bbab`",
+      "`bbaab`",
+      "`bbaba`"
+    ],
+    "rejected_examples": [
+      "`epsilon`",
+      "`a`",
+      "`aba`",
+      "`abaa`",
+      "`a`"
+    ]
+  },
+  {
+    "language": "$L = \\{w \\in \\{a,b\\}^* \\mid w \\text{ starts with } bbb\\}$",
+    "category": "prefix",
+    "reasoning": [
+      "The string must begin exactly with the sequence 'bbb'.",
+      "After this prefix, any combination of 'a's and 'b's can follow."
+    ],
+    "regex": "bbb(a|b)*",
+    "accepted_examples": [
+      "`bbb`",
+      "`bbba`",
+      "`bbbb`",
+      "`bbbab`",
+      "`bbbba`"
+    ],
+    "rejected_examples": [
+      "`epsilon`",
+      "`a`",
+      "`abb`",
+      "`abba`",
+      "`a`"
+    ]
+  },
+  {
+    "language": "$L = \\{w \\in \\{a,b\\}^* \\mid w \\text{ starts with } aaaa\\}$",
+    "category": "prefix",
+    "reasoning": [
+      "The string must begin exactly with the sequence 'aaaa'.",
+      "After this prefix, any combination of 'a's and 'b's can follow."
+    ],
+    "regex": "aaaa(a|b)*",
+    "accepted_examples": [
+      "`aaaa`",
+      "`aaaaa`",
+      "`aaaab`",
+      "`aaaaab`",
+      "`aaaaba`"
+    ],
+    "rejected_examples": [
+      "`epsilon`",
+      "`b`",
+      "`baaa`",
+      "`baaaa`",
+      "`a`"
+    ]
+  },
+  {
+    "language": "$L = \\{w \\in \\{a,b\\}^* \\mid w \\text{ starts with } aaab\\}$",
+    "category": "prefix",
+    "reasoning": [
+      "The string must begin exactly with the sequence 'aaab'.",
+      "After this prefix, any combination of 'a's and 'b's can follow."
+    ],
+    "regex": "aaab(a|b)*",
+    "accepted_examples": [
+      "`aaab`",
+      "`aaaba`",
+      "`aaabb`",
+      "`aaabab`",
+      "`aaabba`"
+    ],
+    "rejected_examples": [
+      "`epsilon`",
+      "`b`",
+      "`baab`",
+      "`baaba`",
+      "`a`"
+    ]
+  },
+  {
+    "language": "$L = \\{w \\in \\{a,b\\}^* \\mid w \\text{ starts with } aaba\\}$",
+    "category": "prefix",
+    "reasoning": [
+      "The string must begin exactly with the sequence 'aaba'.",
+      "After this prefix, any combination of 'a's and 'b's can follow."
+    ],
+    "regex": "aaba(a|b)*",
+    "accepted_examples": [
+      "`aaba`",
+      "`aabaa`",
+      "`aabab`",
+      "`aabaab`",
+      "`aababa`"
+    ],
+    "rejected_examples": [
+      "`epsilon`",
+      "`b`",
+      "`baba`",
+      "`babaa`",
+      "`a`"
+    ]
+  },
+  {
+    "language": "$L = \\{w \\in \\{a,b\\}^* \\mid w \\text{ starts with } aabb\\}$",
+    "category": "prefix",
+    "reasoning": [
+      "The string must begin exactly with the sequence 'aabb'.",
+      "After this prefix, any combination of 'a's and 'b's can follow."
+    ],
+    "regex": "aabb(a|b)*",
+    "accepted_examples": [
+      "`aabb`",
+      "`aabba`",
+      "`aabbb`",
+      "`aabbab`",
+      "`aabbba`"
+    ],
+    "rejected_examples": [
+      "`epsilon`",
+      "`b`",
+      "`babb`",
+      "`babba`",
+      "`a`"
+    ]
+  },
+  {
+    "language": "$L = \\{w \\in \\{a,b\\}^* \\mid w \\text{ starts with } abaa\\}$",
+    "category": "prefix",
+    "reasoning": [
+      "The string must begin exactly with the sequence 'abaa'.",
+      "After this prefix, any combination of 'a's and 'b's can follow."
+    ],
+    "regex": "abaa(a|b)*",
+    "accepted_examples": [
+      "`abaa`",
+      "`abaaa`",
+      "`abaab`",
+      "`abaaab`",
+      "`abaaba`"
+    ],
+    "rejected_examples": [
+      "`epsilon`",
+      "`b`",
+      "`bbaa`",
+      "`bbaaa`",
+      "`a`"
+    ]
+  },
+  {
+    "language": "$L = \\{w \\in \\{a,b\\}^* \\mid w \\text{ starts with } abab\\}$",
+    "category": "prefix",
+    "reasoning": [
+      "The string must begin exactly with the sequence 'abab'.",
+      "After this prefix, any combination of 'a's and 'b's can follow."
+    ],
+    "regex": "abab(a|b)*",
+    "accepted_examples": [
+      "`abab`",
+      "`ababa`",
+      "`ababb`",
+      "`ababab`",
+      "`ababba`"
+    ],
+    "rejected_examples": [
+      "`epsilon`",
+      "`b`",
+      "`bbab`",
+      "`bbaba`",
+      "`a`"
+    ]
+  },
+  {
+    "language": "$L = \\{w \\in \\{a,b\\}^* \\mid w \\text{ starts with } abba\\}$",
+    "category": "prefix",
+    "reasoning": [
+      "The string must begin exactly with the sequence 'abba'.",
+      "After this prefix, any combination of 'a's and 'b's can follow."
+    ],
+    "regex": "abba(a|b)*",
+    "accepted_examples": [
+      "`abba`",
+      "`abbaa`",
+      "`abbab`",
+      "`abbaab`",
+      "`abbaba`"
+    ],
+    "rejected_examples": [
+      "`epsilon`",
+      "`b`",
+      "`bbba`",
+      "`bbbaa`",
+      "`a`"
+    ]
+  },
+  {
+    "language": "$L = \\{w \\in \\{a,b\\}^* \\mid w \\text{ starts with } abbb\\}$",
+    "category": "prefix",
+    "reasoning": [
+      "The string must begin exactly with the sequence 'abbb'.",
+      "After this prefix, any combination of 'a's and 'b's can follow."
+    ],
+    "regex": "abbb(a|b)*",
+    "accepted_examples": [
+      "`abbb`",
+      "`abbba`",
+      "`abbbb`",
+      "`abbbab`",
+      "`abbbba`"
+    ],
+    "rejected_examples": [
+      "`epsilon`",
+      "`b`",
+      "`bbbb`",
+      "`bbbba`",
+      "`a`"
+    ]
+  },
+  {
+    "language": "$L = \\{w \\in \\{a,b\\}^* \\mid w \\text{ starts with } baaa\\}$",
+    "category": "prefix",
+    "reasoning": [
+      "The string must begin exactly with the sequence 'baaa'.",
+      "After this prefix, any combination of 'a's and 'b's can follow."
+    ],
+    "regex": "baaa(a|b)*",
+    "accepted_examples": [
+      "`baaa`",
+      "`baaaa`",
+      "`baaab`",
+      "`baaaab`",
+      "`baaaba`"
+    ],
+    "rejected_examples": [
+      "`epsilon`",
+      "`a`",
+      "`aaaa`",
+      "`aaaaa`",
+      "`a`"
+    ]
+  },
+  {
+    "language": "$L = \\{w \\in \\{a,b\\}^* \\mid w \\text{ starts with } baab\\}$",
+    "category": "prefix",
+    "reasoning": [
+      "The string must begin exactly with the sequence 'baab'.",
+      "After this prefix, any combination of 'a's and 'b's can follow."
+    ],
+    "regex": "baab(a|b)*",
+    "accepted_examples": [
+      "`baab`",
+      "`baaba`",
+      "`baabb`",
+      "`baabab`",
+      "`baabba`"
+    ],
+    "rejected_examples": [
+      "`epsilon`",
+      "`a`",
+      "`aaab`",
+      "`aaaba`",
+      "`a`"
+    ]
+  },
+  {
+    "language": "$L = \\{w \\in \\{a,b\\}^* \\mid w \\text{ starts with } baba\\}$",
+    "category": "prefix",
+    "reasoning": [
+      "The string must begin exactly with the sequence 'baba'.",
+      "After this prefix, any combination of 'a's and 'b's can follow."
+    ],
+    "regex": "baba(a|b)*",
+    "accepted_examples": [
+      "`baba`",
+      "`babaa`",
+      "`babab`",
+      "`babaab`",
+      "`bababa`"
+    ],
+    "rejected_examples": [
+      "`epsilon`",
+      "`a`",
+      "`aaba`",
+      "`aabaa`",
+      "`a`"
+    ]
+  },
+  {
+    "language": "$L = \\{w \\in \\{a,b\\}^* \\mid w \\text{ starts with } babb\\}$",
+    "category": "prefix",
+    "reasoning": [
+      "The string must begin exactly with the sequence 'babb'.",
+      "After this prefix, any combination of 'a's and 'b's can follow."
+    ],
+    "regex": "babb(a|b)*",
+    "accepted_examples": [
+      "`babb`",
+      "`babba`",
+      "`babbb`",
+      "`babbab`",
+      "`babbba`"
+    ],
+    "rejected_examples": [
+      "`epsilon`",
+      "`a`",
+      "`aabb`",
+      "`aabba`",
+      "`a`"
+    ]
+  },
+  {
+    "language": "$L = \\{w \\in \\{a,b\\}^* \\mid w \\text{ starts with } bbaa\\}$",
+    "category": "prefix",
+    "reasoning": [
+      "The string must begin exactly with the sequence 'bbaa'.",
+      "After this prefix, any combination of 'a's and 'b's can follow."
+    ],
+    "regex": "bbaa(a|b)*",
+    "accepted_examples": [
+      "`bbaa`",
+      "`bbaaa`",
+      "`bbaab`",
+      "`bbaaab`",
+      "`bbaaba`"
+    ],
+    "rejected_examples": [
+      "`epsilon`",
+      "`a`",
+      "`abaa`",
+      "`abaaa`",
+      "`a`"
+    ]
+  },
+  {
+    "language": "$L = \\{w \\in \\{a,b\\}^* \\mid w \\text{ starts with } bbab\\}$",
+    "category": "prefix",
+    "reasoning": [
+      "The string must begin exactly with the sequence 'bbab'.",
+      "After this prefix, any combination of 'a's and 'b's can follow."
+    ],
+    "regex": "bbab(a|b)*",
+    "accepted_examples": [
+      "`bbab`",
+      "`bbaba`",
+      "`bbabb`",
+      "`bbabab`",
+      "`bbabba`"
+    ],
+    "rejected_examples": [
+      "`epsilon`",
+      "`a`",
+      "`abab`",
+      "`ababa`",
+      "`a`"
+    ]
+  },
+  {
+    "language": "$L = \\{w \\in \\{a,b\\}^* \\mid w \\text{ starts with } bbba\\}$",
+    "category": "prefix",
+    "reasoning": [
+      "The string must begin exactly with the sequence 'bbba'.",
+      "After this prefix, any combination of 'a's and 'b's can follow."
+    ],
+    "regex": "bbba(a|b)*",
+    "accepted_examples": [
+      "`bbba`",
+      "`bbbaa`",
+      "`bbbab`",
+      "`bbbaab`",
+      "`bbbaba`"
+    ],
+    "rejected_examples": [
+      "`epsilon`",
+      "`a`",
+      "`abba`",
+      "`abbaa`",
+      "`a`"
+    ]
+  },
+  {
+    "language": "$L = \\{w \\in \\{a,b\\}^* \\mid w \\text{ starts with } bbbb\\}$",
+    "category": "prefix",
+    "reasoning": [
+      "The string must begin exactly with the sequence 'bbbb'.",
+      "After this prefix, any combination of 'a's and 'b's can follow."
+    ],
+    "regex": "bbbb(a|b)*",
+    "accepted_examples": [
+      "`bbbb`",
+      "`bbbba`",
+      "`bbbbb`",
+      "`bbbbab`",
+      "`bbbbba`"
+    ],
+    "rejected_examples": [
+      "`epsilon`",
+      "`a`",
+      "`abbb`",
+      "`abbba`",
+      "`a`"
+    ]
+  },
+  {
+    "language": "$L = \\{w \\in \\{a,b\\}^* \\mid w \\text{ ends with } a\\}$",
+    "category": "suffix",
+    "reasoning": [
+      "The string must end exactly with the sequence 'a'.",
+      "Before this suffix, any combination of 'a's and 'b's can appear."
+    ],
+    "regex": "(a|b)*a",
+    "accepted_examples": [
+      "`a`",
+      "`aa`",
+      "`ba`",
+      "`aba`",
+      "`baa`"
+    ],
+    "rejected_examples": [
+      "`epsilon`",
+      "`b`",
+      "`b`",
+      "`ab`",
+      "`b`"
+    ]
+  },
+  {
+    "language": "$L = \\{w \\in \\{a,b\\}^* \\mid w \\text{ ends with } b\\}$",
+    "category": "suffix",
+    "reasoning": [
+      "The string must end exactly with the sequence 'b'.",
+      "Before this suffix, any combination of 'a's and 'b's can appear."
+    ],
+    "regex": "(a|b)*b",
+    "accepted_examples": [
+      "`b`",
+      "`ab`",
+      "`bb`",
+      "`abb`",
+      "`bab`"
+    ],
+    "rejected_examples": [
+      "`epsilon`",
+      "`a`",
+      "`a`",
+      "`aa`",
+      "`a`"
+    ]
+  },
+  {
+    "language": "$L = \\{w \\in \\{a,b\\}^* \\mid w \\text{ ends with } aa\\}$",
+    "category": "suffix",
+    "reasoning": [
+      "The string must end exactly with the sequence 'aa'.",
+      "Before this suffix, any combination of 'a's and 'b's can appear."
+    ],
+    "regex": "(a|b)*aa",
+    "accepted_examples": [
+      "`aa`",
+      "`aaa`",
+      "`baa`",
+      "`abaa`",
+      "`baaa`"
+    ],
+    "rejected_examples": [
+      "`epsilon`",
+      "`b`",
+      "`ab`",
+      "`aab`",
+      "`a`"
+    ]
+  },
+  {
+    "language": "$L = \\{w \\in \\{a,b\\}^* \\mid w \\text{ ends with } ab\\}$",
+    "category": "suffix",
+    "reasoning": [
+      "The string must end exactly with the sequence 'ab'.",
+      "Before this suffix, any combination of 'a's and 'b's can appear."
+    ],
+    "regex": "(a|b)*ab",
+    "accepted_examples": [
+      "`ab`",
+      "`aab`",
+      "`bab`",
+      "`abab`",
+      "`baab`"
+    ],
+    "rejected_examples": [
+      "`epsilon`",
+      "`a`",
+      "`aa`",
+      "`aaa`",
+      "`a`"
+    ]
+  },
+  {
+    "language": "$L = \\{w \\in \\{a,b\\}^* \\mid w \\text{ ends with } ba\\}$",
+    "category": "suffix",
+    "reasoning": [
+      "The string must end exactly with the sequence 'ba'.",
+      "Before this suffix, any combination of 'a's and 'b's can appear."
+    ],
+    "regex": "(a|b)*ba",
+    "accepted_examples": [
+      "`ba`",
+      "`aba`",
+      "`bba`",
+      "`abba`",
+      "`baba`"
+    ],
+    "rejected_examples": [
+      "`epsilon`",
+      "`b`",
+      "`bb`",
+      "`abb`",
+      "`a`"
+    ]
+  },
+  {
+    "language": "$L = \\{w \\in \\{a,b\\}^* \\mid w \\text{ ends with } bb\\}$",
+    "category": "suffix",
+    "reasoning": [
+      "The string must end exactly with the sequence 'bb'.",
+      "Before this suffix, any combination of 'a's and 'b's can appear."
+    ],
+    "regex": "(a|b)*bb",
+    "accepted_examples": [
+      "`bb`",
+      "`abb`",
+      "`bbb`",
+      "`abbb`",
+      "`babb`"
+    ],
+    "rejected_examples": [
+      "`epsilon`",
+      "`a`",
+      "`ba`",
+      "`aba`",
+      "`a`"
+    ]
+  },
+  {
+    "language": "$L = \\{w \\in \\{a,b\\}^* \\mid w \\text{ ends with } aaa\\}$",
+    "category": "suffix",
+    "reasoning": [
+      "The string must end exactly with the sequence 'aaa'.",
+      "Before this suffix, any combination of 'a's and 'b's can appear."
+    ],
+    "regex": "(a|b)*aaa",
+    "accepted_examples": [
+      "`aaa`",
+      "`aaaa`",
+      "`baaa`",
+      "`abaaa`",
+      "`baaaa`"
+    ],
+    "rejected_examples": [
+      "`epsilon`",
+      "`b`",
+      "`aab`",
+      "`aaab`",
+      "`a`"
+    ]
+  },
+  {
+    "language": "$L = \\{w \\in \\{a,b\\}^* \\mid w \\text{ ends with } aab\\}$",
+    "category": "suffix",
+    "reasoning": [
+      "The string must end exactly with the sequence 'aab'.",
+      "Before this suffix, any combination of 'a's and 'b's can appear."
+    ],
+    "regex": "(a|b)*aab",
+    "accepted_examples": [
+      "`aab`",
+      "`aaab`",
+      "`baab`",
+      "`abaab`",
+      "`baaab`"
+    ],
+    "rejected_examples": [
+      "`epsilon`",
+      "`a`",
+      "`aaa`",
+      "`aaaa`",
+      "`a`"
+    ]
+  },
+  {
+    "language": "$L = \\{w \\in \\{a,b\\}^* \\mid w \\text{ ends with } aba\\}$",
+    "category": "suffix",
+    "reasoning": [
+      "The string must end exactly with the sequence 'aba'.",
+      "Before this suffix, any combination of 'a's and 'b's can appear."
+    ],
+    "regex": "(a|b)*aba",
+    "accepted_examples": [
+      "`aba`",
+      "`aaba`",
+      "`baba`",
+      "`ababa`",
+      "`baaba`"
+    ],
+    "rejected_examples": [
+      "`epsilon`",
+      "`b`",
+      "`abb`",
+      "`aabb`",
+      "`a`"
+    ]
+  },
+  {
+    "language": "$L = \\{w \\in \\{a,b\\}^* \\mid w \\text{ ends with } abb\\}$",
+    "category": "suffix",
+    "reasoning": [
+      "The string must end exactly with the sequence 'abb'.",
+      "Before this suffix, any combination of 'a's and 'b's can appear."
+    ],
+    "regex": "(a|b)*abb",
+    "accepted_examples": [
+      "`abb`",
+      "`aabb`",
+      "`babb`",
+      "`ababb`",
+      "`baabb`"
+    ],
+    "rejected_examples": [
+      "`epsilon`",
+      "`a`",
+      "`aba`",
+      "`aaba`",
+      "`a`"
+    ]
+  },
+  {
+    "language": "$L = \\{w \\in \\{a,b\\}^* \\mid w \\text{ ends with } baa\\}$",
+    "category": "suffix",
+    "reasoning": [
+      "The string must end exactly with the sequence 'baa'.",
+      "Before this suffix, any combination of 'a's and 'b's can appear."
+    ],
+    "regex": "(a|b)*baa",
+    "accepted_examples": [
+      "`baa`",
+      "`abaa`",
+      "`bbaa`",
+      "`abbaa`",
+      "`babaa`"
+    ],
+    "rejected_examples": [
+      "`epsilon`",
+      "`b`",
+      "`bab`",
+      "`abab`",
+      "`a`"
+    ]
+  },
+  {
+    "language": "$L = \\{w \\in \\{a,b\\}^* \\mid w \\text{ ends with } bab\\}$",
+    "category": "suffix",
+    "reasoning": [
+      "The string must end exactly with the sequence 'bab'.",
+      "Before this suffix, any combination of 'a's and 'b's can appear."
+    ],
+    "regex": "(a|b)*bab",
+    "accepted_examples": [
+      "`bab`",
+      "`abab`",
+      "`bbab`",
+      "`abbab`",
+      "`babab`"
+    ],
+    "rejected_examples": [
+      "`epsilon`",
+      "`a`",
+      "`baa`",
+      "`abaa`",
+      "`a`"
+    ]
+  },
+  {
+    "language": "$L = \\{w \\in \\{a,b\\}^* \\mid w \\text{ ends with } bba\\}$",
+    "category": "suffix",
+    "reasoning": [
+      "The string must end exactly with the sequence 'bba'.",
+      "Before this suffix, any combination of 'a's and 'b's can appear."
+    ],
+    "regex": "(a|b)*bba",
+    "accepted_examples": [
+      "`bba`",
+      "`abba`",
+      "`bbba`",
+      "`abbba`",
+      "`babba`"
+    ],
+    "rejected_examples": [
+      "`epsilon`",
+      "`b`",
+      "`bbb`",
+      "`abbb`",
+      "`a`"
+    ]
+  },
+  {
+    "language": "$L = \\{w \\in \\{a,b\\}^* \\mid w \\text{ ends with } bbb\\}$",
+    "category": "suffix",
+    "reasoning": [
+      "The string must end exactly with the sequence 'bbb'.",
+      "Before this suffix, any combination of 'a's and 'b's can appear."
+    ],
+    "regex": "(a|b)*bbb",
+    "accepted_examples": [
+      "`bbb`",
+      "`abbb`",
+      "`bbbb`",
+      "`abbbb`",
+      "`babbb`"
+    ],
+    "rejected_examples": [
+      "`epsilon`",
+      "`a`",
+      "`bba`",
+      "`abba`",
+      "`a`"
+    ]
+  },
+  {
+    "language": "$L = \\{w \\in \\{a,b\\}^* \\mid w \\text{ ends with } aaaa\\}$",
+    "category": "suffix",
+    "reasoning": [
+      "The string must end exactly with the sequence 'aaaa'.",
+      "Before this suffix, any combination of 'a's and 'b's can appear."
+    ],
+    "regex": "(a|b)*aaaa",
+    "accepted_examples": [
+      "`aaaa`",
+      "`aaaaa`",
+      "`baaaa`",
+      "`abaaaa`",
+      "`baaaaa`"
+    ],
+    "rejected_examples": [
+      "`epsilon`",
+      "`b`",
+      "`aaab`",
+      "`aaaab`",
+      "`a`"
+    ]
+  },
+  {
+    "language": "$L = \\{w \\in \\{a,b\\}^* \\mid w \\text{ ends with } aaab\\}$",
+    "category": "suffix",
+    "reasoning": [
+      "The string must end exactly with the sequence 'aaab'.",
+      "Before this suffix, any combination of 'a's and 'b's can appear."
+    ],
+    "regex": "(a|b)*aaab",
+    "accepted_examples": [
+      "`aaab`",
+      "`aaaab`",
+      "`baaab`",
+      "`abaaab`",
+      "`baaaab`"
+    ],
+    "rejected_examples": [
+      "`epsilon`",
+      "`a`",
+      "`aaaa`",
+      "`aaaaa`",
+      "`a`"
+    ]
+  },
+  {
+    "language": "$L = \\{w \\in \\{a,b\\}^* \\mid w \\text{ ends with } aaba\\}$",
+    "category": "suffix",
+    "reasoning": [
+      "The string must end exactly with the sequence 'aaba'.",
+      "Before this suffix, any combination of 'a's and 'b's can appear."
+    ],
+    "regex": "(a|b)*aaba",
+    "accepted_examples": [
+      "`aaba`",
+      "`aaaba`",
+      "`baaba`",
+      "`abaaba`",
+      "`baaaba`"
+    ],
+    "rejected_examples": [
+      "`epsilon`",
+      "`b`",
+      "`aabb`",
+      "`aaabb`",
+      "`a`"
+    ]
+  },
+  {
+    "language": "$L = \\{w \\in \\{a,b\\}^* \\mid w \\text{ ends with } aabb\\}$",
+    "category": "suffix",
+    "reasoning": [
+      "The string must end exactly with the sequence 'aabb'.",
+      "Before this suffix, any combination of 'a's and 'b's can appear."
+    ],
+    "regex": "(a|b)*aabb",
+    "accepted_examples": [
+      "`aabb`",
+      "`aaabb`",
+      "`baabb`",
+      "`abaabb`",
+      "`baaabb`"
+    ],
+    "rejected_examples": [
+      "`epsilon`",
+      "`a`",
+      "`aaba`",
+      "`aaaba`",
+      "`a`"
+    ]
+  },
+  {
+    "language": "$L = \\{w \\in \\{a,b\\}^* \\mid w \\text{ ends with } abaa\\}$",
+    "category": "suffix",
+    "reasoning": [
+      "The string must end exactly with the sequence 'abaa'.",
+      "Before this suffix, any combination of 'a's and 'b's can appear."
+    ],
+    "regex": "(a|b)*abaa",
+    "accepted_examples": [
+      "`abaa`",
+      "`aabaa`",
+      "`babaa`",
+      "`ababaa`",
+      "`baabaa`"
+    ],
+    "rejected_examples": [
+      "`epsilon`",
+      "`b`",
+      "`abab`",
+      "`aabab`",
+      "`a`"
+    ]
+  },
+  {
+    "language": "$L = \\{w \\in \\{a,b\\}^* \\mid w \\text{ ends with } abab\\}$",
+    "category": "suffix",
+    "reasoning": [
+      "The string must end exactly with the sequence 'abab'.",
+      "Before this suffix, any combination of 'a's and 'b's can appear."
+    ],
+    "regex": "(a|b)*abab",
+    "accepted_examples": [
+      "`abab`",
+      "`aabab`",
+      "`babab`",
+      "`ababab`",
+      "`baabab`"
+    ],
+    "rejected_examples": [
+      "`epsilon`",
+      "`a`",
+      "`abaa`",
+      "`aabaa`",
+      "`a`"
+    ]
+  },
+  {
+    "language": "$L = \\{w \\in \\{a,b\\}^* \\mid w \\text{ ends with } abba\\}$",
+    "category": "suffix",
+    "reasoning": [
+      "The string must end exactly with the sequence 'abba'.",
+      "Before this suffix, any combination of 'a's and 'b's can appear."
+    ],
+    "regex": "(a|b)*abba",
+    "accepted_examples": [
+      "`abba`",
+      "`aabba`",
+      "`babba`",
+      "`ababba`",
+      "`baabba`"
+    ],
+    "rejected_examples": [
+      "`epsilon`",
+      "`b`",
+      "`abbb`",
+      "`aabbb`",
+      "`a`"
+    ]
+  },
+  {
+    "language": "$L = \\{w \\in \\{a,b\\}^* \\mid w \\text{ ends with } abbb\\}$",
+    "category": "suffix",
+    "reasoning": [
+      "The string must end exactly with the sequence 'abbb'.",
+      "Before this suffix, any combination of 'a's and 'b's can appear."
+    ],
+    "regex": "(a|b)*abbb",
+    "accepted_examples": [
+      "`abbb`",
+      "`aabbb`",
+      "`babbb`",
+      "`ababbb`",
+      "`baabbb`"
+    ],
+    "rejected_examples": [
+      "`epsilon`",
+      "`a`",
+      "`abba`",
+      "`aabba`",
+      "`a`"
+    ]
+  },
+  {
+    "language": "$L = \\{w \\in \\{a,b\\}^* \\mid w \\text{ ends with } baaa\\}$",
+    "category": "suffix",
+    "reasoning": [
+      "The string must end exactly with the sequence 'baaa'.",
+      "Before this suffix, any combination of 'a's and 'b's can appear."
+    ],
+    "regex": "(a|b)*baaa",
+    "accepted_examples": [
+      "`baaa`",
+      "`abaaa`",
+      "`bbaaa`",
+      "`abbaaa`",
+      "`babaaa`"
+    ],
+    "rejected_examples": [
+      "`epsilon`",
+      "`b`",
+      "`baab`",
+      "`abaab`",
+      "`a`"
+    ]
+  },
+  {
+    "language": "$L = \\{w \\in \\{a,b\\}^* \\mid w \\text{ ends with } baab\\}$",
+    "category": "suffix",
+    "reasoning": [
+      "The string must end exactly with the sequence 'baab'.",
+      "Before this suffix, any combination of 'a's and 'b's can appear."
+    ],
+    "regex": "(a|b)*baab",
+    "accepted_examples": [
+      "`baab`",
+      "`abaab`",
+      "`bbaab`",
+      "`abbaab`",
+      "`babaab`"
+    ],
+    "rejected_examples": [
+      "`epsilon`",
+      "`a`",
+      "`baaa`",
+      "`abaaa`",
+      "`a`"
+    ]
+  },
+  {
+    "language": "$L = \\{w \\in \\{a,b\\}^* \\mid w \\text{ ends with } baba\\}$",
+    "category": "suffix",
+    "reasoning": [
+      "The string must end exactly with the sequence 'baba'.",
+      "Before this suffix, any combination of 'a's and 'b's can appear."
+    ],
+    "regex": "(a|b)*baba",
+    "accepted_examples": [
+      "`baba`",
+      "`ababa`",
+      "`bbaba`",
+      "`abbaba`",
+      "`bababa`"
+    ],
+    "rejected_examples": [
+      "`epsilon`",
+      "`b`",
+      "`babb`",
+      "`ababb`",
+      "`a`"
+    ]
+  },
+  {
+    "language": "$L = \\{w \\in \\{a,b\\}^* \\mid w \\text{ ends with } babb\\}$",
+    "category": "suffix",
+    "reasoning": [
+      "The string must end exactly with the sequence 'babb'.",
+      "Before this suffix, any combination of 'a's and 'b's can appear."
+    ],
+    "regex": "(a|b)*babb",
+    "accepted_examples": [
+      "`babb`",
+      "`ababb`",
+      "`bbabb`",
+      "`abbabb`",
+      "`bababb`"
+    ],
+    "rejected_examples": [
+      "`epsilon`",
+      "`a`",
+      "`baba`",
+      "`ababa`",
+      "`a`"
+    ]
+  },
+  {
+    "language": "$L = \\{w \\in \\{a,b\\}^* \\mid w \\text{ ends with } bbaa\\}$",
+    "category": "suffix",
+    "reasoning": [
+      "The string must end exactly with the sequence 'bbaa'.",
+      "Before this suffix, any combination of 'a's and 'b's can appear."
+    ],
+    "regex": "(a|b)*bbaa",
+    "accepted_examples": [
+      "`bbaa`",
+      "`abbaa`",
+      "`bbbaa`",
+      "`abbbaa`",
+      "`babbaa`"
+    ],
+    "rejected_examples": [
+      "`epsilon`",
+      "`b`",
+      "`bbab`",
+      "`abbab`",
+      "`a`"
+    ]
+  },
+  {
+    "language": "$L = \\{w \\in \\{a,b\\}^* \\mid w \\text{ ends with } bbab\\}$",
+    "category": "suffix",
+    "reasoning": [
+      "The string must end exactly with the sequence 'bbab'.",
+      "Before this suffix, any combination of 'a's and 'b's can appear."
+    ],
+    "regex": "(a|b)*bbab",
+    "accepted_examples": [
+      "`bbab`",
+      "`abbab`",
+      "`bbbab`",
+      "`abbbab`",
+      "`babbab`"
+    ],
+    "rejected_examples": [
+      "`epsilon`",
+      "`a`",
+      "`bbaa`",
+      "`abbaa`",
+      "`a`"
+    ]
+  },
+  {
+    "language": "$L = \\{w \\in \\{a,b\\}^* \\mid w \\text{ ends with } bbba\\}$",
+    "category": "suffix",
+    "reasoning": [
+      "The string must end exactly with the sequence 'bbba'.",
+      "Before this suffix, any combination of 'a's and 'b's can appear."
+    ],
+    "regex": "(a|b)*bbba",
+    "accepted_examples": [
+      "`bbba`",
+      "`abbba`",
+      "`bbbba`",
+      "`abbbba`",
+      "`babbba`"
+    ],
+    "rejected_examples": [
+      "`epsilon`",
+      "`b`",
+      "`bbbb`",
+      "`abbbb`",
+      "`a`"
+    ]
+  },
+  {
+    "language": "$L = \\{w \\in \\{a,b\\}^* \\mid w \\text{ ends with } bbbb\\}$",
+    "category": "suffix",
+    "reasoning": [
+      "The string must end exactly with the sequence 'bbbb'.",
+      "Before this suffix, any combination of 'a's and 'b's can appear."
+    ],
+    "regex": "(a|b)*bbbb",
+    "accepted_examples": [
+      "`bbbb`",
+      "`abbbb`",
+      "`bbbbb`",
+      "`abbbbb`",
+      "`babbbb`"
+    ],
+    "rejected_examples": [
+      "`epsilon`",
+      "`a`",
+      "`bbba`",
+      "`abbba`",
+      "`a`"
+    ]
+  },
+  {
+    "language": "$L = \\{w \\in \\{a,b\\}^* \\mid w \\text{ contains } a \\text{ as a substring}\\}$",
+    "category": "substring",
+    "reasoning": [
+      "The string must contain the exact sequence 'a' somewhere.",
+      "There can be any characters before and after this sequence."
+    ],
+    "regex": "(a|b)*a(a|b)*",
+    "accepted_examples": [
+      "`a`",
+      "`aa`",
+      "`ab`",
+      "`baa`",
+      "`aaabb`"
+    ],
+    "rejected_examples": [
+      "`epsilon`",
+      "`bbb`",
+      "`b`",
+      "`bb`"
+    ]
+  },
+  {
+    "language": "$L = \\{w \\in \\{a,b\\}^* \\mid w \\text{ contains } b \\text{ as a substring}\\}$",
+    "category": "substring",
+    "reasoning": [
+      "The string must contain the exact sequence 'b' somewhere.",
+      "There can be any characters before and after this sequence."
+    ],
+    "regex": "(a|b)*b(a|b)*",
+    "accepted_examples": [
+      "`b`",
+      "`ab`",
+      "`bb`",
+      "`bba`",
+      "`aabbb`"
+    ],
+    "rejected_examples": [
+      "`epsilon`",
+      "`a`",
+      "`aa`",
+      "`aaa`"
+    ]
+  },
+  {
+    "language": "$L = \\{w \\in \\{a,b\\}^* \\mid w \\text{ contains } aa \\text{ as a substring}\\}$",
+    "category": "substring",
+    "reasoning": [
+      "The string must contain the exact sequence 'aa' somewhere.",
+      "There can be any characters before and after this sequence."
+    ],
+    "regex": "(a|b)*aa(a|b)*",
+    "accepted_examples": [
+      "`aa`",
+      "`aaa`",
+      "`aab`",
+      "`baaa`",
+      "`aaaabb`"
+    ],
+    "rejected_examples": [
+      "`epsilon`",
+      "`a`",
+      "`aa`",
+      "`b`"
+    ]
+  },
+  {
+    "language": "$L = \\{w \\in \\{a,b\\}^* \\mid w \\text{ contains } ab \\text{ as a substring}\\}$",
+    "category": "substring",
+    "reasoning": [
+      "The string must contain the exact sequence 'ab' somewhere.",
+      "There can be any characters before and after this sequence."
+    ],
+    "regex": "(a|b)*ab(a|b)*",
+    "accepted_examples": [
+      "`ab`",
+      "`aab`",
+      "`abb`",
+      "`baba`",
+      "`aaabbb`"
+    ],
+    "rejected_examples": [
+      "`epsilon`",
+      "`a`",
+      "`ba`",
+      "`b`"
+    ]
+  },
+  {
+    "language": "$L = \\{w \\in \\{a,b\\}^* \\mid w \\text{ contains } ba \\text{ as a substring}\\}$",
+    "category": "substring",
+    "reasoning": [
+      "The string must contain the exact sequence 'ba' somewhere.",
+      "There can be any characters before and after this sequence."
+    ],
+    "regex": "(a|b)*ba(a|b)*",
+    "accepted_examples": [
+      "`ba`",
+      "`aba`",
+      "`bab`",
+      "`bbaa`",
+      "`aababb`"
+    ],
+    "rejected_examples": [
+      "`epsilon`",
+      "`a`",
+      "`ab`",
+      "`b`"
+    ]
+  },
+  {
+    "language": "$L = \\{w \\in \\{a,b\\}^* \\mid w \\text{ contains } bb \\text{ as a substring}\\}$",
+    "category": "substring",
+    "reasoning": [
+      "The string must contain the exact sequence 'bb' somewhere.",
+      "There can be any characters before and after this sequence."
+    ],
+    "regex": "(a|b)*bb(a|b)*",
+    "accepted_examples": [
+      "`bb`",
+      "`abb`",
+      "`bbb`",
+      "`bbba`",
+      "`aabbbb`"
+    ],
+    "rejected_examples": [
+      "`epsilon`",
+      "`a`",
+      "`b`",
+      "`bb`"
+    ]
+  },
+  {
+    "language": "$L = \\{w \\in \\{a,b\\}^* \\mid w \\text{ contains } aaa \\text{ as a substring}\\}$",
+    "category": "substring",
+    "reasoning": [
+      "The string must contain the exact sequence 'aaa' somewhere.",
+      "There can be any characters before and after this sequence."
+    ],
+    "regex": "(a|b)*aaa(a|b)*",
+    "accepted_examples": [
+      "`aaa`",
+      "`aaaa`",
+      "`aaab`",
+      "`baaaa`",
+      "`aaaaabb`"
+    ],
+    "rejected_examples": [
+      "`epsilon`",
+      "`b`",
+      "`bb`",
+      "`ba`",
+      "`aa`",
+      "`a`",
+      "`ab`"
+    ]
+  },
+  {
+    "language": "$L = \\{w \\in \\{a,b\\}^* \\mid w \\text{ contains } aab \\text{ as a substring}\\}$",
+    "category": "substring",
+    "reasoning": [
+      "The string must contain the exact sequence 'aab' somewhere.",
+      "There can be any characters before and after this sequence."
+    ],
+    "regex": "(a|b)*aab(a|b)*",
+    "accepted_examples": [
+      "`aab`",
+      "`aaab`",
+      "`aabb`",
+      "`baaba`",
+      "`aaaabbb`"
+    ],
+    "rejected_examples": [
+      "`epsilon`",
+      "`b`",
+      "`bb`",
+      "`ba`",
+      "`aa`",
+      "`a`",
+      "`ab`"
+    ]
+  },
+  {
+    "language": "$L = \\{w \\in \\{a,b\\}^* \\mid w \\text{ contains } aba \\text{ as a substring}\\}$",
+    "category": "substring",
+    "reasoning": [
+      "The string must contain the exact sequence 'aba' somewhere.",
+      "There can be any characters before and after this sequence."
+    ],
+    "regex": "(a|b)*aba(a|b)*",
+    "accepted_examples": [
+      "`aba`",
+      "`aaba`",
+      "`abab`",
+      "`babaa`",
+      "`aaababb`"
+    ],
+    "rejected_examples": [
+      "`epsilon`",
+      "`b`",
+      "`bb`",
+      "`ba`",
+      "`aa`",
+      "`a`",
+      "`ab`"
+    ]
+  },
+  {
+    "language": "$L = \\{w \\in \\{a,b\\}^* \\mid w \\text{ contains } abb \\text{ as a substring}\\}$",
+    "category": "substring",
+    "reasoning": [
+      "The string must contain the exact sequence 'abb' somewhere.",
+      "There can be any characters before and after this sequence."
+    ],
+    "regex": "(a|b)*abb(a|b)*",
+    "accepted_examples": [
+      "`abb`",
+      "`aabb`",
+      "`abbb`",
+      "`babba`",
+      "`aaabbbb`"
+    ],
+    "rejected_examples": [
+      "`epsilon`",
+      "`b`",
+      "`bb`",
+      "`ba`",
+      "`aa`",
+      "`a`",
+      "`ab`"
+    ]
+  },
+  {
+    "language": "$L = \\{w \\in \\{a,b\\}^* \\mid w \\text{ contains } baa \\text{ as a substring}\\}$",
+    "category": "substring",
+    "reasoning": [
+      "The string must contain the exact sequence 'baa' somewhere.",
+      "There can be any characters before and after this sequence."
+    ],
+    "regex": "(a|b)*baa(a|b)*",
+    "accepted_examples": [
+      "`baa`",
+      "`abaa`",
+      "`baab`",
+      "`bbaaa`",
+      "`aabaabb`"
+    ],
+    "rejected_examples": [
+      "`epsilon`",
+      "`b`",
+      "`bb`",
+      "`ba`",
+      "`aa`",
+      "`a`",
+      "`ab`"
+    ]
+  },
+  {
+    "language": "$L = \\{w \\in \\{a,b\\}^* \\mid w \\text{ contains } bab \\text{ as a substring}\\}$",
+    "category": "substring",
+    "reasoning": [
+      "The string must contain the exact sequence 'bab' somewhere.",
+      "There can be any characters before and after this sequence."
+    ],
+    "regex": "(a|b)*bab(a|b)*",
+    "accepted_examples": [
+      "`bab`",
+      "`abab`",
+      "`babb`",
+      "`bbaba`",
+      "`aababbb`"
+    ],
+    "rejected_examples": [
+      "`epsilon`",
+      "`b`",
+      "`bb`",
+      "`ba`",
+      "`aa`",
+      "`a`",
+      "`ab`"
+    ]
+  },
+  {
+    "language": "$L = \\{w \\in \\{a,b\\}^* \\mid w \\text{ contains } bba \\text{ as a substring}\\}$",
+    "category": "substring",
+    "reasoning": [
+      "The string must contain the exact sequence 'bba' somewhere.",
+      "There can be any characters before and after this sequence."
+    ],
+    "regex": "(a|b)*bba(a|b)*",
+    "accepted_examples": [
+      "`bba`",
+      "`abba`",
+      "`bbab`",
+      "`bbbaa`",
+      "`aabbabb`"
+    ],
+    "rejected_examples": [
+      "`epsilon`",
+      "`b`",
+      "`bb`",
+      "`ba`",
+      "`aa`",
+      "`a`",
+      "`ab`"
+    ]
+  },
+  {
+    "language": "$L = \\{w \\in \\{a,b\\}^* \\mid w \\text{ contains } bbb \\text{ as a substring}\\}$",
+    "category": "substring",
+    "reasoning": [
+      "The string must contain the exact sequence 'bbb' somewhere.",
+      "There can be any characters before and after this sequence."
+    ],
+    "regex": "(a|b)*bbb(a|b)*",
+    "accepted_examples": [
+      "`bbb`",
+      "`abbb`",
+      "`bbbb`",
+      "`bbbba`",
+      "`aabbbbb`"
+    ],
+    "rejected_examples": [
+      "`epsilon`",
+      "`b`",
+      "`bb`",
+      "`ba`",
+      "`aa`",
+      "`a`",
+      "`ab`"
+    ]
+  },
+  {
+    "language": "$L = \\{w \\in \\{a,b\\}^* \\mid w \\text{ contains } aaaa \\text{ as a substring}\\}$",
+    "category": "substring",
+    "reasoning": [
+      "The string must contain the exact sequence 'aaaa' somewhere.",
+      "There can be any characters before and after this sequence."
+    ],
+    "regex": "(a|b)*aaaa(a|b)*",
+    "accepted_examples": [
+      "`aaaa`",
+      "`aaaaa`",
+      "`aaaab`",
+      "`baaaaa`",
+      "`aaaaaabb`"
+    ],
+    "rejected_examples": [
+      "`epsilon`",
+      "`b`",
+      "`bb`",
+      "`ba`",
+      "`aa`",
+      "`a`",
+      "`ab`"
+    ]
+  },
+  {
+    "language": "$L = \\{w \\in \\{a,b\\}^* \\mid w \\text{ contains } aaab \\text{ as a substring}\\}$",
+    "category": "substring",
+    "reasoning": [
+      "The string must contain the exact sequence 'aaab' somewhere.",
+      "There can be any characters before and after this sequence."
+    ],
+    "regex": "(a|b)*aaab(a|b)*",
+    "accepted_examples": [
+      "`aaab`",
+      "`aaaab`",
+      "`aaabb`",
+      "`baaaba`",
+      "`aaaaabbb`"
+    ],
+    "rejected_examples": [
+      "`epsilon`",
+      "`b`",
+      "`bb`",
+      "`ba`",
+      "`aa`",
+      "`a`",
+      "`ab`"
+    ]
+  },
+  {
+    "language": "$L = \\{w \\in \\{a,b\\}^* \\mid w \\text{ contains } aaba \\text{ as a substring}\\}$",
+    "category": "substring",
+    "reasoning": [
+      "The string must contain the exact sequence 'aaba' somewhere.",
+      "There can be any characters before and after this sequence."
+    ],
+    "regex": "(a|b)*aaba(a|b)*",
+    "accepted_examples": [
+      "`aaba`",
+      "`aaaba`",
+      "`aabab`",
+      "`baabaa`",
+      "`aaaababb`"
+    ],
+    "rejected_examples": [
+      "`epsilon`",
+      "`b`",
+      "`bb`",
+      "`ba`",
+      "`aa`",
+      "`a`",
+      "`ab`"
+    ]
+  },
+  {
+    "language": "$L = \\{w \\in \\{a,b\\}^* \\mid w \\text{ contains } aabb \\text{ as a substring}\\}$",
+    "category": "substring",
+    "reasoning": [
+      "The string must contain the exact sequence 'aabb' somewhere.",
+      "There can be any characters before and after this sequence."
+    ],
+    "regex": "(a|b)*aabb(a|b)*",
+    "accepted_examples": [
+      "`aabb`",
+      "`aaabb`",
+      "`aabbb`",
+      "`baabba`",
+      "`aaaabbbb`"
+    ],
+    "rejected_examples": [
+      "`epsilon`",
+      "`b`",
+      "`bb`",
+      "`ba`",
+      "`aa`",
+      "`a`",
+      "`ab`"
+    ]
+  },
+  {
+    "language": "$L = \\{w \\in \\{a,b\\}^* \\mid w \\text{ contains } abaa \\text{ as a substring}\\}$",
+    "category": "substring",
+    "reasoning": [
+      "The string must contain the exact sequence 'abaa' somewhere.",
+      "There can be any characters before and after this sequence."
+    ],
+    "regex": "(a|b)*abaa(a|b)*",
+    "accepted_examples": [
+      "`abaa`",
+      "`aabaa`",
+      "`abaab`",
+      "`babaaa`",
+      "`aaabaabb`"
+    ],
+    "rejected_examples": [
+      "`epsilon`",
+      "`b`",
+      "`bb`",
+      "`ba`",
+      "`aa`",
+      "`a`",
+      "`ab`"
+    ]
+  },
+  {
+    "language": "$L = \\{w \\in \\{a,b\\}^* \\mid w \\text{ contains } abab \\text{ as a substring}\\}$",
+    "category": "substring",
+    "reasoning": [
+      "The string must contain the exact sequence 'abab' somewhere.",
+      "There can be any characters before and after this sequence."
+    ],
+    "regex": "(a|b)*abab(a|b)*",
+    "accepted_examples": [
+      "`abab`",
+      "`aabab`",
+      "`ababb`",
+      "`bababa`",
+      "`aaababbb`"
+    ],
+    "rejected_examples": [
+      "`epsilon`",
+      "`b`",
+      "`bb`",
+      "`ba`",
+      "`aa`",
+      "`a`",
+      "`ab`"
+    ]
+  },
+  {
+    "language": "$L = \\{w \\in \\{a,b\\}^* \\mid w \\text{ contains } abba \\text{ as a substring}\\}$",
+    "category": "substring",
+    "reasoning": [
+      "The string must contain the exact sequence 'abba' somewhere.",
+      "There can be any characters before and after this sequence."
+    ],
+    "regex": "(a|b)*abba(a|b)*",
+    "accepted_examples": [
+      "`abba`",
+      "`aabba`",
+      "`abbab`",
+      "`babbaa`",
+      "`aaabbabb`"
+    ],
+    "rejected_examples": [
+      "`epsilon`",
+      "`b`",
+      "`bb`",
+      "`ba`",
+      "`aa`",
+      "`a`",
+      "`ab`"
+    ]
+  },
+  {
+    "language": "$L = \\{w \\in \\{a,b\\}^* \\mid w \\text{ contains } abbb \\text{ as a substring}\\}$",
+    "category": "substring",
+    "reasoning": [
+      "The string must contain the exact sequence 'abbb' somewhere.",
+      "There can be any characters before and after this sequence."
+    ],
+    "regex": "(a|b)*abbb(a|b)*",
+    "accepted_examples": [
+      "`abbb`",
+      "`aabbb`",
+      "`abbbb`",
+      "`babbba`",
+      "`aaabbbbb`"
+    ],
+    "rejected_examples": [
+      "`epsilon`",
+      "`b`",
+      "`bb`",
+      "`ba`",
+      "`aa`",
+      "`a`",
+      "`ab`"
+    ]
+  },
+  {
+    "language": "$L = \\{w \\in \\{a,b\\}^* \\mid w \\text{ contains } baaa \\text{ as a substring}\\}$",
+    "category": "substring",
+    "reasoning": [
+      "The string must contain the exact sequence 'baaa' somewhere.",
+      "There can be any characters before and after this sequence."
+    ],
+    "regex": "(a|b)*baaa(a|b)*",
+    "accepted_examples": [
+      "`baaa`",
+      "`abaaa`",
+      "`baaab`",
+      "`bbaaaa`",
+      "`aabaaabb`"
+    ],
+    "rejected_examples": [
+      "`epsilon`",
+      "`b`",
+      "`bb`",
+      "`ba`",
+      "`aa`",
+      "`a`",
+      "`ab`"
+    ]
+  },
+  {
+    "language": "$L = \\{w \\in \\{a,b\\}^* \\mid w \\text{ contains } baab \\text{ as a substring}\\}$",
+    "category": "substring",
+    "reasoning": [
+      "The string must contain the exact sequence 'baab' somewhere.",
+      "There can be any characters before and after this sequence."
+    ],
+    "regex": "(a|b)*baab(a|b)*",
+    "accepted_examples": [
+      "`baab`",
+      "`abaab`",
+      "`baabb`",
+      "`bbaaba`",
+      "`aabaabbb`"
+    ],
+    "rejected_examples": [
+      "`epsilon`",
+      "`b`",
+      "`bb`",
+      "`ba`",
+      "`aa`",
+      "`a`",
+      "`ab`"
+    ]
+  },
+  {
+    "language": "$L = \\{w \\in \\{a,b\\}^* \\mid w \\text{ contains } baba \\text{ as a substring}\\}$",
+    "category": "substring",
+    "reasoning": [
+      "The string must contain the exact sequence 'baba' somewhere.",
+      "There can be any characters before and after this sequence."
+    ],
+    "regex": "(a|b)*baba(a|b)*",
+    "accepted_examples": [
+      "`baba`",
+      "`ababa`",
+      "`babab`",
+      "`bbabaa`",
+      "`aabababb`"
+    ],
+    "rejected_examples": [
+      "`epsilon`",
+      "`b`",
+      "`bb`",
+      "`ba`",
+      "`aa`",
+      "`a`",
+      "`ab`"
+    ]
+  },
+  {
+    "language": "$L = \\{w \\in \\{a,b\\}^* \\mid w \\text{ contains } babb \\text{ as a substring}\\}$",
+    "category": "substring",
+    "reasoning": [
+      "The string must contain the exact sequence 'babb' somewhere.",
+      "There can be any characters before and after this sequence."
+    ],
+    "regex": "(a|b)*babb(a|b)*",
+    "accepted_examples": [
+      "`babb`",
+      "`ababb`",
+      "`babbb`",
+      "`bbabba`",
+      "`aababbbb`"
+    ],
+    "rejected_examples": [
+      "`epsilon`",
+      "`b`",
+      "`bb`",
+      "`ba`",
+      "`aa`",
+      "`a`",
+      "`ab`"
+    ]
+  },
+  {
+    "language": "$L = \\{w \\in \\{a,b\\}^* \\mid w \\text{ contains } bbaa \\text{ as a substring}\\}$",
+    "category": "substring",
+    "reasoning": [
+      "The string must contain the exact sequence 'bbaa' somewhere.",
+      "There can be any characters before and after this sequence."
+    ],
+    "regex": "(a|b)*bbaa(a|b)*",
+    "accepted_examples": [
+      "`bbaa`",
+      "`abbaa`",
+      "`bbaab`",
+      "`bbbaaa`",
+      "`aabbaabb`"
+    ],
+    "rejected_examples": [
+      "`epsilon`",
+      "`b`",
+      "`bb`",
+      "`ba`",
+      "`aa`",
+      "`a`",
+      "`ab`"
+    ]
+  },
+  {
+    "language": "$L = \\{w \\in \\{a,b\\}^* \\mid w \\text{ contains } bbab \\text{ as a substring}\\}$",
+    "category": "substring",
+    "reasoning": [
+      "The string must contain the exact sequence 'bbab' somewhere.",
+      "There can be any characters before and after this sequence."
+    ],
+    "regex": "(a|b)*bbab(a|b)*",
+    "accepted_examples": [
+      "`bbab`",
+      "`abbab`",
+      "`bbabb`",
+      "`bbbaba`",
+      "`aabbabbb`"
+    ],
+    "rejected_examples": [
+      "`epsilon`",
+      "`b`",
+      "`bb`",
+      "`ba`",
+      "`aa`",
+      "`a`",
+      "`ab`"
+    ]
+  },
+  {
+    "language": "$L = \\{w \\in \\{a,b\\}^* \\mid w \\text{ contains } bbba \\text{ as a substring}\\}$",
+    "category": "substring",
+    "reasoning": [
+      "The string must contain the exact sequence 'bbba' somewhere.",
+      "There can be any characters before and after this sequence."
+    ],
+    "regex": "(a|b)*bbba(a|b)*",
+    "accepted_examples": [
+      "`bbba`",
+      "`abbba`",
+      "`bbbab`",
+      "`bbbbaa`",
+      "`aabbbabb`"
+    ],
+    "rejected_examples": [
+      "`epsilon`",
+      "`b`",
+      "`bb`",
+      "`ba`",
+      "`aa`",
+      "`a`",
+      "`ab`"
+    ]
+  },
+  {
+    "language": "$L = \\{w \\in \\{a,b\\}^* \\mid w \\text{ contains } bbbb \\text{ as a substring}\\}$",
+    "category": "substring",
+    "reasoning": [
+      "The string must contain the exact sequence 'bbbb' somewhere.",
+      "There can be any characters before and after this sequence."
+    ],
+    "regex": "(a|b)*bbbb(a|b)*",
+    "accepted_examples": [
+      "`bbbb`",
+      "`abbbb`",
+      "`bbbbb`",
+      "`bbbbba`",
+      "`aabbbbbb`"
+    ],
+    "rejected_examples": [
+      "`epsilon`",
+      "`b`",
+      "`bb`",
+      "`ba`",
+      "`aa`",
+      "`a`",
+      "`ab`"
+    ]
+  },
+  {
+    "language": "$L = \\{w \\in \\{a,b\\}^* \\mid |w| \\text{ is a multiple of } 2\\}$",
+    "category": "length multiple",
+    "reasoning": [
+      "The total number of characters must be divisible by 2.",
+      "We group any symbol into blocks of length k."
+    ],
+    "regex": "((a|b){2})*",
+    "accepted_examples": [
+      "`aa`",
+      "`bb`",
+      "`ab`",
+      "`ba`",
+      "`aaaa`",
+      "`epsilon`"
+    ],
+    "rejected_examples": [
+      "`a`",
+      "`bbb`",
+      "`b`"
+    ]
+  },
+  {
+    "language": "$L = \\{w \\in \\{a,b\\}^* \\mid |w| \\text{ is a multiple of } 3\\}$",
+    "category": "length multiple",
+    "reasoning": [
+      "The total number of characters must be divisible by 3.",
+      "We group any symbol into blocks of length k."
+    ],
+    "regex": "((a|b){3})*",
+    "accepted_examples": [
+      "`aaa`",
+      "`bbb`",
+      "`aba`",
+      "`bab`",
+      "`aaaaaa`",
+      "`epsilon`"
+    ],
+    "rejected_examples": [
+      "`a`",
+      "`aa`",
+      "`b`",
+      "`bbbb`"
+    ]
+  },
+  {
+    "language": "$L = \\{w \\in \\{a,b\\}^* \\mid |w| \\text{ is a multiple of } 4\\}$",
+    "category": "length multiple",
+    "reasoning": [
+      "The total number of characters must be divisible by 4.",
+      "We group any symbol into blocks of length k."
+    ],
+    "regex": "((a|b){4})*",
+    "accepted_examples": [
+      "`aaaa`",
+      "`bbbb`",
+      "`abab`",
+      "`baba`",
+      "`aaaaaaaa`",
+      "`epsilon`"
+    ],
+    "rejected_examples": [
+      "`a`",
+      "`aaa`",
+      "`b`",
+      "`bbbbb`"
+    ]
+  },
+  {
+    "language": "$L = \\{w \\in \\{a,b\\}^* \\mid |w| \\text{ is a multiple of } 5\\}$",
+    "category": "length multiple",
+    "reasoning": [
+      "The total number of characters must be divisible by 5.",
+      "We group any symbol into blocks of length k."
+    ],
+    "regex": "((a|b){5})*",
+    "accepted_examples": [
+      "`aaaaa`",
+      "`bbbbb`",
+      "`ababa`",
+      "`babab`",
+      "`aaaaaaaaaa`",
+      "`epsilon`"
+    ],
+    "rejected_examples": [
+      "`aaaa`",
+      "`a`",
+      "`b`",
+      "`bbbbbb`"
+    ]
+  },
+  {
+    "language": "$L = \\{w \\in \\{a,b\\}^* \\mid w \\text{ contains exactly } 1 \\text{ 'a's}\\}$",
+    "category": "exact count",
+    "reasoning": [
+      "The string must contain exactly 1 occurrences of 'a'.",
+      "Between, before, and after these 'a's, there can be any number of 'b's."
+    ],
+    "regex": "b*ab*",
+    "accepted_examples": [
+      "`a`",
+      "`ba`",
+      "`ab`",
+      "`bab`"
+    ],
+    "rejected_examples": [
+      "`epsilon`",
+      "`aa`",
+      "`aab`",
+      "`b`"
+    ]
+  },
+  {
+    "language": "$L = \\{w \\in \\{a,b\\}^* \\mid w \\text{ contains exactly } 2 \\text{ 'a's}\\}$",
+    "category": "exact count",
+    "reasoning": [
+      "The string must contain exactly 2 occurrences of 'a'.",
+      "Between, before, and after these 'a's, there can be any number of 'b's."
+    ],
+    "regex": "b*ab*ab*",
+    "accepted_examples": [
+      "`aa`",
+      "`baa`",
+      "`aab`",
+      "`baab`"
+    ],
+    "rejected_examples": [
+      "`a`",
+      "`aaa`",
+      "`aaab`",
+      "`ba`"
+    ]
+  },
+  {
+    "language": "$L = \\{w \\in \\{a,b\\}^* \\mid w \\text{ contains exactly } 3 \\text{ 'a's}\\}$",
+    "category": "exact count",
+    "reasoning": [
+      "The string must contain exactly 3 occurrences of 'a'.",
+      "Between, before, and after these 'a's, there can be any number of 'b's."
+    ],
+    "regex": "b*ab*ab*ab*",
+    "accepted_examples": [
+      "`aaa`",
+      "`baaa`",
+      "`aaab`",
+      "`baaab`"
+    ],
+    "rejected_examples": [
+      "`aaaa`",
+      "`aa`",
+      "`aaaab`",
+      "`baa`"
+    ]
+  },
+  {
+    "language": "$L = \\{w \\in \\{a,b\\}^* \\mid w \\text{ contains exactly } 4 \\text{ 'a's}\\}$",
+    "category": "exact count",
+    "reasoning": [
+      "The string must contain exactly 4 occurrences of 'a'.",
+      "Between, before, and after these 'a's, there can be any number of 'b's."
+    ],
+    "regex": "b*ab*ab*ab*ab*",
+    "accepted_examples": [
+      "`aaaa`",
+      "`baaaa`",
+      "`aaaab`",
+      "`baaaab`"
+    ],
+    "rejected_examples": [
+      "`baaa`",
+      "`aaa`",
+      "`aaaaa`",
+      "`aaaaab`"
+    ]
+  },
+  {
+    "language": "$L = \\{w \\in \\{a,b\\}^* \\mid w \\text{ contains exactly } 1 \\text{ 'b's}\\}$",
+    "category": "exact count",
+    "reasoning": [
+      "The string must contain exactly 1 occurrences of 'b'.",
+      "Between, before, and after these 'b's, there can be any number of 'a's."
+    ],
+    "regex": "a*ba*",
+    "accepted_examples": [
+      "`b`",
+      "`ab`",
+      "`ba`",
+      "`aba`"
+    ],
+    "rejected_examples": [
+      "`epsilon`",
+      "`a`",
+      "`bba`",
+      "`bb`"
+    ]
+  },
+  {
+    "language": "$L = \\{w \\in \\{a,b\\}^* \\mid w \\text{ contains exactly } 2 \\text{ 'b's}\\}$",
+    "category": "exact count",
+    "reasoning": [
+      "The string must contain exactly 2 occurrences of 'b'.",
+      "Between, before, and after these 'b's, there can be any number of 'a's."
+    ],
+    "regex": "a*ba*ba*",
+    "accepted_examples": [
+      "`bb`",
+      "`abb`",
+      "`bba`",
+      "`abba`"
+    ],
+    "rejected_examples": [
+      "`bbb`",
+      "`b`",
+      "`bbba`",
+      "`ab`"
+    ]
+  },
+  {
+    "language": "$L = \\{w \\in \\{a,b\\}^* \\mid w \\text{ contains exactly } 3 \\text{ 'b's}\\}$",
+    "category": "exact count",
+    "reasoning": [
+      "The string must contain exactly 3 occurrences of 'b'.",
+      "Between, before, and after these 'b's, there can be any number of 'a's."
+    ],
+    "regex": "a*ba*ba*ba*",
+    "accepted_examples": [
+      "`bbb`",
+      "`abbb`",
+      "`bbba`",
+      "`abbba`"
+    ],
+    "rejected_examples": [
+      "`abb`",
+      "`bbbb`",
+      "`bbbba`",
+      "`bb`"
+    ]
+  },
+  {
+    "language": "$L = \\{w \\in \\{a,b\\}^* \\mid w \\text{ contains exactly } 4 \\text{ 'b's}\\}$",
+    "category": "exact count",
+    "reasoning": [
+      "The string must contain exactly 4 occurrences of 'b'.",
+      "Between, before, and after these 'b's, there can be any number of 'a's."
+    ],
+    "regex": "a*ba*ba*ba*ba*",
+    "accepted_examples": [
+      "`bbbb`",
+      "`abbbb`",
+      "`bbbba`",
+      "`abbbba`"
+    ],
+    "rejected_examples": [
+      "`bbbbba`",
+      "`bbb`",
+      "`abbb`",
+      "`bbbbb`"
+    ]
+  },
+  {
+    "language": "$L = \\{w \\in \\{a,b\\}^* \\mid w \\text{ starts and ends with the same character}\\}$",
+    "category": "start and end same",
+    "reasoning": [
+      "The string can be a single character, or start and end with 'a', or start and end with 'b'."
+    ],
+    "regex": "a(a|b)*a | b(a|b)*b | a | b",
+    "accepted_examples": [
+      "`a`",
+      "`b`",
+      "`aa`",
+      "`bb`",
+      "`aba`",
+      "`bab`",
+      "`aabba`"
+    ],
+    "rejected_examples": [
+      "`epsilon`",
+      "`ab`",
+      "`ba`",
+      "`abb`",
+      "`baa`",
+      "`abab`",
+      "`baba`"
+    ]
+  },
+  {
+    "language": "$L = \\{w \\in \\{a,b\\}^* \\mid w \\text{ starts and ends with different characters}\\}$",
+    "category": "start and end different",
+    "reasoning": [
+      "The string must start with 'a' and end with 'b', or start with 'b' and end with 'a'."
+    ],
+    "regex": "a(a|b)*b | b(a|b)*a",
+    "accepted_examples": [
+      "`ab`",
+      "`ba`",
+      "`aab`",
+      "`bba`",
+      "`abbb`",
+      "`baaa`"
+    ],
+    "rejected_examples": [
+      "`epsilon`",
+      "`a`",
+      "`b`",
+      "`aa`",
+      "`bb`",
+      "`aba`",
+      "`bab`"
+    ]
+  },
+  {
+    "language": "$L = \\{w \\in \\{a,b\\}^* \\mid w \\text{ has an even number of 'a's and an even number of 'b's}\\}$",
+    "category": "parity",
+    "reasoning": [
+      "Any transition on 'a' toggles the 'a' parity, and 'b' toggles the 'b' parity.",
+      "The regular expression represents closed loops from the start state to itself."
+    ],
+    "regex": "(aa | bb | (ab|ba)(aa|bb)*(ab|ba))*",
+    "accepted_examples": [
+      "`epsilon`",
+      "`aa`",
+      "`bb`",
+      "`aabb`",
+      "`abab`",
+      "`bbaa`"
+    ],
+    "rejected_examples": [
+      "`a`",
+      "`b`",
+      "`ab`",
+      "`ba`",
+      "`aaa`",
+      "`bbb`",
+      "`aab`"
+    ]
+  },
+  {
+    "language": "$L = \\{w \\in \\{a,b\\}^* \\mid w \\text{ does not contain 'aa' as a substring}\\}$",
+    "category": "forbidden substring",
+    "reasoning": [
+      "An 'a' can only appear if it is immediately followed by a 'b', or if it is at the very end of the string.",
+      "The string is made of 'b's and 'ab's, optionally ending in 'a'."
+    ],
+    "regex": "(b|ab)*(a|\\epsilon)",
+    "accepted_examples": [
+      "`epsilon`",
+      "`b`",
+      "`a`",
+      "`ab`",
+      "`ba`",
+      "`bab`",
+      "`abab`"
+    ],
+    "rejected_examples": [
+      "`aa`",
+      "`baa`",
+      "`aab`",
+      "`baab`",
+      "`aaa`"
+    ]
+  },
+  {
+    "language": "$L = \\{w \\in \\{a,b\\}^* \\mid \\text{the number of 'a's is a multiple of 3}\\}$",
+    "category": "modulo count",
+    "reasoning": [
+      "The string has groups of exactly three 'a's, separated and surrounded by any number of 'b's."
+    ],
+    "regex": "b*(a b* a b* a b*)*",
+    "accepted_examples": [
+      "`epsilon`",
+      "`b`",
+      "`bb`",
+      "`aaa`",
+      "`baaab`",
+      "`abaaba`",
+      "`aaaaaa`"
+    ],
+    "rejected_examples": [
+      "`a`",
+      "`aa`",
+      "`ba`",
+      "`ab`",
+      "`aaba`",
+      "`aaaa`"
+    ]
+  },
+  {
+    "language": "$L = \\{w \\in \\{a,b\\}^* \\mid w \\text{ alternates strictly between 'a' and 'b'}\\}$",
+    "category": "alternation",
+    "reasoning": [
+      "The string cannot contain 'aa' or 'bb'. It must be 'abab...' or 'baba...'."
+    ],
+    "regex": "(ab)*a? | (ba)*b?",
+    "accepted_examples": [
+      "`epsilon`",
+      "`a`",
+      "`b`",
+      "`ab`",
+      "`ba`",
+      "`aba`",
+      "`bab`",
+      "`abab`"
+    ],
+    "rejected_examples": [
+      "`aa`",
+      "`bb`",
+      "`aab`",
+      "`baa`",
+      "`abb`",
+      "`bba`"
+    ]
+  }
+]
